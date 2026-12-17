@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>LionTech.APIService</id>
+    <version>4.8.25.6-1</version>
+    <title>LionTech.APIService</title>
+    <authors>LionTech</authors>
+    <description>Package Description</description>
+    <copyright>Copyright © 2024</copyright>
+    <repository type="git" commit="99c614f099900c8449ce69e32d87e968053d4b13" />
+    <dependencies>
+      <group targetFramework=".NETFramework4.8">
+        <dependency id="LionTech.Utility" version="4.8.24.11-1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <frameworkAssemblies>
+      <frameworkAssembly assemblyName="System.ComponentModel.DataAnnotations" targetFramework=".NETFramework4.8" />
+      <frameworkAssembly assemblyName="System.Configuration" targetFramework=".NETFramework4.8" />
+      <frameworkAssembly assemblyName="System.Web" targetFramework=".NETFramework4.8" />
+      <frameworkAssembly assemblyName="System.Web.Services" targetFramework=".NETFramework4.8" />
+    </frameworkAssemblies>
+  </metadata>
+</package>

@@ -1,0 +1,492 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LionTech.Entity.ERP</name>
+    </assembly>
+    <members>
+        <member name="M:LionTech.Entity.ERP.Authorization.EntityERPRoleUser.SelectRoleUserList(LionTech.Entity.ERP.Authorization.EntityERPRoleUser.RoleUserPara)">
+            <summary>
+            查詢角色使用者清單
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Authorization.MongoERPUser.SelectSysSystemRoleCondtionList(LionTech.Entity.ERP.Authorization.MongoERPUser.SysSystemRoleCondtionPara)">
+            <summary>
+            查詢應用系統預設條件
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.EDIService.EntityERPExternal.SelectAuthEventTargetList(LionTech.Entity.ERP.EDIService.EntityERPExternal.AuthEventTargetPara)">
+            <summary>
+            查詢事件訂閱關於授權清單
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.EDIService.EntityERPExternal.SelectUserLeftList">
+            <summary>
+            查詢使用已離職清單
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.EDIService.EntityERPExternal.SelectUserSystemFunAssignList(LionTech.Entity.ERP.EDIService.EntityERPExternal.UserSystemFunAssignPara)">
+            <summary>
+            查詢功能指派使用者清單
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.EDIService.EntityERPExternal.DeleteLeftUserRole(LionTech.Entity.ERP.EDIService.EntityERPExternal.DeleteLeftUserRolePara)">
+            <summary>
+            移除離職人員使用者權限
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.EDIService.EntityERPExternal.UpdateLeftUser">
+            <summary>
+            查詢離職人員erp Opagm20清單
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.EDIService.EntityERPExternal.SelectUserErpInfoList(LionTech.Entity.ERP.EDIService.EntityERPExternal.UserErpInfoPara)">
+            <summary>
+            查詢離職人員erp Opagm20清單
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.EDIService.EntityERPExternal.SelectSystemRoleUserIdBySysId(System.String,System.String,System.Int32)">
+            <summary>
+            取得系統角色ID清單
+            </summary>
+            <param name="sysID"></param>
+            <param name="roleID"></param>
+            <param name="userCount">取得數量</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Entity_BaseAP.SelectRawCMOrgUnitList(LionTech.Entity.ERP.Entity_BaseAP.RawCMOrgUnitPara)">
+            <summary>
+            查詢組織-單位
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Entity_BaseAP.SelectRawCMBusinessUnitList(LionTech.Entity.ERP.Entity_BaseAP.RawCMBusinessUnitPara)">
+            <summary>
+            查詢ERP-集團
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Entity_BaseAP.SelectRawCMCountryList(LionTech.Entity.ERP.Entity_BaseAP.RawCMCountryPara)">
+            <summary>
+            查詢ERP-國家 和 薪資-國家
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Entity_BaseAP.SelectLogWFFlow(LionTech.Entity.ERP.Entity_BaseAP.LogWFFlowPara)">
+            <summary>
+            查詢工作流程紀錄檔
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Entity_BaseAP.SelectLogWFNodeList(LionTech.Entity.ERP.Entity_BaseAP.LogWFFlowPara)">
+            <summary>
+            查詢工作流程-節點紀錄檔
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Entity_BaseAP.SelectLogWFSigList(LionTech.Entity.ERP.Entity_BaseAP.LogWFFlowPara)">
+            <summary>
+            查詢工作流程-簽核紀錄檔
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Entity_BaseAP.SelectLogWFDocList(LionTech.Entity.ERP.Entity_BaseAP.LogWFFlowPara)">
+            <summary>
+            查詢工作流程-文件紀錄檔
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Entity_BaseAP.SelectLogWFRemarkList(LionTech.Entity.ERP.Entity_BaseAP.LogWFFlowPara)">
+            <summary>
+            查詢工作流程-備註紀錄檔
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Entity_BaseAP.SelectLogWFNodeNewUserList(LionTech.Entity.ERP.Entity_BaseAP.LogWFFlowPara)">
+            <summary>
+            查詢工作流程-候選建立節點使用者紀錄檔
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.ERPPubData.EntityUserFunLog.EditUserFunLog(LionTech.Entity.ERP.ERPPubData.EntityUserFunLog.UserFunLogPara)">
+            <summary>
+            編輯使用者功能紀錄
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Home.EntityHome.SelectUserWorkDiffHour(LionTech.Entity.ERP.Home.EntityHome.UserWorkDiffHourPara)">
+            <summary>
+            查詢使用者工作相差時數
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Home.EntitySSOLogin.SelectUserSessionData(LionTech.Entity.ERP.Home.EntitySSOLogin.UserSessionDataPara)">
+            <summary>
+            查詢使用者資料
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.LineBotService.EntityLineBotService.SelectLineClinet(LionTech.Entity.ERP.LineBotService.EntityLineBotService.LineClinetPara)">
+            <summary>
+            查詢Line用戶端
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.LineBotService.EntityPushMessage.SelectLineReceiverList(LionTech.Entity.ERP.LineBotService.EntityPushMessage.LineReceiverPara)">
+            <summary>
+            查詢接收者
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.LineBotService.EntityWebhooks.SelectSystemLineList(LionTech.Entity.ERP.LineBotService.EntityWebhooks.SystemLinePara)">
+            <summary>
+            查詢應用系統Line清單
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.LineBotService.EntityWebhooks.EditSystemLineReceiver(LionTech.Entity.ERP.LineBotService.EntityWebhooks.SystemLineReceiverPara)">
+            <summary>
+            編輯應用系統Line接收者
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.LionGroupAppService.EntityFunRoleRemindTime.SelectAppFunRoleList(LionTech.Entity.ERP.LionGroupAppService.EntityFunRoleRemindTime.AppFunRolePara)">
+            <summary>
+            查詢App功能角色清單
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.LionGroupAppService.EntityLionGroupAppService.SelectAppUserMobile(LionTech.Entity.ERP.LionGroupAppService.EntityLionGroupAppService.AppUserMobilePara)">
+            <summary>
+            查詢App使用者行動裝置
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.MongoLogUserTraceAction.SelectLogUserTraceList(LionTech.Entity.ERP.Pub.MongoLogUserTraceAction.LogUserTraceActionPara)">
+            <summary>
+            取得使用者追蹤紀錄
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.EntityPub.SelectPubFlowTypeList(LionTech.Entity.ERP.Pub.EntityPub.PubFlowTypePara)">
+            <summary>
+            查詢工作流程類型
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.EntityPub.SelectPubUserSystemWorkFlowIDList(LionTech.Entity.ERP.Pub.EntityPub.PubUserSystemWorkFlowIDPara)">
+            <summary>
+            查詢使用者使用工作流程清單
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.EntityPub.SelectPubWorkFlowInfo(LionTech.Entity.ERP.Pub.EntityPub.PubWorkFlowInfoPara)">
+            <summary>
+            查詢工作流程資訊
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.EntityPub.SelectRawCMUserList(LionTech.Entity.ERP.Pub.EntityPub.RawCMUserPara)">
+            <summary>
+            查詢員工資料
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.EntityPub.SelectWFNodeSigUserRoleList(LionTech.Entity.ERP.Pub.EntityPub.WFNodeSigUserRolePara)">
+            <summary>
+            查詢工作流程簽核角色
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.MongoPushTopicNotification.SelectPushNotificationList(LionTech.Entity.ERP.Pub.MongoPushTopicNotification.PushTopicNotificationPara)">
+            <summary>
+            取得主題推播紀錄
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.EntityRemark.SelectRemarkList(LionTech.Entity.ERP.Pub.EntityRemark.RemarkPara)">
+            <summary>
+            查詢備註
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.EntityRemark.InsertRemark(LionTech.Entity.ERP.Pub.EntityRemark.InsertRemarkPara)">
+            <summary>
+            新增備註
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.EntitySetSignature.SelectSignatureInfoList(LionTech.Entity.ERP.Pub.EntitySetSignature.SignatureInfoPara)">
+            <summary>
+            查詢簽核名單
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.EntitySetSignature.SelectCheckDocRequired(LionTech.Entity.ERP.Pub.EntitySetSignature.CheckDocRequiredPara)">
+            <summary>
+            查詢文件是否還沒上傳
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.EntitySetSignature.SelectWFSigMemo(LionTech.Entity.ERP.Pub.EntitySetSignature.WFSigMemoPara)">
+            <summary>
+            查詢簽核說明
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.EntitySetSignature.SelectWFNodeSignCheckAPI(LionTech.Entity.ERP.Pub.EntitySetSignature.WFNodeSignCheckAPIPara)">
+            <summary>
+            查詢工作流程節點驗證簽核人員API
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.EntityToDoList.SelectWFNodeUrl(LionTech.Entity.ERP.Pub.EntityToDoList.WFNodeURLPara)">
+            <summary>
+            查詢節點URL
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.EntityToDoList.SelectWFFlowList(LionTech.Entity.ERP.Pub.EntityToDoList.WFFlowPara)">
+            <summary>
+            查詢代辦清單
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Pub.EntityToDoList.SelectWFStartFunUrl(LionTech.Entity.ERP.Pub.EntityToDoList.WFStartFunUrlPara)">
+            <summary>
+            查詢起始功能url
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.SMSService.EntitySend.EditSMSSend(LionTech.Entity.ERP.SMSService.EntitySend.SMSSendPara)">
+            <summary>
+            編輯發送簡訊
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.SMSService.EntitySMSService.SelectSMSDetail(LionTech.Entity.ERP.SMSService.EntitySMSService.SMSDetailPara)">
+            <summary>
+            查詢簡訊訊息
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Sys.EntityLineBotAccountSettingDetail.SelectHasLineID(LionTech.Entity.ERP.Sys.EntityLineBotAccountSettingDetail.LineBotAccountSettingDetailPara)">
+            <summary>
+            查詢是否有LineID
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Sys.EntitySys.SelectSysSystemConditionIDList(LionTech.Entity.ERP.Sys.EntitySys.SysSystemRoleConditionIDPara)">
+            <summary>
+            取得系統角色條件代碼
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Sys.EntitySys.SelectWorkFlowHasRunTime(LionTech.Entity.ERP.Sys.EntitySys.WorkFlowHasRunTimePara)">
+            <summary>
+            查詢工作流程是否正在執行
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Sys.EntitySystemFunElmDetail.SelectHasElmID(LionTech.Entity.ERP.Sys.EntitySystemFunElmDetail.SystemFunElmDetailPara)">
+            <summary>
+            查詢是否存在功能元素代碼
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Sys.EntitySystemRoleCondition.SelectSysSystemRoleConditionList(LionTech.Entity.ERP.Sys.EntitySystemRoleCondition.SysSystemRoleConditionPara)">
+            <summary>
+            查詢系統角色預設條件列表
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Sys.EntitySystemRoleConditionDetail.SelectSysSystemRoleConditionDetail(LionTech.Entity.ERP.Sys.EntitySystemRoleConditionDetail.SysSystemRoleConditionDetailPara)">
+            <summary>
+            查詢系統角色預設權限主檔
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Sys.EntitySystemRoleConditionDetail.EditSysSystemRoleConditionDetail(LionTech.Entity.ERP.Sys.EntitySystemRoleConditionDetail.SysSystemRoleConditionDetailPara)">
+            <summary>
+            編輯系統角色預設權限
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Sys.EntitySystemWorkFlowGroupDetail.SelectSystemWorkFlowGroupExist(LionTech.Entity.ERP.Sys.EntitySystemWorkFlowGroupDetail.SystemWorkFlowGroupDetailPara)">
+            <summary>
+            查詢工作流程群組是否存在
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Sys.EntitySystemWorkFlowGroupDetail.SelectSystemWorkFlowExist(LionTech.Entity.ERP.Sys.EntitySystemWorkFlowGroupDetail.SystemWorkFlowGroupDetailPara)">
+            <summary>
+            查詢工作流程是否存在
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Sys.EntitySystemWorkFlowNodeDetail.SelectWorkFlowChildExistList(LionTech.Entity.ERP.Sys.EntitySystemWorkFlowNodeDetail.SystemWFNodeDetailPara)">
+            <summary>
+            查詢工作流程該節點尚有下一節點檔、簽核檔或文件檔存在
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Utility.ToDBTypeList``1(System.Collections.Generic.IEnumerable{System.Object})">
+            <summary>
+            轉型為 DBType List
+            </summary>
+            <typeparam name="TSource">DBType Object</typeparam>
+            <param name="query">轉型集合</param>
+            <returns>DBType List</returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Utility.GetUserIDList(LionTech.Entity.DBVarChar)">
+            <summary>
+            取得員工編號新舊碼清單
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Utility.GetUserIDList(System.String)">
+            <summary>
+            取得員工編號新舊碼清單
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.Utility.GetUserIDList(System.Collections.Generic.List{LionTech.Entity.DBVarChar})">
+            <summary>
+            取得員工編號新舊碼清單
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.WorkFlowService.EntityNewFlow.NewFlow(LionTech.Entity.ERP.WorkFlowService.EntityWorkFlowService.WorkFlowPara)">
+            <summary>
+            建立工作流程
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.WorkFlowService.EntityNewFlow.CheckInternalIP(LionTech.Entity.ERP.WorkFlowService.EntityNewFlow.CheckInternalIPPara)">
+            <summary>
+            確認是否內部IP
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.WorkFlowService.EntityNextToNode.SelectProcessNextNodeAssignUserAPI(LionTech.Entity.ERP.WorkFlowService.EntityWorkFlowService.WorkFlowPara)">
+            <summary>
+            查詢是否指定下一節點處理人
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.WorkFlowService.EntitySetSignature.SelectSigUserInfoList(LionTech.Entity.ERP.WorkFlowService.EntitySetSignature.SigUserInfoPara)">
+            <summary>
+            查詢目前簽核名單資訊
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.WorkFlowService.EntitySetSignature.SelectDefaultSignatureInfoList(LionTech.Entity.ERP.WorkFlowService.EntitySetSignature.DefaultSignatureInfoPara)">
+            <summary>
+            查詢簽核預設名單
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.WorkFlowService.EntitySetSignature.SelectCheckDocRequired(LionTech.Entity.ERP.WorkFlowService.EntitySetSignature.CheckDocRequiredPara)">
+            <summary>
+            查詢文件是否還沒上傳
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.WorkFlowService.EntitySetSignature.EditSetSigList(LionTech.Entity.ERP.WorkFlowService.EntitySetSignature.SetNodePara,System.Collections.Generic.List{LionTech.Entity.ERP.WorkFlowService.EntitySetSignature.SetSigPara})">
+            <summary>
+            編輯簽核名單
+            </summary>
+            <param name="nodePara"></param>
+            <param name="sigParaList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.WorkFlowService.EntitySignature.SelectSigStepUserList(LionTech.Entity.ERP.WorkFlowService.EntitySignature.WFSigPara)">
+            <summary>
+            查詢關卡人員名單
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.WorkFlowService.EntitySignature.SelectIsSignNextNodeResult(LionTech.Entity.ERP.WorkFlowService.EntityWorkFlowService.WorkFlowPara)">
+            <summary>
+            查詢完成簽核是否自動移至下一節點
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.ERP.WorkFlowService.EntitySignature.SelectIsSignBackNodeResult(LionTech.Entity.ERP.WorkFlowService.EntityWorkFlowService.WorkFlowPara)">
+            <summary>
+            查詢簽核退回是否自動退回節點
+            </summary>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

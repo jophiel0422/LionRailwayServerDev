@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>LionTech.Log</id>
+    <version>8.23.11.1-beta</version>
+    <title>LionTech.Log</title>
+    <authors>LionTech</authors>
+    <description>LionTech.Log with liontech</description>
+    <copyright>Copyright © 2023</copyright>
+    <repository type="git" commit="c087b9ae2b6961bb3bd37a32e7ef41240c918417" />
+    <dependencies>
+      <group targetFramework="net6.0">
+        <dependency id="NLog" version="5.2.5" exclude="Build,Analyzers" />
+        <dependency id="NLog.Config" version="4.7.15" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net8.0">
+        <dependency id="NLog" version="5.2.5" exclude="Build,Analyzers" />
+        <dependency id="NLog.Config" version="4.7.15" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

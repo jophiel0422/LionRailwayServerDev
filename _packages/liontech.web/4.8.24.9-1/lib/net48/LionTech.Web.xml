@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LionTech.Web</name>
+    </assembly>
+    <members>
+        <member name="F:LionTech.Web.MVC.EnumElmDisplayStatus.Show">
+            <summary>
+            顯示
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.MVC.EnumElmDisplayStatus.ReadOnly">
+            <summary>
+            唯讀
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.MVC.EnumElmDisplayStatus.Mask">
+            <summary>
+            遮罩
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.MVC.EnumElmDisplayStatus.Hidden">
+            <summary>
+            隱藏
+            </summary>
+        </member>
+    </members>
+</doc>

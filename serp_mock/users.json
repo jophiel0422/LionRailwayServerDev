@@ -1,0 +1,17 @@
+{
+  "//": "SERP 假服務使用者資料。users 依 UserID 對應；未列出的 UserID 使用 default（姓名／信箱會自動帶入 UserID）。",
+  "default": {
+    "UserUnitID": "TEST",
+    "UserTeamID": "TEST"
+  },
+  "users": {
+    "007257": {
+      "UserNM": "本機測試員",
+      "UserEMail": "007257@example.test",
+      "UserUnitID": "TEST",
+      "UserTeamID": "TEST"
+    }
+  },
+  "//rejectSessionIds": "SessionID 在此清單中時回 IsAuthorized=N，用來測試登入失敗",
+  "rejectSessionIds": [ "invalid" ]
+}

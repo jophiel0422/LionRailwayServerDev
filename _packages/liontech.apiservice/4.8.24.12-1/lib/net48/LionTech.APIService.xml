@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LionTech.APIService</name>
+    </assembly>
+    <members>
+        <member name="M:LionTech.APIService.LineBot.LineService.GetContent(System.String,System.String)">
+            <summary>
+            Retrieve image, video, and audio data sent by users.
+            </summary>
+            <param name="from"></param>
+            <param name="messageID"></param>
+            <returns></returns>
+        </member>
+        <member name="P:LionTech.APIService.SMS.SMSCancel.SMSYear">
+            <summary>
+            簡訊年碼
+            </summary>
+        </member>
+        <member name="P:LionTech.APIService.SMS.SMSCancel.SMSSeq">
+            <summary>
+            簡訊序號
+            </summary>
+        </member>
+        <member name="P:LionTech.APIService.SMS.SMSCancel.PhoneNumber">
+            <summary>
+            手機號碼
+            </summary>
+        </member>
+        <member name="P:LionTech.APIService.SMS.SMSMessage.PhoneNumber">
+            <summary>
+            手機號碼
+            </summary>
+        </member>
+        <member name="P:LionTech.APIService.SMS.SMSMessage.Message">
+            <summary>
+            簡訊內容
+            </summary>
+        </member>
+        <member name="P:LionTech.APIService.SMS.SMSMessage.SendUser">
+            <summary>
+            發送人
+            </summary>
+        </member>
+        <member name="P:LionTech.APIService.SMS.SMSMessage.Country">
+            <summary>
+            國碼
+            </summary>
+        </member>
+        <member name="P:LionTech.APIService.SMS.SMSMessage.BookingDateTime">
+            <summary>
+            預約發送時間
+            </summary>
+        </member>
+        <member name="P:LionTech.APIService.SMS.SMSMessage.ProjectName">
+            <summary>
+            專案名稱
+            </summary>
+        </member>
+        <member name="P:LionTech.APIService.SMS.SMSMessage.OrderYear">
+            <summary>
+            訂單年碼
+            </summary>
+        </member>
+        <member name="P:LionTech.APIService.SMS.SMSMessage.OrderNumber">
+            <summary>
+            訂單號碼
+            </summary>
+        </member>
+    </members>
+</doc>

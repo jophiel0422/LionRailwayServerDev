@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>LionTech.AspNet.OpenTelemetry</id>
+    <version>4.8.24.12-4</version>
+    <title>LionTech.AspNet.OpenTelemetry</title>
+    <authors>LionTech</authors>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Package Description</description>
+    <copyright>Copyright © 2024</copyright>
+    <dependencies>
+      <group targetFramework=".NETFramework4.8">
+        <dependency id="LionTech.Utility" version="4.8.24.11-1" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry" version="1.10.0" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Api" version="1.10.0" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Api.ProviderBuilderExtensions" version="1.10.0" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Exporter.Console" version="1.10.0" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Exporter.OpenTelemetryProtocol" version="1.10.0" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Instrumentation.AspNet" version="1.10.0-beta.1" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Instrumentation.AspNet.TelemetryHttpModule" version="1.10.0-beta.1" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Instrumentation.Http" version="1.10.0" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Instrumentation.Process" version="1.10.0-beta.1" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Instrumentation.Runtime" version="1.10.0" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Instrumentation.SqlClient" version="1.10.0-beta.1" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Instrumentation.StackExchangeRedis" version="1.10.0-beta.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <frameworkAssemblies>
+      <frameworkAssembly assemblyName="System.IO.Compression" targetFramework=".NETFramework4.8" />
+    </frameworkAssemblies>
+  </metadata>
+</package>

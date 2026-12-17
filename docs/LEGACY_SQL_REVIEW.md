@@ -1,0 +1,164 @@
+# 舊版 SQL 檢查紀錄
+
+取代舊 API 時檢查舊版 SQL 與資料存取的效能問題與競態情況，規則見 `docs/NEW_ARCHITECTURE.md`「取代一支舊 API 的順序」。每支 API 一節。
+
+量測數字為邏輯讀取頁數：SQL Server 以 8 KB 的頁儲存資料，邏輯讀取是查詢過程中讀了幾頁（不論來自記憶體或磁碟），用 `SET STATISTICS IO ON` 取得。它反映查詢要處理多少資料，不受機器忙碌程度影響，比執行時間穩定，適合比較同一支查詢的新舊寫法。
+
+## QueryRequestDetails（2026-12-04）
+
+舊版程式：`LionTech.InAPI.CENTCTRLAPI/Infrastructure/Repositories/Request/QueryRequestDetails/QueryRequestDetailsRepository.cs`、`Application/Services/Request/QueryRequestDetails/QueryRequestDetailsService.cs`。新版：`Centctrl.Api/Features/Requests/QueryRequestDetails.cs`。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 效能 | 一次請求執行 4 支查詢（主表、票種數量、行程、車次優先順序），每支都沒有傳入連線，`RepositoryBase` 各自開一條連線、依序執行 | 4 次取用連線與 4 次 DB 往返 | 已處理：一條連線、一次往返（`QueryMultipleAsync` 一個批次） |
+| 2 | 效能 | 行程查詢的 CTE `ActualSch` 被引用兩次（`UNION ALL` 上半與 `NOT EXISTS`），Order／Train 聯結與每列的 Ticket `FOR JSON` 子查詢會執行兩次 | 一張需求單只有幾筆資料，影響輕微 | 已處理：訂到的車次與座位各查一次，在程式中組合 |
+| 3 | 效能 | 查詢條件的索引 | `Order.UX_Order_reqOrdrNo_combo`、`RequestLeg.UX_RequestLeg_dir`、`RequestTicketNeed` 主鍵、`Train` 主鍵都能用上；`Ticket` 見第 5 項 | 不需處理 |
+| 4 | 競態 | 4 支查詢之間沒有一致的時間點，訂票 job 在查詢之間寫入時，同一個回應的各部分可能來自不同時點（例如方向狀態仍是預約中，行程已列出訂到的車次；或取得數量與座位清單張數不同） | 只讀，下次查詢即正確，不會寫壞資料 | 部分處理：合成一個批次縮短時間窗。READ COMMITTED 下同一批次的各敘述仍可能讀到不同時點；完全一致需用 SNAPSHOT 隔離，本機 DB 的 `ALLOW_SNAPSHOT_ISOLATION` 為 OFF，開啟要改資料庫設定。2026-12-04 使用者決定接受現狀，不改用 SNAPSHOT |
+| 5 | 效能 | `Ticket` 沒有涵蓋「訂單＋方向＋座位狀態」的索引，查確認成功的座位時整張 `Ticket` 掃描（本機 4032 筆、285 頁） | 讀取量隨車票數成長 | 新版只讀一次 `Ticket`（原本判斷車次是否訂購成功又讀一次，已改為在程式比對座位）。2026-12-04 使用者決定暫不加索引。若之後要加，建議在既有的 `UX_Ticket_passenger` 附加 `INCLUDE (tktSeatStatus, carNo, seatNo)`，不另建重複的索引（要先確認它是唯一索引還是唯一條件約束） |
+
+量測：本機開發 DB，查一張有訂單的去回程需求單，數字為邏輯讀取頁數（越少越好）。「加索引後」是在交易內建立 `Ticket (bookOrdrNo, direction) INCLUDE (tktSeatStatus, carNo, seatNo)`、量完還原的結果。
+
+| 情境 | 舊版 | 新版 |
+|---|---|---|
+| 目前 | 617 | 318 |
+| 加索引後 | 53 | 45 |
+
+## QueryRequestList（2026-12-04，新版完成後補查）
+
+舊版程式：`LionTech.InAPI.CENTCTRLAPI/Infrastructure/Repositories/Request/QueryRequestList/QueryRequestListRepository.cs`、`RepositoryBase.QueryPagedAsync`。新版：`Centctrl.Api/Features/Requests/QueryRequestList.cs`。2026-12-04 依規則重寫 SQL（見下方「重寫」）。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 效能 | `Request` 只有主鍵 `reqOrdrNo` 一個索引。排序欄位 `createdAt` 與篩選欄位 `applicantNo`、`status`、`prodProd`、`ordrProd` 都沒有索引，每次查詢都讀完整張 `Request` 再排序；`COUNT` 與分頁兩支查詢各做一次 | 資料量隨時間成長，查詢時間跟著成長。本機 603 筆 | 已處理（2026-12-04 使用者決定）：repo 腳本 `Centctrl.Api/Database/202612041700_add_index_Request_list.sql` 加 `IX_Request_createdAt`、`IX_Request_applicantNo_createdAt`，正式區依 D14 送 DBA |
+| 2 | 效能 | 乘車日篩選 `outbound.boardingDate` 在 `RequestLeg` 沒有索引 | 用乘車日查時讀完整張 `RequestLeg`。本機 746 筆 | 已處理：同一支腳本加 `IX_RequestLeg_boardingDate` |
+| 3 | 效能 | 新版依規格支援以姓名查申請人，條件為 `stfn_cname LIKE '%…%'`，用不到索引 | 讀完整張 `opagm20`。本機 23534 筆 | 規格要求部分比對，不處理 |
+| 4 | 效能 | 處理中（狀態 1）的發車日用每列一次的子查詢取得 | 只對當頁的列執行，條件都有索引，影響輕微 | 不需處理 |
+| 5 | 競態 | 排序只用 `createdAt DESC`，`createdAt` 為 `datetime`（精度約 3 毫秒），同時建立的需求單排序不固定，翻頁時同一筆可能出現在兩頁或被跳過 | 本機沒有重複的 `createdAt`；同時建單時才會發生 | 已處理（2026-12-04 使用者決定）：排序加第二順位 `reqOrdrNo DESC`，規格寫入行為與變更紀錄，`差異_建立時間相同時的排序` 測試 |
+| 6 | 競態 | 總筆數與當頁資料是兩支查詢；翻頁之間有新需求單建立時，後面的頁會整體位移一筆 | 只讀，分頁列表的一般現象 | 2026-12-04 使用者決定接受現狀 |
+
+重寫（2026-12-04）：
+- 篩選條件只用 `Request` 的欄位，乘車日與申請人姓名改用 `EXISTS`／`IN` 子查詢。計算總筆數與挑出當頁只讀 `Request`（與索引），當頁的需求單號確定後才聯結行程、申請人、編輯人。
+- 處理中的發車日：原本去回程各一個子查詢，改為一次讀出該需求單的訂單，依方向用 `ROW_NUMBER` 各挑一筆，只對當頁、狀態為處理中的需求單執行。
+- `opagm20.stfn_stfn` 是 `varchar`、`Request` 的員編是 `nvarchar`，直接聯結時 SQL Server 會把整張 `opagm20` 轉型後比對（本機量測時整張掃描）。聯結時把員編轉成 `varchar`，改用主鍵直接找。
+- 確認成功的座位狀態條件（5、8、99）與 QueryRequestDetails 共用 `Shared/Db/TicketSeatSql.cs`。
+
+量測：本機開發 DB（603 筆需求單），每種情境都只取第 1 頁、每頁 10 筆，數字為邏輯讀取頁數（越少越好）。括號內是符合篩選條件的總筆數（即回應的 rowCount），不是回傳的筆數。
+
+| 篩選條件 | 舊版 | 新版 |
+|---|---|---|
+| 不帶條件 | 399 | 87 |
+| 依員編 | 29 | 4 |
+| 依乘車日（總共 1 筆符合） | 21 | 22 |
+| 依乘車日（總共 106 筆符合） | 699 | 562 |
+| 依姓名 | 3409 | 2460 |
+
+新版先挑出當頁的需求單號，再回頭查這幾筆的需求單與行程，每筆多讀幾頁；符合的筆數很少時這段額外讀取比省下的多，所以「總共 1 筆符合」多 1 頁。符合的筆數多時，省下的讀取遠大於額外讀取。
+
+## SerpSingleSignOn（2026-12-14）
+
+舊版程式：`LionTech.InAPI.CENTCTRLAPI/Application/Services/SerpVerification/SerpSingleSignOn.cs`、`Infrastructure/HttpClients/SerpVerification/Client/SerpVerificationAPI.cs`、`Common/Auth/CookieSignInService.cs`。舊版不查 DB，只呼叫 SERP 並寫一筆 `ApiCallLog`。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 機密 | 呼叫 SERP 的完整網址（含 `SessionID`）寫進 `ApiCallLog.requestJson` | `SessionID` 是 SERP 發的登入憑證，看得到這張表的人就拿得到 | 2026-12-14 決定：照樣寫 `ApiCallLog`，`SessionID` 記成 `***` |
+| 2 | 紀錄 | SERP 沒有回應或回應無法解析時直接丟例外，`ApiCallLog` 不會有紀錄 | 登入失敗時查不到 SERP 呼叫紀錄 | 2026-12-14 決定：失敗也寫一筆 |
+
+## QueryOrderList（2026-12-16）
+
+舊版程式：`LionTech.InAPI.CENTCTRLAPI/Infrastructure/Repositories/Orders/OrdersRepository.cs`（`OrderListAsync`）、`RepositoryBase.QueryPagedAsync`。新版：`Centctrl.Api/Features/Orders/OrderList.cs`。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 效能 | 衍生資料表對每一張需求單都算出訂購單號、去回程車次（`FOR XML PATH` 串接）、旅客數、需求數量，再套用篩選與分頁；`COUNT` 與分頁兩支查詢各算一次 | 讀取量隨需求單總數成長，與當頁筆數無關。本機不帶條件 22517 頁 | 已處理：篩選條件只用 `Request` 的欄位與 `EXISTS`，當頁的需求單號放進表變數後，才為這幾筆算訂購單號、需求數量與車次 |
+| 2 | 效能 | 篩選條件寫成 `CASE WHEN ISNULL(@p, ' ') = ' ' THEN '1' ELSE 欄位 END = ...`，沒帶條件時也要逐列計算，帶了條件也用不到索引 | 依員編查詢與不帶條件一樣讀完整張表（本機 22549 頁） | 已處理：有帶的條件才加進 `WHERE`，直接比對欄位 |
+| 3 | 效能 | `opagm20.stfn_stfn`（varchar）與 `Request.applicantNo`（nvarchar）直接聯結 | 整張 `opagm20` 轉型後比對 | 已處理：與 RequestList 相同，把員編轉成 varchar 再聯結 |
+| 4 | 效能 | `Ticket` 沒有以訂購單號開頭、且涵蓋所有座位狀態的索引（`UX_Ticket_passenger` 是篩選索引，排除 6、7、8、23、24）。「有列出的車票」的條件要掃描整張 `Ticket` | 新版不帶條件時每次讀完整張 `Ticket`（本機 13923 筆、926 頁）；依發車日查時執行計畫改為對每張需求單各掃描一次（59 次、50990 頁） | 已處理（2026-12-16 使用者決定）：repo 腳本 `Centctrl.Api/Database/202612161500_add_index_Ticket_bookOrdrNo.sql` 加 `IX_Ticket_bookOrdrNo_direction (bookOrdrNo, direction) INCLUDE (tktSeatStatus)`，正式區依 D14 送 DBA。量測見下表 |
+| 5 | 競態 | 排序只用 `createAt DESC`（格式化後的字串），同時建立的需求單排序不固定，翻頁時可能重複或跳過 | 同時建單時才會發生 | 已處理：排序加第二順位 `reqOrdrNo DESC`，規格寫入行為 |
+| 6 | 競態 | 總筆數與當頁資料是兩支查詢 | 只讀，分頁列表的一般現象 | 接受現狀（與 RequestList 相同） |
+| 7 | 競態 | 全部用 `WITH (NOLOCK)`，可能讀到訂票 job 尚未 commit 的訂購單與車票 | 列表可能出現之後被回滾的資料 | 已處理：不用 `NOLOCK` |
+| 8 | 可測試性 | SQL 寫死資料庫名稱 `[Centctrl].[dbo]`，不論連線設定的資料庫為何都查 `Centctrl` | 舊版不能在測試用的 `CentctrlTest` 上跑黑箱測試 | 已處理：新版不寫資料庫名稱。舊版行為是把同一份測試資料暫時寫進本機 `Centctrl` 錄下的（`OrderListTests` 的註解） |
+
+## QueryOrderDetails（2026-12-16）
+
+舊版程式：`OrdersRepository.OrderDetailsAsync`、`Application/Services/Orders/OrdersService.cs`、`TicketRepository.GetPsgrType45DiffCntAsync`、`RequestRepository.GetByExtOrderNoAsync`。新版：`Centctrl.Api/Features/Orders/OrderDetail.cs`。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 效能 | 愛心愛陪票數差每個台鐵訂單號查一次（N+1），每次各開一條連線；查詢條件 `traOrderNo = @x` 沒有限定座位狀態，用不到篩選索引 `UX_Ticket_traOrderNo`，每次掃描整張 `Ticket` | 台鐵訂單號多的需求單讀取量很大（本機 800 張車票的需求單 56318 頁） | 已處理：一個台鐵訂單號只屬於一張需求單（2026-12-16 使用者確認），改用明細已讀出的車票在程式中計算，不再另外查詢 |
+| 2 | 效能 | 車票、需求單、票數差分別查詢，每支都沒有傳入連線，`RepositoryBase` 各自開一條連線依序執行 | 2＋N 次取用連線與 DB 往返 | 已處理：一條連線、一次往返（`QueryMultipleAsync`） |
+| 3 | 效能 | 同 QueryOrderList 第 4 項：依訂購單號找車票要掃描整張 `Ticket` | 每次讀完整張 `Ticket` | 已處理（同 QueryOrderList 第 4 項） |
+| 4 | 正確性 | 每列以 `LEFT JOIN Train ON bookOrdrNo AND direction` 補起訖站，`Train` 的主鍵含車次，同一訂購單同一方向有兩筆車次時該旅客會重複出現 | 依 `Order` 的唯一約束目前一張訂購單只對應一個車次，實際不會發生 | 已處理：取該訂購單、該方向、該組車次的那一筆 |
+| 5 | 競態 | 各支查詢之間沒有一致的時間點 | 只讀，下次查詢即正確 | 部分處理：合成一個批次縮短時間窗；不改用 SNAPSHOT（與 QueryRequestDetails 相同，2026-12-04 決定） |
+| 6 | 正確性 | 可退票、可更改票種用 SQL 的 `GETDATE()` 判斷 | 時間無法在測試中替換（D10） | 已處理：由程式以注入的時鐘判斷 |
+| 7 | 競態 | 全部用 `WITH (NOLOCK)` | 可能讀到尚未 commit 的車票 | 已處理：不用 `NOLOCK` |
+| 8 | 可測試性 | 同 QueryOrderList 第 8 項：車票查詢寫死 `[Centctrl].[dbo]`，需求單與票數差卻查連線設定的資料庫 | 測試時三支查詢讀到不同資料庫 | 已處理：新版不寫資料庫名稱 |
+
+量測：本機開發 DB（需求單 1757 筆、訂購單 1353 筆、車票 13923 筆），數字為邏輯讀取頁數（越少越好）。列表取第 1 頁、每頁 10 筆。「新版加索引」是套用 `IX_Ticket_bookOrdrNo_direction` 後的結果（先在交易內建立量測，套用後重量，數字相同）。
+
+| 情境 | 舊版 | 新版 | 新版加索引 |
+|---|---|---|---|
+| 列表，不帶條件 | 22517 | 3490 | 944 |
+| 列表，依員編（符合 800 筆） | 22549 | 3493 | 6153 |
+| 列表，依發車日 | 17270 | 104046 | 1642 |
+| 明細，去回程 8 張車票 | 3763 | 943 | 50 |
+| 明細，800 張車票 | 56318 | 949 | 1248 |
+
+不加索引時，依發車日查詢比舊版差：符合的需求單估計筆數少，SQL Server 改用逐筆比對，每張需求單各掃描一次 `Ticket`。加索引後依員編（800 筆符合）與 800 張車票的明細讀取量變多：索引只有訂購單號、方向、座位狀態，其他欄位要逐筆回主表取，筆數極多時才比整張掃描（926 頁）多。本機每張需求單平均 12.8 張車票，800 張以上的只有少數幾筆。明細的數字是愛心愛陪票數差改由程式計算之後量的。
+
+## GetCodeList（2026-12-16）
+
+舊版程式：`LionTech.InAPI.CENTCTRLAPI/Infrastructure/Repositories/Common/GetCodeList/GetCodeListRepository.cs`、`Application/Services/Common/GetCodeListService/GetCodeListService.cs`。新版：`Centctrl.Api/Features/Code/CodeList.cs`。`SystemCodes` 共 200 筆，主鍵 `(codeType, codeValue, languageCode)`。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 正確性 | `lang` 為空字串時不加語系條件 | 所有語系混在一起回傳，同一代碼值出現兩次 | 已處理（2026-12-16 使用者決定）：`lang` 必填，只接受 `zh_TW`、`en_US` |
+| 2 | 正確性 | `types` 為空陣列時不加類別條件 | 回傳全部類別，含畫面不用的 103 筆 `TRHErrorCode` | 已處理（2026-12-16 使用者決定）：至少一個類別，空陣列回 400 |
+| 3 | 正確性 | 不看 `isActive`、不用 `sortOrder`，依代碼值的數字排序 | 停用的代碼仍會出現；縣市不是照設定的順序 | 已處理（2026-12-16 使用者決定）：排除 `isActive = 0`，依 `sortOrder` 排序 |
+| 4 | 效能 | `codeType IN @codeTypeList` 以 nvarchar 參數比對 varchar 欄位 | 欄位要轉型才能比對；表只有 200 筆，影響小 | 已處理：參數用 varchar |
+
+## GetTrainStationList（2026-12-16）
+
+舊版程式：`LionTech.InAPI.CENTCTRLAPI/Infrastructure/Repositories/Common/GetTrainStationList/GetTrainStationListRepository.cs`、`Application/Services/Common/GetTrainStationList/GetTrainStationListService.cs`。新版：`Centctrl.Api/Features/Station/StationList.cs`。`TraStaid` 共 484 筆，主鍵 `(staid, languageCode)`。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 正確性 | 只依 `citycode` 排序 | 同縣市內、常用車站的順序不固定 | 已處理（2026-12-16 使用者決定）：依車站代碼排序 |
+| 2 | 正確性 | 常用車站也依縣市分組，與甲方規格（整份放在 key `00000`）不同 | 前端兩種都能讀 | 已處理（2026-12-16 使用者決定）：照甲方規格用 `00000` |
+| 3 | 正確性 | `lang` 為空字串時不加語系條件 | 所有語系混在一起回傳 | 已處理：同 GetCodeList 第 1 項 |
+| 4 | 正確性 | `commonUse` 為非 null 的 bool，沒帶時當成 false | 漏帶時不會報錯，直接回全部車站 | 已處理：必填 |
+
+## QueryRemainSeats（2026-12-16）
+
+舊版程式：`LionTech.InAPI.CENTCTRLAPI/Application/Services/Tickets/QueryRemainSeats/QueryRemainSeatsService.cs`、`Application/Services/Utility/AvailableSeatService.cs`（TRH009）、`Infrastructure/Repositories/Request/QueryBookingTimeAndBookedCount/`（已預訂張數）。新版：`Centctrl.Api/Features/Seat/SeatQuery.cs`。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 效能 | 每個方向前、後 8 小時兩次 TRH009 依序送出，來回 4 次依序 | 使用者等待時間為 4 次呼叫的總和 | 已處理（2026-12-16 使用者決定）：同時送出，每次各自向限流取額度 |
+| 2 | 效能 | TRH009 共用舊 client 的重試設定：單次 5 秒、最多重試 10 次、總逾時 60 秒，限流排隊算在單次逾時內（RECHECK N-01） | 台鐵忙碌時使用者可能等一分鐘 | 已處理（2026-12-16 使用者決定）：重試 1 次、總逾時 15 秒；限流排隊不算在單次逾時內 |
+| 3 | 正確性 | 前後兩段在查詢時間點重疊，結果直接接起來 | 剛好在查詢時間的車次出現兩次；順序是台鐵各段回傳的順序 | 已處理（2026-12-16 使用者決定）：以列車日期＋車次去重，依出發時間、車次排序 |
+| 4 | 正確性 | 不檢查查詢時間是否晚於今天（甲方規格要求） | 無效的查詢也打台鐵 | 已處理（2026-12-16 使用者決定）：當日或更早回 400，不打台鐵 |
+| 5 | 正確性 | needReturn 為 true 但沒帶回程欄位時，先查完去程才回 400 | 去程的兩次台鐵呼叫白送 | 已處理：送出前檢核，回 400 |
+| 6 | 效能 | 已預訂張數的有效車票與處理中需求單分兩支查詢，各開一條連線同時執行 | 每個方向 2 條連線 | 已處理：一句 SQL；去回程共用一條連線 |
+| 7 | 正確性 | 有效車票採計的座位狀態含 7（已取消）與 24（代售業者購票取消） | 已取消、購票失敗的車票也算進已預訂張數 | 已處理（2026-12-16 使用者決定）：照舊版保留，新版同樣採計 7 與 24 |
+| 8 | 正確性 | 不檢查訂位人數，原樣送給 TRH009（台鐵規定 1～9）；新版一開始自行照抄台鐵限制，事後才確認 | 超出範圍時仍打台鐵；超過 9 人時送出的張數不符台鐵規定（須為 1~9） | 已處理（2026-12-17 使用者決定）：訂位人數 1～99（從餘座查詢建立需求單時會用到），超出回 400、不打台鐵；超過 9 時以 9 張向台鐵查詢 |
+
+## QueryBookingTimeAndBookedCount（2026-12-16）
+
+舊版程式：`LionTech.InAPI.CENTCTRLAPI/Application/Services/Request/QueryBookingTimeAndBookedCount/QueryBookingTimeAndBookedCountService.cs`、`Infrastructure/Repositories/Request/QueryBookingTimeAndBookedCount/QueryBookingTimeAndBookedCountRepository.cs`。新版：`Centctrl.Api/Features/Requests/RequestBookingInfo.cs`，已預訂張數與 SeatQuery 共用 `Centctrl.Api/Shared/Db/BookedCount.cs`，可訂窗口共用 `Centctrl.Api/Shared/BookingWindow.cs`。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 效能／競態 | 有效車票與處理中需求單分兩支查詢，各開一條連線同時執行 | 每次 2 條連線；兩支查詢讀到的時間點不同 | 已處理：與 QueryRemainSeats 第 6 項相同，一句 SQL |
+| 2 | 正確性 | 有效車票採計的座位狀態含 7 與 24 | 同 QueryRemainSeats 第 7 項 | 已處理：照舊版保留（同 QueryRemainSeats 第 7 項的決定） |
+| 3 | 正確性 | 候選車次去重分大小寫，SQL 比對不分大小寫 | `101a` 與 `101A` 各回一筆、張數相同 | 已處理：去重與對應結果都不分大小寫 |
+
+## GetFile（2026-12-16）
+
+舊版程式：`LionTech.InAPI.CENTCTRLAPI/Controllers/Common/Actions/CommonController.GetFileController.cs`。新版：`Centctrl.Api/Features/Files/FileGet.cs`。沒有 SQL，問題都在存取控制與回傳內容。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 安全 | 免登入（`AllowAnonymous`） | 退票證明（檔名為客戶代號_票號_時間.pdf）任何人知道檔名就能下載 | 已處理（2026-12-16 使用者決定）：需要登入；產品圖片需要 `product.read`、退票證明需要 `order.read` |
+| 2 | 安全 | 不限副檔名，`image/` 開頭的一律內嵌顯示；產品圖片上傳只檢查檔名含 `.jpg` 等字樣 | `a.jpg.svg` 能上傳，再以 `image/svg+xml` 內嵌回傳，svg 可夾帶腳本 | 已處理（2026-12-16 使用者決定）：產品圖片只回 jpg、jpeg、png、gif，退票證明只回 pdf，其他當作查無檔案 |
+| 3 | 正確性 | 另有規格沒寫的類別 `ReportWeeklyCsv`；規格的 `Video` 沒有任何上傳程式 | 前端只用 ProductImage、RefundDoc | 已處理（2026-12-16 使用者決定）：只收 ProductImage、RefundDoc，其他類別用到時再加 |
+| 4 | 正確性 | 新版自行加了三項檔名檢核，事後才確認：長度 ≤255、含作業系統不能用在檔名的字元、含反斜線，回 400（長度回「檔案名稱最多 255 字」，另兩項回「檔案名稱不正確」） | 正式環境檔案根目錄為 `C:\FileData\...`（`appsettings.json`），是 Windows。舊版在 Windows 上遇到這三種檔名同樣回 400：反斜線被 `Path.GetFileName` 當成路徑分隔而回「fileName 檔名不合法」；不能用的字元與超過 255 字的檔名存不進去，回「查無檔案資料」。差別只在訊息 | 已處理（2026-12-17 使用者決定）：保留；寫成差異測試 `差異_檔案名稱不正確` |

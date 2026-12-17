@@ -1,0 +1,1183 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LionTech.Entity</name>
+    </assembly>
+    <members>
+        <member name="P:LionTech.Entity.DBEntity.ProviderName">
+            <summary>
+            提供者名稱
+            </summary>
+        </member>
+        <member name="P:LionTech.Entity.DBEntity.Database">
+            <summary>
+            資料庫
+            </summary>
+        </member>
+        <member name="P:LionTech.Entity.DBEntity.UserID">
+            <summary>
+            使用者ID
+            </summary>
+        </member>
+        <member name="P:LionTech.Entity.DBEntity.Password">
+            <summary>
+            使用者密碼
+            </summary>
+        </member>
+        <member name="P:LionTech.Entity.DBEntity.CommandText">
+            <summary>
+            指令
+            </summary>
+        </member>
+        <member name="P:LionTech.Entity.DBEntity.DataRowCount">
+            <summary>
+            資料筆數
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBEntity.DBTableRow">
+            <summary>
+            資料行物件
+            </summary>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.DBTableRow.DeserializeFromJson(System.String)">
+            <summary>
+            Json String 反序列化
+            </summary>
+            <param name="jsonString"></param>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.DBTableRow.DeserializeFromDictionary(System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            Dictionary 反序列化
+            </summary>
+            <param name="dict"></param>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.DBTableRow.GetListSerializeToJson(System.String,System.Collections.Generic.IEnumerable{LionTech.Entity.DBEntity.DBTableRow})">
+            <summary>
+            取得Json String序列化清單
+            </summary>
+            <param name="listName"></param>
+            <param name="dbTableRowList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.DBTableRow.SerializeToJson">
+            <summary>
+            取得Json String序列化
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.DBTableRow.DeserializeFromXml(System.String)">
+            <summary>
+            XML 反序列化
+            </summary>
+            <param name="xmlString"></param>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.DBTableRow.SerializeToXml(System.Boolean)">
+            <summary>
+            XML 序列化
+            </summary>
+            <param name="cdataSection"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.DBTableRow.SerializeToXml">
+            <summary>
+            XML 序列化
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:LionTech.Entity.DBEntity.DBTable">
+            <summary>
+            資料表物件
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBEntity.DBCulture">
+            <summary>
+            語系
+            </summary>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.DBCulture.GetCultureTableNM(System.Object,LionTech.Entity.DBObject)">
+            <summary>
+            取得資料表語系名稱
+            </summary>
+            <param name="enumDataBase"></param>
+            <param name="tableNM"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.DBCulture.GetCultureFieldNM(LionTech.Entity.DBObject)">
+            <summary>
+            取得欄位語系名稱
+            </summary>
+            <param name="fieldNM"></param>
+            <returns></returns>
+        </member>
+        <member name="T:LionTech.Entity.DBEntity.ISelectItem">
+            <summary>
+            選單項目
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBEntity.IExtendedSelectItem">
+            <summary>
+            擴充選單項目
+            </summary>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.GetTableNM(System.Object,LionTech.Entity.DBObject)">
+            <summary>
+            取得資料表語系名稱
+            </summary>
+            <param name="enumDataBase"></param>
+            <param name="tableNM"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.#ctor(System.String,System.String)">
+            <summary>
+            資料庫實體
+            </summary>
+            <param name="connectionString">連線字串</param>
+            <param name="providerName">提供者名稱</param>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.#ctor(System.String,System.String,System.Object)">
+            <summary>
+            資料庫實體
+            </summary>
+            <param name="connectionString">連線字串</param>
+            <param name="providerName">提供者名稱</param>
+            <param name="enumDataRowCount">資料筆數</param>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.SetConnection(System.String,System.String)">
+            <summary>
+            設定連線方式
+            </summary>
+            <param name="connectionString">連線字串</param>
+            <param name="providerName">提供者名稱</param>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.GetCommandText(System.String,System.String,System.Collections.Generic.List{LionTech.Entity.DBParameter})">
+            <summary>
+            取得指令
+            </summary>
+            <param name="providerName">提供者名稱</param>
+            <param name="commandText">指令</param>
+            <param name="dbParameters">參數</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.DBTypeMemberwiseClone(System.Object,System.Object)">
+            <summary>
+            複製DBType成員
+            </summary>
+            <param name="source"></param>
+            <param name="target"></param>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.GetDataTable(System.String,System.Collections.Generic.List{LionTech.Entity.DBParameter})">
+            <summary>
+            取得資料表
+            </summary>
+            <param name="commandText">指令</param>
+            <param name="parameters">參數</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.GetDataTable(System.String,System.Collections.Generic.List{LionTech.Entity.DBParameter},System.Object)">
+            <summary>
+            取得資料表
+            </summary>
+            <param name="commandText">指令</param>
+            <param name="parameters">參數</param>
+            <param name="enumDataRowCount">資料筆數</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.ExecuteNonQuery(System.String,System.Collections.Generic.List{LionTech.Entity.DBParameter})">
+            <summary>
+            執行語法
+            </summary>
+            <param name="commandText">指令</param>
+            <param name="parameters">參數</param>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.ExecuteScalar(System.String,System.Collections.Generic.List{LionTech.Entity.DBParameter})">
+            <summary>
+            取得單一欄位資料
+            </summary>
+            <param name="commandText">指令</param>
+            <param name="parameters">參數</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.GetEntityList``1(System.String,System.Collections.Generic.List{LionTech.Entity.DBParameter},System.Object[])">
+            <summary>
+            取得實體清單
+            </summary>
+            <typeparam name="T">資料行實體型別</typeparam>
+            <param name="commandText">指令</param>
+            <param name="parameters">參數</param>
+            <param name="trArgs"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.GetEntityList``1(System.String,System.Collections.Generic.List{LionTech.Entity.DBParameter},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Object[])">
+            <summary>
+            取得實體清單
+            </summary>
+            <typeparam name="T">資料行實體型別</typeparam>
+            <param name="commandText">指令</param>
+            <param name="parameters">參數</param>
+            <param name="pageSize">大小</param>
+            <param name="pageIndex">頁數指標</param>
+            <param name="trArgs"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBEntity.GetMongoDocList(System.String,System.Collections.Generic.List{LionTech.Entity.DBParameter})">
+            <summary>
+            取得Mongo文件清單
+            </summary>
+            <param name="commandText">指令</param>
+            <param name="parameters">參數</param>
+            <returns></returns>
+        </member>
+        <member name="T:LionTech.Entity.DBParameter">
+            <summary>
+            DB 參數
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.EnumDBDataType">
+            <summary>
+            資料型別
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.EnumHtmlFormat">
+            <summary>
+            Html格式化
+            </summary>
+        </member>
+        <member name="F:LionTech.Entity.EnumHtmlFormat.Money">
+            <summary>
+            元(變動二位小數)
+            </summary>
+        </member>
+        <member name="F:LionTech.Entity.EnumHtmlFormat.MoneyFloat">
+            <summary>
+            元(固定二位小數)
+            </summary>
+        </member>
+        <member name="F:LionTech.Entity.EnumHtmlFormat.ExchangeRate">
+            <summary>
+            匯率(變動四位小數)
+            </summary>
+        </member>
+        <member name="F:LionTech.Entity.EnumHtmlFormat.Integer">
+            <summary>
+            元(整數)
+            </summary>
+        </member>
+        <member name="F:LionTech.Entity.EnumHtmlFormat.Thousand">
+            <summary>
+            千1,000
+            </summary>
+        </member>
+        <member name="F:LionTech.Entity.EnumHtmlFormat.TenThousand">
+            <summary>
+            萬10,000
+            </summary>
+        </member>
+        <member name="F:LionTech.Entity.EnumHtmlFormat.Million">
+            <summary>
+            百萬1,000,000
+            </summary>
+        </member>
+        <member name="F:LionTech.Entity.EnumHtmlFormat.HundredMillion">
+            <summary>
+            億100,000,000
+            </summary>
+        </member>
+        <member name="F:LionTech.Entity.EnumHtmlFormat.Billion">
+            <summary>
+            十億1,000,000,000
+            </summary>
+        </member>
+        <member name="F:LionTech.Entity.EnumHtmlFormat.Percent">
+            <summary>
+            百分比(二位小數)
+            </summary>
+        </member>
+        <member name="F:LionTech.Entity.EnumHtmlFormat.PercentInteger">
+            <summary>
+            百分比(整數)
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.EnumYN">
+            <summary>
+            Y、N
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.IDBType">
+            <summary>
+            DB類型介面
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBStringType">
+            <summary>
+            DB字串
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBIntType">
+            <summary>
+            DB數字
+            </summary>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.ExecPlus(System.Int32)">
+            <summary>
+            相加
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.ExecPlus(System.Decimal)">
+            <summary>
+            相加
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.ExecMinus(System.Int32)">
+            <summary>
+            相減
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.ExecMinus(System.Decimal)">
+            <summary>
+            相減
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.ExecTimes(System.Int32)">
+            <summary>
+            相乘
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.ExecTimes(System.Decimal)">
+            <summary>
+            相乘
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.ExecDivide(System.Int32)">
+            <summary>
+            相除
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.ExecDivide(System.Decimal)">
+            <summary>
+            相除
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.Plus(System.Int32)">
+            <summary>
+            相加
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.Plus(System.Decimal)">
+            <summary>
+            相加
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.Plus(LionTech.Entity.DBIntType)">
+            <summary>
+            相加
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.Minus(System.Int32)">
+            <summary>
+            相減
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.Minus(System.Decimal)">
+            <summary>
+            相減
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.Minus(LionTech.Entity.DBIntType)">
+            <summary>
+            相減
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.Times(System.Int32)">
+            <summary>
+            相乘
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.Times(System.Decimal)">
+            <summary>
+            相乘
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.Times(LionTech.Entity.DBIntType)">
+            <summary>
+            相乘
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.Divide(System.Int32)">
+            <summary>
+            相除
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.Divide(System.Decimal)">
+            <summary>
+            相除
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBIntType.Divide(LionTech.Entity.DBIntType)">
+            <summary>
+            相除
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="T:LionTech.Entity.DBBigIntType">
+            <summary>
+            DB數字
+            </summary>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.ExecPlus(System.Int64)">
+            <summary>
+            相加
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.ExecPlus(System.Decimal)">
+            <summary>
+            相加
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.ExecMinus(System.Int64)">
+            <summary>
+            相減
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.ExecMinus(System.Decimal)">
+            <summary>
+            相減
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.ExecTimes(System.Int64)">
+            <summary>
+            相乘
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.ExecTimes(System.Decimal)">
+            <summary>
+            相乘
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.ExecDivide(System.Int64)">
+            <summary>
+            相除
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.ExecDivide(System.Decimal)">
+            <summary>
+            相除
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.Plus(System.Int64)">
+            <summary>
+            相加
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.Plus(System.Decimal)">
+            <summary>
+            相加
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.Plus(LionTech.Entity.DBBigIntType)">
+            <summary>
+            相加
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.Minus(System.Int64)">
+            <summary>
+            相減
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.Minus(System.Decimal)">
+            <summary>
+            相減
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.Minus(LionTech.Entity.DBBigIntType)">
+            <summary>
+            相減
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.Times(System.Int64)">
+            <summary>
+            相乘
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.Times(System.Decimal)">
+            <summary>
+            相乘
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.Times(LionTech.Entity.DBBigIntType)">
+            <summary>
+            相乘
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.Divide(System.Int64)">
+            <summary>
+            相除
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.Divide(System.Decimal)">
+            <summary>
+            相除
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.DBBigIntType.Divide(LionTech.Entity.DBBigIntType)">
+            <summary>
+            相除
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="T:LionTech.Entity.DBObject">
+            <summary>
+            DB物件
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBXmlNode">
+            <summary>
+            DB XML節點
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBNumeric">
+            <summary>
+            numeric
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBDateTime">
+            <summary>
+            datetime
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBChar">
+            <summary>
+            char
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBVarChar">
+            <summary>
+            varchar
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBText">
+            <summary>
+            text
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBNChar">
+            <summary>
+            nchar
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBNVarChar">
+            <summary>
+            nvarchar
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBNText">
+            <summary>
+            ntext
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBTinyInt">
+            <summary>
+            tinyint
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBBit">
+            <summary>
+            bit
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBSmallInt">
+            <summary>
+            smallint
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBInt">
+            <summary>
+            int
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.DBBigInt">
+            <summary>
+            bigint
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.EntityException">
+            <summary>
+            實體例外
+            </summary>
+        </member>
+        <member name="P:LionTech.Entity.EntityException.EntityMessage">
+            <summary>
+            錯誤訊息類型
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.EnumPathType">
+            <summary>
+            路徑類型
+            </summary>
+        </member>
+        <member name="F:LionTech.Entity.EnumPathType.Physical">
+            <summary>
+            實體路徑
+            </summary>
+        </member>
+        <member name="F:LionTech.Entity.EnumPathType.WebSite">
+            <summary>
+            網址
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.EnumFilenameExtension">
+            <summary>
+            附檔名
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.FileEntity">
+            <summary>
+            實體檔案
+            </summary>
+        </member>
+        <member name="M:LionTech.Entity.FileEntity.CheckPathIsPhysical">
+            <summary>
+            確認是否實體檔案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.FileEntity.CheckPathIsPhysical(System.String)">
+            <summary>
+            確認是否實體檔案
+            </summary>
+            <param name="path"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.FileEntity.ReadFile(System.String)">
+            <summary>
+            讀取檔案
+            </summary>
+            <param name="filePath"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.FileEntity.CreateNewFile(System.String,System.String)">
+            <summary>
+            建立新檔案
+            </summary>
+            <param name="filePath"></param>
+            <param name="writtenStream"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.FileEntity.CreateFile(System.String)">
+            <summary>
+            建立檔案
+            </summary>
+            <param name="writtenStream"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.FileEntity.ModifyFile(System.String)">
+            <summary>
+            異動檔案
+            </summary>
+            <param name="writtenStream"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.FileEntity.DeleteFile">
+            <summary>
+            刪除檔案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.FileEntity.LoadHttpStream">
+            <summary>
+            載入網址資料流
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.FileEntity.LoadHttpStream(System.String)">
+            <summary>
+            載入網址資料流
+            </summary>
+            <param name="path"></param>
+            <returns></returns>
+        </member>
+        <member name="T:LionTech.Entity.IFileFun">
+            <summary>
+            檔案方法
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.XMLFileEntity">
+            <summary>
+            XML檔案實體
+            </summary>
+        </member>
+        <member name="M:LionTech.Entity.XMLFileEntity.GetEntity``1">
+            <summary>
+            取得實體
+            </summary>
+            <typeparam name="T"></typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.XMLFileEntity.SetContent(LionTech.Entity.DBEntity.DBTableRow)">
+            <summary>
+            設定內容
+            </summary>
+            <param name="content"></param>
+        </member>
+        <member name="M:LionTech.Entity.XMLFileEntity.SetContent(System.Xml.XmlDocument)">
+            <summary>
+            設定內容
+            </summary>
+            <param name="content"></param>
+        </member>
+        <member name="M:LionTech.Entity.XMLFileEntity.SaveAs(System.String)">
+            <summary>
+            另存檔案
+            </summary>
+            <param name="savePath"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.XMLFileEntity.Save">
+            <summary>
+            存檔
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.XMLFileEntity.Delete">
+            <summary>
+            刪除檔案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:LionTech.Entity.PDFFileEntity">
+            <summary>
+            PDF實體檔案
+            </summary>
+        </member>
+        <member name="M:LionTech.Entity.PDFFileEntity.SetContent(System.Web.UI.HtmlControls.HtmlTable)">
+            <summary>
+            設定內容
+            </summary>
+            <param name="content"></param>
+        </member>
+        <member name="M:LionTech.Entity.PDFFileEntity.SaveAs(System.String)">
+            <summary>
+            另存檔案
+            </summary>
+            <param name="savePath"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.PDFFileEntity.Save">
+            <summary>
+            存檔
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.PDFFileEntity.Delete">
+            <summary>
+            刪除檔案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:LionTech.Entity.XlsFileEntity">
+            <summary>
+            Excel實體檔案
+            </summary>
+        </member>
+        <member name="M:LionTech.Entity.XlsFileEntity.SetHtmlAttribute(System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            設定Html屬性
+            </summary>
+            <param name="attributes"></param>
+        </member>
+        <member name="M:LionTech.Entity.XlsFileEntity.SetMetaAttribute(System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            設定Meta屬性
+            </summary>
+            <param name="attributes"></param>
+        </member>
+        <member name="M:LionTech.Entity.XlsFileEntity.CreateXlsSheet(System.Int32,System.Int32,System.Boolean,System.Boolean,System.Int32)">
+            <summary>
+            建立活頁簿
+            </summary>
+            <param name="topRows"></param>
+            <param name="bottomRows"></param>
+            <param name="repeatHeader"></param>
+            <param name="repeatFooter"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.XlsFileEntity.SaveAs(System.String)">
+            <summary>
+            另存檔案
+            </summary>
+            <param name="savePath"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.XlsFileEntity.Save">
+            <summary>
+            存檔
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.XlsFileEntity.Delete">
+            <summary>
+            刪除檔案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:LionTech.Entity.HtmlFileEntity">
+            <summary>
+            Html實體檔案
+            </summary>
+        </member>
+        <member name="M:LionTech.Entity.HtmlFileEntity.SetHtmlAttribute(System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            設定Html屬性
+            </summary>
+            <param name="attributes"></param>
+        </member>
+        <member name="M:LionTech.Entity.HtmlFileEntity.SetMetaAttribute(System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            設定Meta屬性
+            </summary>
+            <param name="attributes"></param>
+        </member>
+        <member name="M:LionTech.Entity.HtmlFileEntity.CreateHtmlDocument(System.Int32,System.Int32,System.Boolean,System.Boolean,System.Int32)">
+            <summary>
+            建立Html文件
+            </summary>
+            <param name="topRows"></param>
+            <param name="bottomRows"></param>
+            <param name="repeatHeader"></param>
+            <param name="repeatFooter"></param>
+            <param name="pageSize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.HtmlFileEntity.SaveAs(System.String)">
+            <summary>
+            另存檔案
+            </summary>
+            <param name="savePath"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.HtmlFileEntity.Save">
+            <summary>
+            存檔
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.HtmlFileEntity.Delete">
+            <summary>
+            刪除檔案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:LionTech.Entity.MongoEntity">
+            <summary>
+            Mongo實體
+            </summary>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.#ctor(System.String,System.String)">
+            <summary>
+            Mongo實體
+            </summary>
+            <param name="connectionString">連線字串</param>
+            <param name="providerName">提供者</param>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.Select``1(LionTech.Entity.MongoEntity.MongoCommand)">
+            <summary>
+            查詢
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="command">指令</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.Max``1(LionTech.Entity.MongoEntity.MongoCommand)">
+            <summary>
+            取最大值
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="command"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.Select``1(LionTech.Entity.MongoEntity.MongoCommand,System.Collections.Generic.List{LionTech.Entity.DBParameter})">
+            <summary>
+            查詢
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="command">指令</param>
+            <param name="dbParameters">參數</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.SelectDocJsonString(System.String,System.String)">
+            <summary>
+            查詢文件
+            </summary>
+            <param name="collectionName">集合名稱</param>
+            <param name="id">id</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.Insert(LionTech.Entity.MongoEntity.MongoCommand,System.Collections.Generic.List{LionTech.Entity.DBParameter})">
+            <summary>
+            寫入
+            </summary>
+            <param name="command">指令</param>
+            <param name="dbParameters">參數</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.Insert(LionTech.Entity.MongoEntity.MongoCommand,System.Collections.Generic.List{LionTech.Entity.DBParameters})">
+            <summary>
+            寫入
+            </summary>
+            <param name="command">指令</param>
+            <param name="dbParametersList">參數</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.Insert(LionTech.Entity.MongoEntity.MongoCommand,LionTech.Entity.ITableRow)">
+            <summary>
+            寫入
+            </summary>
+            <param name="command">指令</param>
+            <param name="tableRow">參數</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.Insert(LionTech.Entity.MongoEntity.MongoCommand,System.Collections.Generic.IEnumerable{LionTech.Entity.ITableRow})">
+            <summary>
+            寫入
+            </summary>
+            <param name="command">指令</param>
+            <param name="tableRowList">參數</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.InsertDoc(System.String,System.String)">
+            <summary>
+            寫入文件
+            </summary>
+            <param name="collectionName">集合名稱</param>
+            <param name="jsonData">Json資料</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.InsertDocs(System.String,System.String)">
+            <summary>
+            寫入文件清單
+            </summary>
+            <param name="collectionName">集合名稱</param>
+            <param name="jsonDataList">Json資料清單</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.CreateCollection(System.String)">
+            <summary>
+            建立集合
+            </summary>
+            <param name="collectionName">集合名稱</param>
+            <returns>執行結果</returns>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.DropCollection(System.String)">
+            <summary>
+            移除集合
+            </summary>
+            <param name="collectionName">集合名稱</param>
+            <returns>執行結果</returns>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.Update(LionTech.Entity.MongoEntity.MongoCommand)">
+            <summary>
+            更新
+            </summary>
+            <param name="command">指令</param>
+            <returns></returns>
+        </member>
+        <member name="T:LionTech.Entity.MongoEntity.EnumConditionType">
+            <summary>
+            條件種類
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.MongoEntity.EnumOperatorType">
+            <summary>
+            操作種類
+            </summary>
+        </member>
+        <member name="T:LionTech.Entity.MongoEntity.EnumSortType">
+            <summary>
+            排序種類
+            </summary>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.MongoDocument.DeserializeFromJson(System.String)">
+            <summary>
+            Json String 反序列化
+            </summary>
+            <param name="jsonString"></param>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.MongoDocument.DeserializeFromDictionary(System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            Dictionary 反序列化
+            </summary>
+            <param name="dict"></param>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.MongoDocument.SerializeToJson">
+            <summary>
+            取得Json String序列化
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:LionTech.Entity.MongoEntity.MongoCommand">
+            <summary>
+            Mongo操作指令
+            </summary>
+        </member>
+        <member name="P:LionTech.Entity.MongoEntity.MongoCommand.TableName">
+            <summary>
+            資料表名稱
+            </summary>
+        </member>
+        <member name="P:LionTech.Entity.MongoEntity.MongoCommand.RowCount">
+            <summary>
+            資料筆數
+            </summary>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.MongoCommand.#ctor(System.String)">
+            <summary>
+            Mongo操作指令
+            </summary>
+            <param name="tableName">資料表名稱</param>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.MongoCommand.#ctor(System.String,System.Int32)">
+            <summary>
+            Mongo操作指令
+            </summary>
+            <param name="tableName">資料表名稱</param>
+            <param name="rowCount">資料筆數</param>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.MongoCommand.Clear">
+            <summary>
+            清除
+            </summary>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.MongoCommand.SetRowCount(System.Int32)">
+            <summary>
+            設定資料筆數
+            </summary>
+            <param name="rowCount"></param>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.MongoCommand.AddFields(LionTech.Entity.MongoEntity.EnumSpecifiedFieldType,System.String)">
+            <summary>
+            增加欄位
+            </summary>
+            <param name="specifiedFieldType"></param>
+            <param name="fieldName"></param>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.MongoCommand.AddFieldsFor``2(System.Func{``0,``1})">
+            <summary>
+            增加欄位
+            </summary>
+            <typeparam name="TSource"></typeparam>
+            <typeparam name="TResult"></typeparam>
+            <param name="selector"></param>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.MongoCommand.AddQuery(LionTech.Entity.MongoEntity.EnumConditionType,LionTech.Entity.MongoEntity.EnumOperatorType,System.String)">
+            <summary>
+            增加查詢條件
+            </summary>
+            <param name="conditionType"></param>
+            <param name="operatorType"></param>
+            <param name="fieldName"></param>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.MongoCommand.AddQuery(LionTech.Entity.MongoEntity.EnumConditionType,LionTech.Entity.MongoEntity.EnumOperatorType,System.String,System.Object)">
+            <summary>
+            增加查詢條件
+            </summary>
+            <param name="conditionType"></param>
+            <param name="operatorType"></param>
+            <param name="fieldName"></param>
+            <param name="fieldValue"></param>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.MongoCommand.AddQueryBetween(LionTech.Entity.MongoEntity.EnumConditionType,System.String,System.Object,System.Object)">
+            <summary>
+            增加Between查詢條件
+            </summary>
+            <param name="conditionType"></param>
+            <param name="fieldName"></param>
+            <param name="startValue"></param>
+            <param name="endValue"></param>
+        </member>
+        <member name="M:LionTech.Entity.MongoEntity.MongoCommand.AddSortBy(LionTech.Entity.MongoEntity.EnumSortType,System.String)">
+            <summary>
+            增加排序
+            </summary>
+            <param name="sortType"></param>
+            <param name="fieldName"></param>
+        </member>
+    </members>
+</doc>

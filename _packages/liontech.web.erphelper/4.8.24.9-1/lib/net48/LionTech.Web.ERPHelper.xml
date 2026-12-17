@@ -1,0 +1,1891 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LionTech.Web.ERPHelper</name>
+    </assembly>
+    <members>
+        <member name="T:LionTech.Web.ERPHelper.ButtonHelpers">
+            <summary>
+            Button Helpers
+            </summary>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.ButtonHelpers.ButtonClient(System.Web.Mvc.HtmlHelper,System.String,System.String,System.String)">
+            <summary>
+            ButtonClient
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="buttonName"></param>
+            <param name="value"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="View" language="C#">
+            @Html.ButtonClient("SearchButton", "Search", "btn")
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function SearchButton_onClick(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.ButtonHelpers.ButtonSubmit(System.Web.Mvc.HtmlHelper,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            ButtonSubmit
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="controller"></param>
+            <param name="action"></param>
+            <param name="buttonName"></param>
+            <param name="value"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="View" language="C#">
+            @Html.ButtonSubmit("Home", "Index", "SearchButton", "Search", "btn")
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function SearchButton_onClick(srcElement)
+            {
+                return true; // ture = submit form
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.ConfirmDialogCss.Border">
+            <summary>外層邊界
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.ConfirmDialogCss.Table">
+            <summary>邊界內Table框架
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.ConfirmDialogCss.Title">
+            <summary>標題樣式
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.ConfirmDialogCss.Content">
+            <summary>內容樣式
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.ConfirmDialogCss.MessageFrame">
+            <summary>訊息框架
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.ConfirmDialogCss.Message">
+            <summary>訊息
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.ConfirmDialogCss.ButtonFrame">
+            <summary>按鈕框架
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.MessageBoxCss.Div">
+            <summary>最外層Div
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.MessageBoxCss.Border">
+            <summary>外層邊界
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.MessageBoxCss.Table">
+            <summary>邊界內Table框架
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.MessageBoxCss.Title">
+            <summary>標題樣式
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.MessageBoxCss.Content">
+            <summary>內容樣式
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.MessageBoxCss.MessageFrame">
+            <summary>訊息框架
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.MessageBoxCss.Message">
+            <summary>訊息
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.MessageBoxCss.ButtonFrame">
+            <summary>按鈕框架
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.MessageBoxCss.Button">
+            <summary>按鈕
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.PagerCss.Table">
+            <summary>外層Table框架
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.PagerCss.LeftFrame">
+            <summary>框架內左邊區塊
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.PagerCss.FirstPage">
+            <summary>首頁
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.PagerCss.PrevPage">
+            <summary>上頁
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.PagerCss.NextPage">
+            <summary>下頁
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.PagerCss.LastPage">
+            <summary>末頁
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.PagerCss.MiddleFrame">
+            <summary>框架內中間區塊
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.PagerCss.RightFrame">
+            <summary>框架內右邊區塊
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.PagerCss.RowCount">
+            <summary>總共資料筆數
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.PagerCss.TextBox">
+            <summary>文字輸入樣式
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.PagerCss.ComboBox">
+            <summary>下拉選單樣式
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.PagerCss.PageCount">
+            <summary>總共資料頁數
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.TabStripCss.Border">
+            <summary>外層邊界
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.TabStripCss.Table">
+            <summary>邊界內Table框架
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.TabStripCss.LeftInterval">
+            <summary>左邊空白間距
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.TabStripCss.Tab">
+            <summary>未選中頁籤樣式
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.TabStripCss.TabFocused">
+            <summary>已選中頁籤樣式
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.TabStripCss.TabTable">
+            <summary>頁籤內Table框架
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.TabStripCss.TabInterval">
+            <summary>頁籤間空白間距
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.BasicCodeCss.Text">
+            <summary>文字輸入樣式
+            </summary>
+        </member>
+        <member name="P:LionTech.Web.ERPHelper.BasicCodeCss.Button">
+            <summary>按鈕樣式
+            </summary>
+        </member>
+        <member name="T:LionTech.Web.ERPHelper.BeginFormSubmitHelper">
+            <summary>
+            BeginFormSubmit Helper
+            </summary>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.BeginFormSubmitHelper.BeginFormSubmit(System.Web.Mvc.HtmlHelper,System.String,LionTech.Web.ERPHelper.EnumActionType,System.String)">
+            <summary>
+            BeginFormSubmit
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="formID"></param>
+            <param name="ExecAction"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="View" language="C#">
+            using (Html.BeginFormSubmit("Form"))
+            {
+            }
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Form_onLoad(formElement)
+            {
+                // do something
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="T:LionTech.Web.ERPHelper.IconHelpers">
+            <summary>
+            Icon Helpers
+            </summary>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.IconHelpers.IconClient(System.Web.Mvc.HtmlHelper,System.String,System.String,System.Boolean,System.Collections.Generic.List{System.String})">
+            <summary>
+            IconClient
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="buttonName"></param>
+            <param name="iconStyle"></param>
+            <param name="isSignBlank"></param>
+            <param name="keys"></param>
+            <returns></returns>
+            <example>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.IconClient("SearchButton", "icon-search", isSignBlank:true, keys:new List<string> { "Select" })
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function SearchButton_onClick(srcElement, keys)
+            {
+                var excuteType = keys[1]; // Select
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.IconHelpers.IconSubmit(System.Web.Mvc.HtmlHelper,System.String,System.String,System.String,System.String,System.Boolean,System.Collections.Generic.List{System.String})">
+            <summary>
+            IconSubmit
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="controller"></param>
+            <param name="action"></param>
+            <param name="buttonName"></param>
+            <param name="iconStyle"></param>
+            <param name="isSignBlank"></param>
+            <param name="keys"></param>
+            <returns></returns>
+            <example>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.IconSubmit("Home", "Index", "SearchButton", "icon-search", isSignBlank:true, keys:new List<string> { "Select" })
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function SearchButton_onClick(srcElement, keys)
+            {
+                var excuteType = keys[1]; // Select
+                return true; // ture = submit form
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="T:LionTech.Web.ERPHelper.ImageHelpers">
+            <summary>
+            Image Helpers
+            </summary>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.ImageHelpers.ImageButton(System.Web.Mvc.HtmlHelper,System.String,System.String,System.String)">
+            <summary>
+            ImageButton
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="imageID"></param>
+            <param name="imageURL"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.ImageButton("SearchImage", "http://{imageUrl}/Content/Search.png")
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function SearchImage_onClick(srcElement, keys)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.ImageHelpers.Image(System.Web.Mvc.HtmlHelper,System.String,System.String,System.String)">
+            <summary>
+            Image
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="imageURL"></param>
+            <param name="imageID"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.Image("http://{imageUrl}/Content/Search.png")
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="T:LionTech.Web.ERPHelper.InputCheckBoxHelper">
+            <summary>
+            InputCheckBox Helper
+            </summary>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputCheckBoxHelper.InputCheckBoxListFor``2(System.Web.Mvc.HtmlHelper{``0},System.Linq.Expressions.Expression{System.Func{``0,``1}},System.Collections.Generic.Dictionary{System.String,System.String},System.Int32,System.Boolean,System.String)">
+            <summary>
+            InputCheckBoxListFor
+            </summary>
+            <typeparam name="TModel"></typeparam>
+            <typeparam name="TValue"></typeparam>
+            <param name="htmlHelper"></param>
+            <param name="expression"></param>
+            <param name="dictionary"></param>
+            <param name="columnNumber"></param>
+            <param name="isDisabled"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                public List<string> CarList { get; set; }
+                public Dictionary<string, string> CarDictionary { get; private set; }
+            
+                public void GetCarDictionary()
+                {
+                    CarDictionary = new Dictionary<string, string>
+                                    {
+                                        { "Benz", "賓士" },
+                                        { "BMW", "寶馬" }
+                                    };
+                }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.InputCheckBoxListFor(model => model.CarList, Model.CarDictionary)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function CarList_onClick(srcElement)
+            {
+                return true;
+            }
+            
+            function CarList_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputCheckBoxHelper.InputCheckBoxList(System.Web.Mvc.HtmlHelper,System.String,System.Collections.Generic.List{System.String},System.Collections.Generic.Dictionary{System.String,System.String},System.Int32,System.Boolean,System.String)">
+            <summary>
+            InputCheckBoxList
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="name"></param>
+            <param name="value"></param>
+            <param name="dictionary"></param>
+            <param name="columnNumber"></param>
+            <param name="isDisabled"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                public List<string> CarList { get; set; }
+                public Dictionary<string, string> CarDictionary { get; private set; }
+            
+                public void GetCarDictionary()
+                {
+                    CarDictionary = new Dictionary<string, string>
+                                    {
+                                        { "Benz", "賓士" },
+                                        { "BMW", "寶馬" }
+                                    };
+                }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.InputCheckBoxList("CarList", Model.CarList, Model.CarDictionary)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function CarList_onClick(srcElement)
+            {
+                return true;
+            }
+            
+            function CarList_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputCheckBoxHelper.InputCheckBox(System.Web.Mvc.HtmlHelper,System.String,System.String,System.String,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            InputCheckBox
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="name"></param>
+            <param name="text"></param>
+            <param name="value"></param>
+            <param name="isChecked"></param>
+            <param name="isDisabled"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.InputCheckBox("Car", "賓士", "Benz", false, isDisabled:false)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Car_onClick(srcElement)
+            {
+                return true;
+            }
+            
+            function Car_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="T:LionTech.Web.ERPHelper.InputComboHelper">
+            <summary>
+            InputCombo Helper
+            </summary>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputComboHelper.InputComboBoxFor``2(System.Web.Mvc.HtmlHelper{``0},System.Linq.Expressions.Expression{System.Func{``0,``1}},System.Collections.Generic.Dictionary{System.String,System.String},System.Boolean,System.String,System.String,System.Boolean,System.Nullable{System.Decimal},System.String)">
+            <summary>
+            InputComboBoxFor
+            </summary>
+            <typeparam name="TModel"></typeparam>
+            <typeparam name="TValue"></typeparam>
+            <param name="htmlHelper"></param>
+            <param name="expression"></param>
+            <param name="dictionary"></param>
+            <param name="isDisabled"></param>
+            <param name="TitleName"></param>
+            <param name="Title"></param>
+            <param name="Validation"></param>
+            <param name="styleWidth"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                public string Car { get; set; }
+                public Dictionary<string, string> CarDictionary { get; private set; }
+            
+                public void GetCarDictionary()
+                {
+                    CarDictionary = new Dictionary<string, string>
+                                    {
+                                        { "Benz", "賓士" },
+                                        { "BMW", "寶馬" }
+                                    };
+                }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.InputComboBoxFor(model => model.Car, Model.CarDictionary)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Car_onChange(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputComboHelper.InputComboBox(System.Web.Mvc.HtmlHelper,System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String},System.Boolean,System.String,System.String,System.Boolean,System.Boolean,System.Nullable{System.Decimal},System.String)">
+            <summary>
+            InputComboBox
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="name"></param>
+            <param name="value"></param>
+            <param name="dictionary"></param>
+            <param name="isDisabled"></param>
+            <param name="TitleName"></param>
+            <param name="Title"></param>
+            <param name="Validation"></param>
+            <param name="IsRequired"></param>
+            <param name="styleWidth"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                public string Car { get; set; }
+                public Dictionary<string, string> CarDictionary { get; private set; }
+            
+                public void GetCarDictionary()
+                {
+                    CarDictionary = new Dictionary<string, string>
+                                    {
+                                        { "Benz", "賓士" },
+                                        { "BMW", "寶馬" }
+                                    };
+                }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.InputComboBox("Car", Model.Car, Model.CarDictionary)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Car_onChange(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputComboHelper.InputComboBoxFor``2(System.Web.Mvc.HtmlHelper{``0},System.Linq.Expressions.Expression{System.Func{``0,``1}},System.Collections.Generic.List{LionTech.Web.ERPHelper.ExtendedSelectListItem},System.Boolean,System.String,System.String,System.Boolean,System.Nullable{System.Decimal},System.String)">
+            <summary>
+            InputComboBoxFor
+            </summary>
+            <typeparam name="TModel"></typeparam>
+            <typeparam name="TValue"></typeparam>
+            <param name="htmlHelper"></param>
+            <param name="expression"></param>
+            <param name="selectList"></param>
+            <param name="isDisabled"></param>
+            <param name="TitleName"></param>
+            <param name="Title"></param>
+            <param name="Validation"></param>
+            <param name="styleWidth"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                public string Car { get; set; }
+                public List<ExtendedSelectListItem> CarSelectList { get; private set; }
+            
+                public void GetCarSelectList()
+                {
+                    CarSelectList = new List<ExtendedSelectListItem>();
+                    CarSelectList.Add(new ExtendedSelectListItem { Value = "Benz", Text = "賓士" });
+                    CarSelectList.Add(new ExtendedSelectListItem { Value = "BMW", Text = "寶馬", Selected = true });
+                }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.InputComboBoxFor(model => model.Car, Model.CarSelectList)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Car_onChange(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputComboHelper.InputComboBox(System.Web.Mvc.HtmlHelper,System.String,System.String,System.Collections.Generic.List{LionTech.Web.ERPHelper.ExtendedSelectListItem},System.Boolean,System.String,System.String,System.Boolean,System.Boolean,System.Nullable{System.Decimal},System.String)">
+            <summary>
+            InputComboBox
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="name"></param>
+            <param name="value"></param>
+            <param name="selectList"></param>
+            <param name="isDisabled"></param>
+            <param name="TitleName"></param>
+            <param name="Title"></param>
+            <param name="Validation"></param>
+            <param name="IsRequired"></param>
+            <param name="styleWidth"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                public string Car { get; set; }
+                public List<ExtendedSelectListItem> CarSelectList { get; private set; }
+            
+                public void GetCarSelectList()
+                {
+                    CarSelectList = new List<ExtendedSelectListItem>();
+                    CarSelectList.Add(new ExtendedSelectListItem { Value = "Benz", Text = "賓士" });
+                    CarSelectList.Add(new ExtendedSelectListItem { Value = "BMW", Text = "寶馬", Selected = true });
+                }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.InputComboBox("Car", Model.Car, Model.CarSelectList)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Car_onChange(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputHelpers.GetSelectListItem(System.Collections.Generic.Dictionary{System.String,System.String},System.String)">
+            <summary>
+            取得已被選取清單
+            </summary>
+            <param name="dictionary"></param>
+            <param name="value"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class Example
+            {
+                public static void Main()
+                {
+                    Dictionary<string, string> CarDictionary = 
+                        new Dictionary<string, string>
+                        {
+                            { "Benz", "賓士" },
+                            { "BMW", "寶馬" }
+                        };
+            
+                    List<SelectListItem> SelectListItem = InputHelpers.GetSelectListItem(CarDictionary, "BMW");
+            
+                    /* This SelectListItem result:
+                       |Value  |Text  |Selected|
+                       |"Benz" |"賓士"|false   |
+                       |"BMW " |"寶馬"|true    |
+                    */
+                }
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputHelpers.GetSelectListItem(System.Collections.Generic.Dictionary{System.String,System.String},System.Collections.Generic.List{System.String})">
+            <summary>
+            取得已被選取清單
+            </summary>
+            <param name="dictionary"></param>
+            <param name="value"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class Example
+            {
+                public static void Main()
+                {
+                    Dictionary<string, string> CarDictionary = 
+                        new Dictionary<string, string>
+                        {
+                            { "Benz", "賓士" },
+                            { "BMW", "寶馬" },
+                            { "Mazda", "馬自達" }
+                        };
+            
+                    List<string> values =
+                        new List<string>
+                        {
+                            { "Benz" },
+                            { "Mazda" }
+                        };
+            
+                    List<SelectListItem> SelectListItem = InputHelpers.GetSelectListItem(CarDictionary, values);
+            
+                    /* This SelectListItem result:
+                       |Value    |Text    |Selected|
+                       |"Benz"   |"賓士"  |true    |
+                       |"BMW "   |"寶馬"  |false   |
+                       |"Mazda " |"馬自達"|true    |
+                    */
+                }
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="F:LionTech.Web.ERPHelper.EnumInputType.Other">
+            <summary>
+            排除用
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.ERPHelper.EnumInputType.TextBox">
+            <summary>
+            什麼字都可以輸入
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.ERPHelper.EnumInputType.TextBoxInteger">
+            <summary>
+            正負數字
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.ERPHelper.EnumInputType.TextBoxDecimal">
+            <summary>
+            正負數有小數
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.ERPHelper.EnumInputType.TextBoxNumber">
+            <summary>
+            數字(>=0)
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.ERPHelper.EnumInputType.TextBoxAlphanumeric">
+            <summary>
+            英文,數字
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.ERPHelper.EnumInputType.TextBoxNotChinese">
+            <summary>
+            非中文
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.ERPHelper.EnumInputType.TextBoxChar8">
+            <summary>
+            八碼日期yyyyMMdd
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.ERPHelper.EnumInputType.TextBoxPassword">
+            <summary>
+            密碼
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.ERPHelper.EnumInputType.TextBoxHidden">
+            <summary>
+            隱藏
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.ERPHelper.EnumInputType.TextBoxDatePicker">
+            <summary>
+            小月曆
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.ERPHelper.EnumInputType.TextBoxIdNo">
+            <summary>
+            身份證
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.ERPHelper.EnumInputType.TextBoxInterval">
+            <summary>
+            日期區間
+            </summary>
+        </member>
+        <member name="F:LionTech.Web.ERPHelper.EnumInputType.TextBoxYearMonth">
+            <summary>
+            yyyyMM
+            </summary>
+        </member>
+        <member name="T:LionTech.Web.ERPHelper.DateRangeAttribute">
+            <summary>
+            日期區間
+            </summary>
+        </member>
+        <member name="T:LionTech.Web.ERPHelper.FileAttribute">
+            <summary>
+            檔案屬性
+            </summary>
+            <example>
+            <code title="Model" language="C#">
+            [File(4, "xls", "xlsx")]
+            public HttpPostedFileBase File { get; set; }
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.FileAttribute.#ctor(System.Double,System.String[])">
+            <summary>
+            檔案屬性
+            </summary>
+            <param name="fileSize">檔案大小，單位為MB</param>
+            <param name="fileExtensions">允許副檔名</param>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputRadioHelper.InputRadioButtonListFor``2(System.Web.Mvc.HtmlHelper{``0},System.Linq.Expressions.Expression{System.Func{``0,``1}},System.Collections.Generic.Dictionary{System.String,System.String},System.Int32,System.Boolean,System.String)">
+            <summary>
+            InputRadioButtonListFor
+            </summary>
+            <typeparam name="TModel"></typeparam>
+            <typeparam name="TValue"></typeparam>
+            <param name="htmlHelper"></param>
+            <param name="expression"></param>
+            <param name="dictionary"></param>
+            <param name="columnNumber"></param>
+            <param name="isDisabled"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                public string Car { get; set; }
+                public Dictionary<string, string> CarDictionary { get; private set; }
+            
+                public void GetCarDictionary()
+                {
+                    CarDictionary = new Dictionary<string, string>
+                                    {
+                                        { "Benz", "賓士" },
+                                        { "BMW", "寶馬" }
+                                    };
+                }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.InputRadioButtonListFor(model => model.Car, Model.CarDictionary)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Car_onClick(srcElement)
+            {
+                return true;
+            }
+            
+            function Car_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputRadioHelper.InputRadioButtonList(System.Web.Mvc.HtmlHelper,System.String,System.Collections.Generic.Dictionary{System.String,System.String},System.String,System.Int32,System.Boolean,System.String)">
+            <summary>
+            InputRadioButtonList
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="name"></param>
+            <param name="dictionary"></param>
+            <param name="value"></param>
+            <param name="columnNumber"></param>
+            <param name="isDisabled"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                public string Car { get; set; }
+                public Dictionary<string, string> CarDictionary { get; private set; }
+            
+                public void GetCarDictionary()
+                {
+                    CarDictionary = new Dictionary<string, string>
+                                    {
+                                        { "Benz", "賓士" },
+                                        { "BMW", "寶馬" }
+                                    };
+                }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.InputRadioButtonList("Car", Model.CarDictionary, Model.Car)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Car_onClick(srcElement)
+            {
+                return true;
+            }
+            
+            function Car_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputRadioHelper.InputRadioButton(System.Web.Mvc.HtmlHelper,System.String,System.String,System.String,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            InputRadioButton
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="name"></param>
+            <param name="text"></param>
+            <param name="value"></param>
+            <param name="isChecked"></param>
+            <param name="isDisabled"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.InputRadioButton("Car", "賓士", "Benz", false, isDisabled:false)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Car_onClick(srcElement)
+            {
+                return true;
+            }
+            
+            function Car_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputTextAreaHelper.InputTextAreaFor``2(System.Web.Mvc.HtmlHelper{``0},System.Linq.Expressions.Expression{System.Func{``0,``1}},System.Int32,System.Int32,System.Boolean,System.String,System.String,System.Boolean,System.Boolean,System.String,System.String)">
+            <summary>
+            InputTextAreaFor
+            </summary>
+            <typeparam name="TModel"></typeparam>
+            <typeparam name="TValue"></typeparam>
+            <param name="htmlHelper"></param>
+            <param name="expression"></param>
+            <param name="rows"></param>
+            <param name="cols"></param>
+            <param name="ReadOnly"></param>
+            <param name="TitleName"></param>
+            <param name="Title"></param>
+            <param name="Validation"></param>
+            <param name="IsRedText"></param>
+            <param name="style"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                [Required]
+                [AllowHtml]
+                [StringLength(1000)]
+                [InputType(EnumInputType.Other)]
+                public string Remark { get; set; }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.InputTextAreaFor(model => model.Remark, 10, 200)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Remark_onBlur(srcElement)
+            {
+                return true;
+            }
+            
+            function Remark_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputTextAreaHelper.InputTextArea(System.Web.Mvc.HtmlHelper,System.String,System.String,System.Int32,System.Int32,System.Int32,System.Int32,LionTech.Web.ERPHelper.EnumInputType,System.Boolean,System.String,System.String,System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.String,System.String)">
+            <summary>
+            InputTextArea
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="name"></param>
+            <param name="text"></param>
+            <param name="rows"></param>
+            <param name="cols"></param>
+            <param name="maximumLength"></param>
+            <param name="minimumLength"></param>
+            <param name="inputType"></param>
+            <param name="ReadOnly"></param>
+            <param name="TitleName"></param>
+            <param name="Title"></param>
+            <param name="Validation"></param>
+            <param name="IsRedText"></param>
+            <param name="IsRequired"></param>
+            <param name="AllowHTML"></param>
+            <param name="style"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                public string Remark { get; set; }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.InputTextArea("Remark", "備註", 10, 200)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Remark_onBlur(srcElement)
+            {
+                return true;
+            }
+            
+            function Remark_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputTextBoxHelper.InputTextBoxFor``2(System.Web.Mvc.HtmlHelper{``0},System.Linq.Expressions.Expression{System.Func{``0,``1}},System.Boolean,System.Int32,System.String,System.String,System.Boolean,System.Boolean,System.String,System.String,System.Boolean)">
+            <summary>
+            InputTextBoxFor
+            </summary>
+            <typeparam name="TModel"></typeparam>
+            <typeparam name="TValue"></typeparam>
+            <param name="htmlHelper"></param>
+            <param name="expression"></param>
+            <param name="ReadOnly"></param>
+            <param name="Size"></param>
+            <param name="TitleName"></param>
+            <param name="Title"></param>
+            <param name="Validation"></param>
+            <param name="IsRedText"></param>
+            <param name="style"></param>
+            <param name="className"></param>
+            <param name="Disabled"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                [Required]
+                [AllowHtml]
+                [Range(0, 99)]
+                [StringLength(2)]
+                [InputType(EnumInputType.TextBox)]
+                public string Car { get; set; }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.InputTextBoxFor(model => model.Car)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Car_onBlur(srcElement)
+            {
+                return true;
+            }
+            
+            function Car_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputTextBoxHelper.InputTextBox(System.Web.Mvc.HtmlHelper,System.String,System.String,System.Int32,System.Int32,System.Int32,LionTech.Web.ERPHelper.EnumInputType,System.Boolean,System.String,System.String,System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Object,System.Object,System.String,System.String,System.Boolean)">
+            <summary>
+            InputTextBox
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="name"></param>
+            <param name="value"></param>
+            <param name="maximumLength"></param>
+            <param name="minimumLength"></param>
+            <param name="Size"></param>
+            <param name="inputType"></param>
+            <param name="ReadOnly"></param>
+            <param name="TitleName"></param>
+            <param name="Title"></param>
+            <param name="Validation"></param>
+            <param name="IsRedText"></param>
+            <param name="IsRequired"></param>
+            <param name="AllowHTML"></param>
+            <param name="maximum"></param>
+            <param name="minimum"></param>
+            <param name="style"></param>
+            <param name="className"></param>
+            <param name="Disabled"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                public string Car { get; set; }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.InputTextBox("Car", Model.Car, inputType:EnumInputType.TextBox)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Car_onBlur(srcElement)
+            {
+                return true;
+            }
+            
+            function Car_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputTextBoxHelper.BasicCodeFor``2(System.Web.Mvc.HtmlHelper{``0},System.Linq.Expressions.Expression{System.Func{``0,``1}},System.Nullable{System.Int32},System.Boolean,System.Boolean,System.Boolean,System.String,System.String,System.Boolean,System.String,LionTech.Web.ERPHelper.BasicCodeCss)">
+            <summary>
+            BasicCodeFor
+            </summary>
+            <typeparam name="TModel"></typeparam>
+            <typeparam name="TValue"></typeparam>
+            <param name="htmlHelper"></param>
+            <param name="expression"></param>
+            <param name="Size"></param>
+            <param name="ReadOnly"></param>
+            <param name="Disabled"></param>
+            <param name="Validation"></param>
+            <param name="TitleName"></param>
+            <param name="Title"></param>
+            <param name="IsRedText"></param>
+            <param name="style"></param>
+            <param name="basicCodeCss"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                [Required]
+                [AllowHtml]
+                [BasicCodeType(EnumBasicCodeType.Agent)]
+                public string Agent { get; set; }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.BasicCodeFor(model => model.Agent)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Agent_onBlur(srcElement)
+            {
+                return true;
+            }
+            
+            function Agent_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            
+            // Helper Button
+            function btn_Agent_onClick(srcElement, fieldName)
+            {
+                // fieldName Type is String, Value is "Agent"
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputTextBoxHelper.BasicCode(System.Web.Mvc.HtmlHelper,LionTech.Web.ERPHelper.EnumBasicCodeType,System.String,System.String,System.Nullable{System.Int32},System.Boolean,System.Boolean,System.Boolean,System.String,System.String,System.Boolean,System.String,System.Boolean,System.Boolean,LionTech.Web.ERPHelper.BasicCodeCss)">
+            <summary>
+            BasicCode
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="BasicCodeType"></param>
+            <param name="name"></param>
+            <param name="value"></param>
+            <param name="Size"></param>
+            <param name="ReadOnly"></param>
+            <param name="Disabled"></param>
+            <param name="Validation"></param>
+            <param name="TitleName"></param>
+            <param name="Title"></param>
+            <param name="IsRedText"></param>
+            <param name="style"></param>
+            <param name="IsRequired"></param>
+            <param name="AllowHTML"></param>
+            <param name="basicCodeCss"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                public string Agent { get; set; }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.BasicCode(EnumBasicCodeType.Agent, "Agent", Model.Agent)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Agent_onBlur(srcElement)
+            {
+                return true;
+            }
+            
+            function Agent_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            
+            // Helper Button
+            function btn_Agent_onClick(srcElement, fieldName)
+            {
+                // fieldName Type is String, Value is "Agent"
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputTextBoxHelper.IntervalFor``2(System.Web.Mvc.HtmlHelper{``0},System.Linq.Expressions.Expression{System.Func{``0,``1}},System.Linq.Expressions.Expression{System.Func{``0,``1}},System.Boolean,System.String,System.String,System.String,System.String,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            IntervalFor
+            </summary>
+            <typeparam name="TModel"></typeparam>
+            <typeparam name="TValue"></typeparam>
+            <param name="htmlHelper"></param>
+            <param name="expressionF"></param>
+            <param name="expressionT"></param>
+            <param name="ReadOnly"></param>
+            <param name="TitleNameF"></param>
+            <param name="TitleNameT"></param>
+            <param name="TitleF"></param>
+            <param name="TitleT"></param>
+            <param name="Validation"></param>
+            <param name="IsRedText"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                [Required]
+                [AllowHtml]
+                public string StartDate { get; set; }
+            
+                [Required]
+                [AllowHtml]
+                public string EndDate { get; set; }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.IntervalFor(model => model.StartDate, model => model.EndDate)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function StartDate_onBlur(srcElement)
+            {
+                return true;
+            }
+            
+            function StartDate_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            
+            function EndDate_onBlur(srcElement)
+            {
+                return true;
+            }
+            
+            function EndDate_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.InputTextBoxHelper.Interval(System.Web.Mvc.HtmlHelper,System.String,System.String,System.String,System.String,System.Boolean,System.String,System.String,System.String,System.String,System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            Interval
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="nameF"></param>
+            <param name="nameT"></param>
+            <param name="valueF"></param>
+            <param name="valueT"></param>
+            <param name="ReadOnly"></param>
+            <param name="TitleNameF"></param>
+            <param name="TitleNameT"></param>
+            <param name="TitleF"></param>
+            <param name="TitleT"></param>
+            <param name="Validation"></param>
+            <param name="IsRedText"></param>
+            <param name="IsRequired"></param>
+            <param name="AllowHTML"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                public string StartDate { get; set; }
+                public string EndDate { get; set; }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.Interval("StartDate", "EndDate", Model.StartDate, Model.EndDate)
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function StartDate_onBlur(srcElement)
+            {
+                return true;
+            }
+            
+            function StartDate_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            
+            function EndDate_onBlur(srcElement)
+            {
+                return true;
+            }
+            
+            function EndDate_onKeyPress(srcElement)
+            {
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.LabelHelpers.FormLabelFor``2(System.Web.Mvc.HtmlHelper{``0},System.Linq.Expressions.Expression{System.Func{``0,``1}},System.String,System.String)">
+            <summary>
+            FormLabelFor
+            </summary>
+            <typeparam name="TModel"></typeparam>
+            <typeparam name="TValue"></typeparam>
+            <param name="htmlHelper"></param>
+            <param name="expression"></param>
+            <param name="labelFor"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                public string Text { get; set; }
+            }
+            ]]>
+            </code>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class Example
+            {
+                public static void Main()
+                {
+                    ProductModel model = new ProductModel();
+                    model.Text = "文字";
+                }
+            }
+            ]]>
+            </code>
+            <code title="View" language="Html">
+            <![CDATA[
+            @Html.FormLabelFor(model => model.Text)
+            <!-- Output Html -->
+            <label>文字</label>
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.LabelHelpers.FormValidLabelFor``2(System.Web.Mvc.HtmlHelper{``0},System.Linq.Expressions.Expression{System.Func{``0,``1}},System.String,System.String)">
+            <summary>
+            FormValidLabelFor
+            </summary>
+            <typeparam name="TModel"></typeparam>
+            <typeparam name="TValue"></typeparam>
+            <param name="htmlHelper"></param>
+            <param name="expression"></param>
+            <param name="labelFor"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class ProductModel
+            {
+                public string Text { get; set; }
+            }
+            ]]>
+            </code>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class Example
+            {
+                public static void Main()
+                {
+                    ProductModel model = new ProductModel();
+                    model.Text = "文字";
+                }
+            }
+            ]]>
+            </code>
+            <code title="View" language="Html">
+            <![CDATA[
+            @Html.FormValidLabelFor(model => model.Text)
+            <!-- Output Html -->
+            <label style="display: none; color: #ff0000; font-weight: bold;">文字</label>
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.LabelHelpers.FormLabel(System.Web.Mvc.HtmlHelper,System.String,System.String,System.String,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            FormLabel
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="value"></param>
+            <param name="name"></param>
+            <param name="labelFor"></param>
+            <param name="IsValidate"></param>
+            <param name="IsRequired"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="View" language="Html">
+            <![CDATA[
+            @Html.FormLabel("Text")
+            <!-- Output Html -->
+            <label>Text</label>
+            
+            @Html.FormLabel("Text", IsRequired:true)
+            <!-- Output Html -->
+            <i>*</i>&nbsp;<label>Text</label>
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="T:LionTech.Web.ERPHelper.LightBox">
+            <summary>
+            LightBox
+            </summary>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.LightBox.#ctor(System.Web.Mvc.HtmlHelper,System.String,System.String)">
+            <summary>
+            LightBox
+            </summary>
+            <param name="htmlHelper">HTML控制項</param>
+            <param name="lightBoxName">名稱</param>
+            <param name="title">標題</param>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.LightBox.AddFooterControls(System.Web.WebPages.HelperResult)">
+            <summary>
+            LightBox
+            </summary>
+            <param name="controls">控制項</param>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.LightBoxHelper.BeginLightBox(System.Web.Mvc.HtmlHelper,System.String,System.String)">
+            <summary>
+            LightBox
+            </summary>
+            <param name="htmlHelper">HTML控制項</param>
+            <param name="lightBoxName">名稱</param>
+            <param name="title">標題</param>
+            <returns></returns>
+            <example>
+            <code title="View" language="html">
+            <![CDATA[
+            <!-- 定義LightBox底部控制項 -->
+            @helper LightBoxFooterControls()
+            {
+                @Html.ButtonClient("SaveButton", "存檔", "btn btn-right")
+                @Html.ButtonClient("CancelButton", "取消", "btn btn-right")
+            }
+            
+            <!-- 建立LightBox -->
+            @using (var lightBox = Html.BeginLightBox("lightBox", "對話視窗標題"))
+            {
+                lightBox.AddFooterControls(LightBoxFooterControls());
+                
+                <p>文字內容文字內容文字內容文字內容文字內容文字內容文字內容文字內容文字內容文字內容文字內容文字內容</p>
+            }
+            
+            <!-- 透過Button開啟LightBox對話框 -->
+            @Html.ButtonClient("OpenButton", "開啟", "btn")
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function OpenButton_onClick(srcElement) {
+                $('#lightBox').modal('show');
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.LinkHelpers.TextActionLink(System.Web.Mvc.HtmlHelper,System.String,System.String,System.String,System.String,System.String,LionTech.Web.ERPHelper.EnumLinkTarget,System.String)">
+            <summary>
+            TextActionLink
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="text"></param>
+            <param name="actionName"></param>
+            <param name="controllerName"></param>
+            <param name="id"></param>
+            <param name="css"></param>
+            <param name="Target"></param>
+            <param name="style"></param>
+            <returns></returns>
+            <example>
+            <code title="View" language="Html">
+            <![CDATA[
+            @Html.TextLink("首頁", "Index", "Home")
+            <!-- Output Html -->
+            <a href="/Home/Index" target="_self">首頁</a>
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.LinkHelpers.TextSubmitLink(System.Web.Mvc.HtmlHelper,System.String,System.String,System.String,System.String,System.Collections.Generic.List{System.String},System.String,System.String)">
+            <summary>
+            TextSubmitLink
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="controllerName"></param>
+            <param name="actionName"></param>
+            <param name="id"></param>
+            <param name="text"></param>
+            <param name="keys"></param>
+            <param name="style"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            @Html.TextSubmitLink("Home", "Index", "Link", "首頁", new List<string>{ "Home" })
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Link_onClick(srcElement, keys)
+            {
+                var excuteType = keys[1]; // Home
+                return true; // ture = submit form
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.LinkHelpers.TextClientLink(System.Web.Mvc.HtmlHelper,System.String,System.String,System.Collections.Generic.List{System.String},System.String,System.String)">
+            <summary>
+            TextSubmitLink
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="id"></param>
+            <param name="text"></param>
+            <param name="keys"></param>
+            <param name="style"></param>
+            <param name="className"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            @Html.TextClientLink("Link", "首頁", new List<string>{ "Home" })
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function Link_onClick(srcElement, keys)
+            {
+                var excuteType = keys[1]; // Home
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.LinkHelpers.TextLink(System.Web.Mvc.HtmlHelper,System.String,System.String,System.String,System.String,LionTech.Web.ERPHelper.EnumLinkTarget,System.String)">
+            <summary>
+            TextLink
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="text"></param>
+            <param name="href"></param>
+            <param name="id"></param>
+            <param name="css"></param>
+            <param name="Target"></param>
+            <param name="style"></param>
+            <returns></returns>
+            <example>
+            <code title="View" language="Html">
+            <![CDATA[
+            @Html.TextLink("Google", "https://www.google.com.tw")
+            <!-- Output Html -->
+            <a href="https://www.google.com.tw" target="_self">Google</a>
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.MessageBoxHelper.BeginMessageBox(System.Web.Mvc.HtmlHelper,System.String,System.String,LionTech.Web.ERPHelper.MessageBoxCss)">
+            <summary>
+            BeginMessageBox
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="messageBoxID"></param>
+            <param name="title"></param>
+            <param name="messageBoxCss"></param>
+            <returns></returns>
+            <example>
+            <code title="View" language="C#">
+            <![CDATA[
+            @using(Html.BeginMessageBox("WaitingDialog", "訊息"))
+            {
+                頁面選單載入中，請稍後... 
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.MessageBoxHelper.MessageBoxAlert(System.Web.Mvc.HtmlHelper,System.String,System.String,System.String,System.String,System.Boolean,LionTech.Web.ERPHelper.MessageBoxCss)">
+            <summary>
+            MessageBoxAlert
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="messageBoxID"></param>
+            <param name="title"></param>
+            <param name="message"></param>
+            <param name="buttonValue"></param>
+            <param name="show"></param>
+            <param name="messageBoxCss"></param>
+            <returns></returns>
+            <example>
+            <code title="View" language="C#">
+            <![CDATA[
+            @Html.MessageBoxAlert("SysMessage", "訊息", "系統發生錯誤", "關閉")
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="T:LionTech.Web.ERPHelper.BeginPagerHelper">
+            <summary>
+            BeginPager Helper
+            </summary>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.BeginPagerHelper.BeginPager(System.Web.Mvc.HtmlHelper,LionTech.Web.ERPHelper.IPager,System.String,System.Int32)">
+            <summary>
+            BeginPager
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="pager"></param>
+            <param name="className"></param>
+            <param name="pageSizeMax"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class SysModel : IPager
+            {
+                private int _pageIndex = 1;
+                public int PageIndex { get { return _pageIndex; } set { _pageIndex = value; } }
+            
+                private int _pageSize = 10;
+                public int PageSize { get { return _pageSize == 0 ? 10 : _pageSize; } set { _pageSize = value; } }
+            
+                private int _pageCount = 0;
+                public int PageCount { get { return _pageCount; } set { _pageCount = value; } }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @using (Html.BeginPager(Model))
+            {
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="T:LionTech.Web.ERPHelper.TabStripHelper">
+            <summary>
+            TabStrip Helper
+            </summary>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.TabStripHelper.BeginTabs(System.Web.Mvc.HtmlHelper,System.String,System.Collections.Generic.List{LionTech.Web.ERPHelper.TabStripHelper.Tab})">
+            <summary>
+            BeginTabs
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="controllerName"></param>
+            <param name="tabList"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class SysModel
+            {  
+                public List<TabStripHelper.Tab> TabList =
+                    new List<TabStripHelper.Tab>
+                    {
+                        new TabStripHelper.Tab
+                        {
+                            ControllerName = "Sys",
+                            ActionName = "SysSystemFun",
+                            TabText = "功能選單",
+                            keys = new List<string> { "SysSystemFun" }
+                        }
+                    }
+            }
+            ]]>
+            </code>
+            <code title="View" language="C#">
+            <![CDATA[
+            @using(Html.BeginTabs("Sys", Model.TabList))
+            {  
+            }
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function SysSystemFun_onClick(srcElement, keys)
+            {
+                var excuteType = keys[1]; // SysSystemFun
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="T:LionTech.Web.ERPHelper.TagHelpers">
+            <summary>
+            Tag Helpers
+            </summary>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.TagHelpers.BeginTag(System.Web.Mvc.HtmlHelper,System.String,System.String,System.Boolean,System.Boolean,System.Collections.Generic.List{System.String})">
+            <summary>
+            BeginTag
+            </summary>
+            <param name="htmlHelper"></param>
+            <param name="tagID"></param>
+            <param name="text"></param>
+            <param name="isRemoveButton"></param>
+            <param name="isLinkStyle"></param>
+            <param name="keys"></param>
+            <returns></returns>
+            <example>
+            <code title="View" language="Html">
+            <![CDATA[
+            @using(Html.BeginTag("User", "王小明", isRemoveButton:true, new List<string>{ "0001" }))
+            {
+                <input type="hidden" name="UserID" value="0001" />
+            }
+            ]]>
+            </code>
+            <code title="JavaScript" language="javascript">
+            <![CDATA[
+            function User_onClick(srcElement, keys)
+            {
+                var excuteType = keys[1]; // 0001
+                return true;
+            }
+            
+            function UserRemove_onClick(srcElement, keys)
+            {
+                var excuteType = keys[1]; // 0001
+                return true;
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="T:LionTech.Web.ERPHelper.Validator">
+            <summary>
+            驗證器
+            </summary>
+        </member>
+        <member name="M:LionTech.Web.ERPHelper.Validator.TryValidatableObject(System.Web.Mvc.ModelStateDictionary,System.Object)">
+            <summary>
+            驗證物件
+            </summary>
+            <param name="modelState">模組狀態</param>
+            <param name="model">驗證模組</param>
+            <returns>驗證是否成功</returns>
+        </member>
+    </members>
+</doc>

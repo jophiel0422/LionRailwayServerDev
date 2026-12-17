@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LionTech.Utility.ERP</name>
+    </assembly>
+    <members>
+        <member name="T:LionTech.Utility.ERP.TransferResult">
+            <summary>
+            Transfers execution to the supplied url.
+            </summary>
+        </member>
+    </members>
+</doc>

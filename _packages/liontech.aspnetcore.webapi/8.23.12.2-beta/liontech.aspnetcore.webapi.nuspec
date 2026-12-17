@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>LionTech.AspNetCore.WebApi</id>
+    <version>8.23.12.2-beta</version>
+    <authors>LionTech.AspNetCore.WebApi</authors>
+    <description>LionTech.AspNetCore.WebApi with liontech</description>
+    <repository type="git" commit="386f711732d793569d56de5f26876d3172e05086" />
+    <dependencies>
+      <group targetFramework="net6.0">
+        <dependency id="LionTech.AspNetCore.Utility" version="8.23.11.1-beta" exclude="Build,Analyzers" />
+        <dependency id="LionTech.Log" version="8.23.11.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.Http" version="2.2.2" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Data.SqlClient" version="5.1.2" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Configuration.Binder" version="8.0.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Http.Polly" version="8.0.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Logging.Abstractions" version="8.0.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.IO.RecyclableMemoryStream" version="2.3.2" exclude="Build,Analyzers" />
+        <dependency id="NLog" version="5.2.5" exclude="Build,Analyzers" />
+        <dependency id="NLog.Config" version="4.7.15" exclude="Build,Analyzers" />
+        <dependency id="NLog.Schema" version="5.2.5" exclude="Build,Analyzers" />
+        <dependency id="NLog.Web.AspNetCore" version="5.3.5" exclude="Build,Analyzers" />
+        <dependency id="StackExchange.Redis" version="2.7.4" exclude="Build,Analyzers" />
+        <dependency id="prometheus-net" version="8.1.0" exclude="Build,Analyzers" />
+        <dependency id="prometheus-net.AspNetCore" version="8.1.0" exclude="Build,Analyzers" />
+        <dependency id="prometheus-net.AspNetCore.Grpc" version="8.1.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net8.0">
+        <dependency id="LionTech.AspNetCore.Utility" version="8.23.11.1-beta" exclude="Build,Analyzers" />
+        <dependency id="LionTech.Log" version="8.23.11.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.Http" version="2.2.2" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Data.SqlClient" version="5.1.2" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Configuration.Binder" version="8.0.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Http.Polly" version="8.0.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Logging.Abstractions" version="8.0.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.IO.RecyclableMemoryStream" version="2.3.2" exclude="Build,Analyzers" />
+        <dependency id="NLog" version="5.2.5" exclude="Build,Analyzers" />
+        <dependency id="NLog.Config" version="4.7.15" exclude="Build,Analyzers" />
+        <dependency id="NLog.Schema" version="5.2.5" exclude="Build,Analyzers" />
+        <dependency id="NLog.Web.AspNetCore" version="5.3.5" exclude="Build,Analyzers" />
+        <dependency id="StackExchange.Redis" version="2.7.4" exclude="Build,Analyzers" />
+        <dependency id="prometheus-net" version="8.1.0" exclude="Build,Analyzers" />
+        <dependency id="prometheus-net.AspNetCore" version="8.1.0" exclude="Build,Analyzers" />
+        <dependency id="prometheus-net.AspNetCore.Grpc" version="8.1.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

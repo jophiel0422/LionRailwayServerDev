@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>LionTech.AspNetCore.Utility.SERP</id>
+    <version>8.26.8.1</version>
+    <authors>LionTech.AspNetCore.Utility.SERP</authors>
+    <description>LionTech.AspNetCore.Utility.SERP with liontech</description>
+    <repository type="git" commit="f3898a3b092974130cfbc89a95c1639065be1da8" />
+    <dependencies>
+      <group targetFramework="net8.0">
+        <dependency id="Microsoft.Extensions.Http" version="8.0.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

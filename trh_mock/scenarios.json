@@ -1,0 +1,44 @@
+{
+  "//": "台鐵 mock 情境設定。每次請求重新讀取，改完存檔即生效，不用重啟。說明見 README.md",
+
+  "latencyMs": 0,
+  "boolAsString": true,
+
+  "apis": {
+    "TRH001": { "mode": "success" },
+    "TRH002": { "mode": "success" },
+    "TRH003": { "mode": "success" },
+    "TRH004": { "mode": "success" },
+    "TRH005": { "mode": "success" },
+    "TRH006": { "mode": "success" },
+    "TRH007": { "mode": "success" },
+    "TRH008": { "mode": "success" },
+    "TRH009": { "mode": "success" },
+    "TRH101": { "mode": "success" },
+    "TRH102": { "mode": "success" },
+    "TRH103": { "mode": "success" },
+    "TRH104": { "mode": "success" },
+    "TRH105": { "mode": "success" }
+  },
+
+  "//examples": {
+    "業務錯誤": { "mode": "error", "msgCode": "S00089", "msgDesc": "該區間剩餘座位不足" },
+    "WAF 拒絕頁": { "mode": "waf" },
+    "HTTP 500": { "mode": "http500" },
+    "逾時（主程式單次逾時 5 秒）": { "mode": "timeout", "delaySeconds": 10 },
+    "前 3 次 WAF、之後成功（測重試）": { "mode": "waf", "times": 3 }
+  },
+
+  "pricing": {
+    "//": "依身分票種計價（0 未知 1 全票 2 孩童 3 敬老 4 愛心 5 愛陪）",
+    "fullPrice": 583,
+    "byPsgrType": { "0": 583, "1": 583, "2": 292, "3": 292, "4": 292, "5": 292 },
+    "refundFee": 20
+  },
+
+  "review": {
+    "//": "TRH102／TRH104 回傳的審核狀態（1 草稿 2 審核中 3 退回 4 審核完成）",
+    "applyStatus": 4,
+    "rejectReason": null
+  }
+}

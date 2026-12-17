@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>LionTech.AspNetCore.Service.Workflow</id>
+    <version>8.24.12.1</version>
+    <authors>LionTech.AspNetCore.Service.Workflow</authors>
+    <description>LionTech.AspNetCore.Service.Workflow with liontech</description>
+    <repository type="git" commit="c65a0fd3cbc8dec1b9a38d6b51b0f641b38e8bdf" />
+    <dependencies>
+      <group targetFramework="net8.0">
+        <dependency id="LionTech.AspNetCore.Utility" version="8.24.12.1" exclude="Build,Analyzers" />
+        <dependency id="LionTech.AspNetCore.Utility.SERP" version="8.24.12.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Configuration.Abstractions" version="8.0.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

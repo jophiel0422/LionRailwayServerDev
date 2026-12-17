@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LionTech.AspNet.WebApi.Filters</name>
+    </assembly>
+    <members>
+        <member name="M:LionTech.AspNet.WebApi.Filters.Kafka.KafkaQueueHandler.LogAsync(System.String,System.String,System.String)">
+            <summary> 傳送Log給Kafka </summary>
+            <param name="category">Connection、Error、Trace</param>
+            <param name="topicName">主題名稱(設置為ApplicationName)</param>
+            <param name="message">Log Content</param>
+        </member>
+        <member name="T:LionTech.AspNet.WebApi.Filters.Security.EnumEncodeType">
+            <summary>
+            編碼類型
+            </summary>
+        </member>
+        <member name="M:LionTech.AspNet.WebApi.Filters.Security.Encrypt(System.String,LionTech.AspNet.WebApi.Filters.Security.EnumEncodeType)">
+            <summary>
+            加密
+            </summary>
+            <param name="value">加密字串</param>
+            <param name="encodeType">編碼</param>
+            <returns>加密結果</returns>
+        </member>
+        <member name="M:LionTech.AspNet.WebApi.Filters.Security.Decrypt(System.String,LionTech.AspNet.WebApi.Filters.Security.EnumEncodeType)">
+            <summary>
+            解密
+            </summary>
+            <param name="value">解密字串</param>
+            <param name="encodeType">編碼</param>
+            <returns>解密結果</returns>
+        </member>
+        <member name="M:LionTech.AspNet.WebApi.Filters.Security.Encrypt(System.String,System.String,LionTech.AspNet.WebApi.Filters.Security.EnumEncodeType)">
+            <summary>
+            加密
+            </summary>
+            <param name="value">加密字串</param>
+            <param name="key">金鑰</param>
+            <param name="encodeType">編碼</param>
+            <returns>加密結果</returns>
+        </member>
+        <member name="M:LionTech.AspNet.WebApi.Filters.Security.Decrypt(System.String,System.String,LionTech.AspNet.WebApi.Filters.Security.EnumEncodeType)">
+            <summary>
+            解密
+            </summary>
+            <param name="value">解密字串</param>
+            <param name="key">金鑰</param>
+            <param name="encodeType">編碼</param>
+            <returns>解密結果</returns>
+        </member>
+    </members>
+</doc>

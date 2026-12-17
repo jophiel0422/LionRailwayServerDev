@@ -1,0 +1,2180 @@
+[
+ {
+  "staCode": "0900",
+  "staName": "基隆",
+  "staZhtwTkt": "基隆",
+  "staEngName": "Keelung",
+  "staEngTkt": "Keelung",
+  "cityCode": "10017",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "0910",
+  "staName": "三坑",
+  "staZhtwTkt": null,
+  "staEngName": "Sankeng",
+  "staEngTkt": null,
+  "cityCode": "10017",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "0920",
+  "staName": "八堵",
+  "staZhtwTkt": "八堵",
+  "staEngName": "Badu",
+  "staEngTkt": "Badu",
+  "cityCode": "10017",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "0930",
+  "staName": "七堵",
+  "staZhtwTkt": "七堵",
+  "staEngName": "Qidu",
+  "staEngTkt": "Qidu",
+  "cityCode": "10017",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "0940",
+  "staName": "百福",
+  "staZhtwTkt": null,
+  "staEngName": "Baifu",
+  "staEngTkt": null,
+  "cityCode": "10017",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "0950",
+  "staName": "五堵",
+  "staZhtwTkt": null,
+  "staEngName": "Wudu",
+  "staEngTkt": null,
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "0960",
+  "staName": "汐止",
+  "staZhtwTkt": "汐止",
+  "staEngName": "Xizhi",
+  "staEngTkt": "Xizhi",
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "0970",
+  "staName": "汐科",
+  "staZhtwTkt": null,
+  "staEngName": "Xike",
+  "staEngTkt": null,
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "0980",
+  "staName": "南港",
+  "staZhtwTkt": "南港",
+  "staEngName": "Nangang",
+  "staEngTkt": "Nangang",
+  "cityCode": "63000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "0990",
+  "staName": "松山",
+  "staZhtwTkt": "松山",
+  "staEngName": "Songshan",
+  "staEngTkt": "Songshan",
+  "cityCode": "63000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "1000",
+  "staName": "臺北",
+  "staZhtwTkt": "臺北",
+  "staEngName": "Taipei",
+  "staEngTkt": "Taipei",
+  "cityCode": "63000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "1001",
+  "staName": "臺北-環島",
+  "staZhtwTkt": "臺北",
+  "staEngName": "Taipei Surround Island",
+  "staEngTkt": "Taipei",
+  "cityCode": "63000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1010",
+  "staName": "萬華",
+  "staZhtwTkt": "萬華",
+  "staEngName": "Wanhua",
+  "staEngTkt": "Wanhua",
+  "cityCode": "63000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "1020",
+  "staName": "板橋",
+  "staZhtwTkt": "板橋",
+  "staEngName": "Banqiao",
+  "staEngTkt": "Banqiao",
+  "cityCode": "65000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "1030",
+  "staName": "浮洲",
+  "staZhtwTkt": null,
+  "staEngName": "Fuzhou",
+  "staEngTkt": null,
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1040",
+  "staName": "樹林",
+  "staZhtwTkt": "樹林",
+  "staEngName": "Shulin",
+  "staEngTkt": "Shulin",
+  "cityCode": "65000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "1050",
+  "staName": "南樹林",
+  "staZhtwTkt": null,
+  "staEngName": "South Shulin",
+  "staEngTkt": null,
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1060",
+  "staName": "山佳",
+  "staZhtwTkt": null,
+  "staEngName": "Shanjia",
+  "staEngTkt": null,
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1070",
+  "staName": "鶯歌",
+  "staZhtwTkt": "鶯歌",
+  "staEngName": "Yingge",
+  "staEngTkt": "Yingge",
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1075",
+  "staName": "鳳鳴",
+  "staZhtwTkt": null,
+  "staEngName": "Fengming",
+  "staEngTkt": null,
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1080",
+  "staName": "桃園",
+  "staZhtwTkt": "桃園",
+  "staEngName": "Taoyuan",
+  "staEngTkt": "Taoyuan",
+  "cityCode": "68000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "1090",
+  "staName": "內壢",
+  "staZhtwTkt": "內壢",
+  "staEngName": "Neili",
+  "staEngTkt": "Neili",
+  "cityCode": "68000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1100",
+  "staName": "中壢",
+  "staZhtwTkt": "中壢",
+  "staEngName": "Zhongli (Taoyuan)",
+  "staEngTkt": "Zhongli",
+  "cityCode": "68000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "1105",
+  "staName": "平鎮",
+  "staZhtwTkt": null,
+  "staEngName": "Pingzhen",
+  "staEngTkt": null,
+  "cityCode": "68000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1110",
+  "staName": "埔心",
+  "staZhtwTkt": "埔心",
+  "staEngName": "Puxin",
+  "staEngTkt": "Puxin",
+  "cityCode": "68000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1120",
+  "staName": "楊梅",
+  "staZhtwTkt": "楊梅",
+  "staEngName": "Yangmei",
+  "staEngTkt": "Yangmei",
+  "cityCode": "68000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1130",
+  "staName": "富岡",
+  "staZhtwTkt": "富岡",
+  "staEngName": "Fugang",
+  "staEngTkt": "Fugang",
+  "cityCode": "68000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1140",
+  "staName": "新富",
+  "staZhtwTkt": null,
+  "staEngName": "Xinfu",
+  "staEngTkt": null,
+  "cityCode": "68000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1150",
+  "staName": "北湖",
+  "staZhtwTkt": null,
+  "staEngName": "Beihu",
+  "staEngTkt": null,
+  "cityCode": "10004",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1160",
+  "staName": "湖口",
+  "staZhtwTkt": "湖口",
+  "staEngName": "Hukou",
+  "staEngTkt": "Hukou",
+  "cityCode": "10004",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1170",
+  "staName": "新豐",
+  "staZhtwTkt": "新豐",
+  "staEngName": "Xinfeng",
+  "staEngTkt": "Xinfeng",
+  "cityCode": "10004",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1180",
+  "staName": "竹北",
+  "staZhtwTkt": "竹北",
+  "staEngName": "Zhubei",
+  "staEngTkt": "Zhubei",
+  "cityCode": "10004",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1190",
+  "staName": "北新竹",
+  "staZhtwTkt": null,
+  "staEngName": "North Hsinchu",
+  "staEngTkt": null,
+  "cityCode": "10018",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1191",
+  "staName": "千甲",
+  "staZhtwTkt": null,
+  "staEngName": "Qianjia",
+  "staEngTkt": null,
+  "cityCode": "10018",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1192",
+  "staName": "新莊",
+  "staZhtwTkt": null,
+  "staEngName": "Xinzhuang",
+  "staEngTkt": null,
+  "cityCode": "10018",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1193",
+  "staName": "竹中",
+  "staZhtwTkt": null,
+  "staEngName": "Zhuzhong",
+  "staEngTkt": null,
+  "cityCode": "10004",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1194",
+  "staName": "六家",
+  "staZhtwTkt": null,
+  "staEngName": "Liujia",
+  "staEngTkt": null,
+  "cityCode": "10004",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1201",
+  "staName": "上員",
+  "staZhtwTkt": null,
+  "staEngName": "Shangyuan",
+  "staEngTkt": null,
+  "cityCode": "10004",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1202",
+  "staName": "榮華",
+  "staZhtwTkt": null,
+  "staEngName": "Ronghua",
+  "staEngTkt": null,
+  "cityCode": "10004",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1203",
+  "staName": "竹東",
+  "staZhtwTkt": "竹東",
+  "staEngName": "Zhudong",
+  "staEngTkt": "Zhudong",
+  "cityCode": "10004",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1204",
+  "staName": "橫山",
+  "staZhtwTkt": null,
+  "staEngName": "Hengshan",
+  "staEngTkt": null,
+  "cityCode": "10004",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1205",
+  "staName": "九讚頭",
+  "staZhtwTkt": null,
+  "staEngName": "Jiuzantou",
+  "staEngTkt": null,
+  "cityCode": "10004",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1206",
+  "staName": "合興",
+  "staZhtwTkt": null,
+  "staEngName": "Hexing",
+  "staEngTkt": null,
+  "cityCode": "10004",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1207",
+  "staName": "富貴",
+  "staZhtwTkt": null,
+  "staEngName": "Fugui",
+  "staEngTkt": null,
+  "cityCode": "10004",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1208",
+  "staName": "內灣",
+  "staZhtwTkt": null,
+  "staEngName": "Neiwan",
+  "staEngTkt": null,
+  "cityCode": "10004",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1210",
+  "staName": "新竹",
+  "staZhtwTkt": "新竹",
+  "staEngName": "Hsinchu",
+  "staEngTkt": "Hsinchu",
+  "cityCode": "10018",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "1220",
+  "staName": "三姓橋",
+  "staZhtwTkt": null,
+  "staEngName": "Sanxingqiao",
+  "staEngTkt": null,
+  "cityCode": "10018",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1230",
+  "staName": "香山",
+  "staZhtwTkt": null,
+  "staEngName": "Xiangshan",
+  "staEngTkt": null,
+  "cityCode": "10018",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1240",
+  "staName": "崎頂",
+  "staZhtwTkt": null,
+  "staEngName": "Qiding",
+  "staEngTkt": null,
+  "cityCode": "10005",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "1250",
+  "staName": "竹南",
+  "staZhtwTkt": "竹南",
+  "staEngName": "Zhunan",
+  "staEngTkt": "Zhunan",
+  "cityCode": "10005",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "2110",
+  "staName": "談文",
+  "staZhtwTkt": null,
+  "staEngName": "Tanwen",
+  "staEngTkt": null,
+  "cityCode": "10005",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "2120",
+  "staName": "大山",
+  "staZhtwTkt": null,
+  "staEngName": "Dashan",
+  "staEngTkt": null,
+  "cityCode": "10005",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "2130",
+  "staName": "後龍",
+  "staZhtwTkt": "後龍",
+  "staEngName": "Houlong",
+  "staEngTkt": "Houlong",
+  "cityCode": "10005",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "2140",
+  "staName": "龍港",
+  "staZhtwTkt": null,
+  "staEngName": "Longgang",
+  "staEngTkt": null,
+  "cityCode": "10005",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "2150",
+  "staName": "白沙屯",
+  "staZhtwTkt": "白沙屯",
+  "staEngName": "Baishatun",
+  "staEngTkt": "Baishatun",
+  "cityCode": "10005",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "2160",
+  "staName": "新埔",
+  "staZhtwTkt": null,
+  "staEngName": "Xinpu",
+  "staEngTkt": null,
+  "cityCode": "10005",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "2170",
+  "staName": "通霄",
+  "staZhtwTkt": "通霄",
+  "staEngName": "Tongxiao",
+  "staEngTkt": "Tongxiao",
+  "cityCode": "10005",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "2180",
+  "staName": "苑裡",
+  "staZhtwTkt": "苑裡",
+  "staEngName": "Yuanli",
+  "staEngTkt": "Yuanli",
+  "cityCode": "10005",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "2190",
+  "staName": "日南",
+  "staZhtwTkt": null,
+  "staEngName": "Rinan",
+  "staEngTkt": null,
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "2200",
+  "staName": "大甲",
+  "staZhtwTkt": "大甲",
+  "staEngName": "Dajia",
+  "staEngTkt": "Dajia",
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "2210",
+  "staName": "臺中港",
+  "staZhtwTkt": null,
+  "staEngName": "Taichung Port",
+  "staEngTkt": null,
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "2220",
+  "staName": "清水",
+  "staZhtwTkt": "清水",
+  "staEngName": "Qingshui",
+  "staEngTkt": "Qingshui",
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "2230",
+  "staName": "沙鹿",
+  "staZhtwTkt": "沙鹿",
+  "staEngName": "Shalu",
+  "staEngTkt": "Shalu",
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "2240",
+  "staName": "龍井",
+  "staZhtwTkt": "龍井",
+  "staEngName": "Longjing",
+  "staEngTkt": "Longjing",
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "2250",
+  "staName": "大肚",
+  "staZhtwTkt": "大肚",
+  "staEngName": "Dadu",
+  "staEngTkt": "Dadu",
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "2260",
+  "staName": "追分",
+  "staZhtwTkt": "追分",
+  "staEngName": "Zhuifen",
+  "staEngTkt": "Zhuifen",
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3140",
+  "staName": "造橋",
+  "staZhtwTkt": null,
+  "staEngName": "Zaoqiao",
+  "staEngTkt": null,
+  "cityCode": "10005",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3150",
+  "staName": "豐富",
+  "staZhtwTkt": null,
+  "staEngName": "Fengfu",
+  "staEngTkt": null,
+  "cityCode": "10005",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3160",
+  "staName": "苗栗",
+  "staZhtwTkt": "苗栗",
+  "staEngName": "Miaoli",
+  "staEngTkt": "Miaoli",
+  "cityCode": "10005",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "3170",
+  "staName": "南勢",
+  "staZhtwTkt": null,
+  "staEngName": "Nanshi",
+  "staEngTkt": null,
+  "cityCode": "10005",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3180",
+  "staName": "銅鑼",
+  "staZhtwTkt": "銅鑼",
+  "staEngName": "Tongluo",
+  "staEngTkt": "Tongluo",
+  "cityCode": "10005",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3190",
+  "staName": "三義",
+  "staZhtwTkt": "三義",
+  "staEngName": "Sanyi",
+  "staEngTkt": "Sanyi",
+  "cityCode": "10005",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3210",
+  "staName": "泰安",
+  "staZhtwTkt": null,
+  "staEngName": "Tai'an",
+  "staEngTkt": null,
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3220",
+  "staName": "后里",
+  "staZhtwTkt": "后里",
+  "staEngName": "Houli",
+  "staEngTkt": "Houli",
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3230",
+  "staName": "豐原",
+  "staZhtwTkt": "豐原",
+  "staEngName": "Fengyuan",
+  "staEngTkt": "Fengyuan",
+  "cityCode": "66000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "3240",
+  "staName": "栗林",
+  "staZhtwTkt": null,
+  "staEngName": "Lilin",
+  "staEngTkt": null,
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3250",
+  "staName": "潭子",
+  "staZhtwTkt": "潭子",
+  "staEngName": "Tanzi",
+  "staEngTkt": "Tanzi",
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3260",
+  "staName": "頭家厝",
+  "staZhtwTkt": null,
+  "staEngName": "Toujiacuo",
+  "staEngTkt": null,
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3270",
+  "staName": "松竹",
+  "staZhtwTkt": null,
+  "staEngName": "Songzhu",
+  "staEngTkt": null,
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3280",
+  "staName": "太原",
+  "staZhtwTkt": null,
+  "staEngName": "Taiyuan",
+  "staEngTkt": null,
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3290",
+  "staName": "精武",
+  "staZhtwTkt": null,
+  "staEngName": "Jingwu",
+  "staEngTkt": null,
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3300",
+  "staName": "臺中",
+  "staZhtwTkt": "臺中",
+  "staEngName": "Taichung",
+  "staEngTkt": "Taichung",
+  "cityCode": "66000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "3310",
+  "staName": "五權",
+  "staZhtwTkt": null,
+  "staEngName": "Wuquan",
+  "staEngTkt": null,
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3320",
+  "staName": "大慶",
+  "staZhtwTkt": null,
+  "staEngName": "Daqing",
+  "staEngTkt": null,
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3330",
+  "staName": "烏日",
+  "staZhtwTkt": null,
+  "staEngName": "Wuri",
+  "staEngTkt": null,
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3340",
+  "staName": "新烏日",
+  "staZhtwTkt": "新烏日",
+  "staEngName": "Xinwuri",
+  "staEngTkt": "Xinwuri",
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3350",
+  "staName": "成功",
+  "staZhtwTkt": "成功",
+  "staEngName": "Chenggong",
+  "staEngTkt": "Chenggong",
+  "cityCode": "66000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3360",
+  "staName": "彰化",
+  "staZhtwTkt": "彰化",
+  "staEngName": "Changhua",
+  "staEngTkt": "Changhua",
+  "cityCode": "10007",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "3370",
+  "staName": "花壇",
+  "staZhtwTkt": null,
+  "staEngName": "Huatan",
+  "staEngTkt": null,
+  "cityCode": "10007",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3380",
+  "staName": "大村",
+  "staZhtwTkt": null,
+  "staEngName": "Dacun",
+  "staEngTkt": null,
+  "cityCode": "10007",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3390",
+  "staName": "員林",
+  "staZhtwTkt": "員林",
+  "staEngName": "Yuanlin",
+  "staEngTkt": "Yuanlin",
+  "cityCode": "10007",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "3400",
+  "staName": "永靖",
+  "staZhtwTkt": null,
+  "staEngName": "Yongjing",
+  "staEngTkt": null,
+  "cityCode": "10007",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3410",
+  "staName": "社頭",
+  "staZhtwTkt": "社頭",
+  "staEngName": "Shetou",
+  "staEngTkt": "Shetou",
+  "cityCode": "10007",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3420",
+  "staName": "田中",
+  "staZhtwTkt": "田中",
+  "staEngName": "Tianzhong",
+  "staEngTkt": "Tianzhong",
+  "cityCode": "10007",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3430",
+  "staName": "二水",
+  "staZhtwTkt": "二水",
+  "staEngName": "Ershui",
+  "staEngTkt": "Ershui",
+  "cityCode": "10007",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3431",
+  "staName": "源泉",
+  "staZhtwTkt": null,
+  "staEngName": "Yuanquan",
+  "staEngTkt": null,
+  "cityCode": "10007",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3432",
+  "staName": "濁水",
+  "staZhtwTkt": null,
+  "staEngName": "Zhuoshui",
+  "staEngTkt": null,
+  "cityCode": "10008",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3433",
+  "staName": "龍泉",
+  "staZhtwTkt": null,
+  "staEngName": "Longquan",
+  "staEngTkt": null,
+  "cityCode": "10008",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3434",
+  "staName": "集集",
+  "staZhtwTkt": null,
+  "staEngName": "Jiji",
+  "staEngTkt": null,
+  "cityCode": "10008",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3435",
+  "staName": "水里",
+  "staZhtwTkt": null,
+  "staEngName": "Shuili",
+  "staEngTkt": null,
+  "cityCode": "10008",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3436",
+  "staName": "車埕",
+  "staZhtwTkt": null,
+  "staEngName": "Checheng",
+  "staEngTkt": null,
+  "cityCode": "10008",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3450",
+  "staName": "林內",
+  "staZhtwTkt": "林內",
+  "staEngName": "Linnei",
+  "staEngTkt": "Linnei",
+  "cityCode": "10009",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3460",
+  "staName": "石榴",
+  "staZhtwTkt": null,
+  "staEngName": "Shiliu",
+  "staEngTkt": null,
+  "cityCode": "10009",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3470",
+  "staName": "斗六",
+  "staZhtwTkt": "斗六",
+  "staEngName": "Douliu",
+  "staEngTkt": "Douliu",
+  "cityCode": "10009",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "3480",
+  "staName": "斗南",
+  "staZhtwTkt": "斗南",
+  "staEngName": "Dounan",
+  "staEngTkt": "Dounan",
+  "cityCode": "10009",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "3490",
+  "staName": "石龜",
+  "staZhtwTkt": null,
+  "staEngName": "Shigui",
+  "staEngTkt": null,
+  "cityCode": "10009",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4050",
+  "staName": "大林",
+  "staZhtwTkt": "大林",
+  "staEngName": "Dalin",
+  "staEngTkt": "Dalin",
+  "cityCode": "10010",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4060",
+  "staName": "民雄",
+  "staZhtwTkt": "民雄",
+  "staEngName": "Minxiong",
+  "staEngTkt": "Minxiong",
+  "cityCode": "10010",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4070",
+  "staName": "嘉北",
+  "staZhtwTkt": null,
+  "staEngName": "Jiabei",
+  "staEngTkt": null,
+  "cityCode": "10020",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4080",
+  "staName": "嘉義",
+  "staZhtwTkt": "嘉義",
+  "staEngName": "Chiayi",
+  "staEngTkt": "Chiayi",
+  "cityCode": "10020",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "4090",
+  "staName": "水上",
+  "staZhtwTkt": null,
+  "staEngName": "Shuishang",
+  "staEngTkt": null,
+  "cityCode": "10010",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4100",
+  "staName": "南靖",
+  "staZhtwTkt": null,
+  "staEngName": "Nanjing",
+  "staEngTkt": null,
+  "cityCode": "10010",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4110",
+  "staName": "後壁",
+  "staZhtwTkt": null,
+  "staEngName": "Houbi",
+  "staEngTkt": null,
+  "cityCode": "67000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4120",
+  "staName": "新營",
+  "staZhtwTkt": "新營",
+  "staEngName": "Xinying",
+  "staEngTkt": "Xinying",
+  "cityCode": "67000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "4130",
+  "staName": "柳營",
+  "staZhtwTkt": null,
+  "staEngName": "Liuying",
+  "staEngTkt": null,
+  "cityCode": "67000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4140",
+  "staName": "林鳳營",
+  "staZhtwTkt": null,
+  "staEngName": "Linfengying",
+  "staEngTkt": null,
+  "cityCode": "67000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4150",
+  "staName": "隆田",
+  "staZhtwTkt": "隆田",
+  "staEngName": "Longtian",
+  "staEngTkt": "Longtian",
+  "cityCode": "67000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4160",
+  "staName": "拔林",
+  "staZhtwTkt": null,
+  "staEngName": "Balin",
+  "staEngTkt": null,
+  "cityCode": "67000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4170",
+  "staName": "善化",
+  "staZhtwTkt": "善化",
+  "staEngName": "Shanhua",
+  "staEngTkt": "Shanhua",
+  "cityCode": "67000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4180",
+  "staName": "南科",
+  "staZhtwTkt": null,
+  "staEngName": "Nanke",
+  "staEngTkt": null,
+  "cityCode": "67000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4190",
+  "staName": "新市",
+  "staZhtwTkt": "新市",
+  "staEngName": "Xinshi",
+  "staEngTkt": "Xinshi",
+  "cityCode": "67000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4200",
+  "staName": "永康",
+  "staZhtwTkt": "永康",
+  "staEngName": "Yongkang",
+  "staEngTkt": "Yongkang",
+  "cityCode": "67000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4210",
+  "staName": "大橋",
+  "staZhtwTkt": null,
+  "staEngName": "Daqiao",
+  "staEngTkt": null,
+  "cityCode": "67000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4220",
+  "staName": "臺南",
+  "staZhtwTkt": "臺南",
+  "staEngName": "Tainan",
+  "staEngTkt": "Tainan",
+  "cityCode": "67000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "4250",
+  "staName": "保安",
+  "staZhtwTkt": "保安",
+  "staEngName": "Bao'an",
+  "staEngTkt": "Bao'an",
+  "cityCode": "67000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4260",
+  "staName": "仁德",
+  "staZhtwTkt": null,
+  "staEngName": "Rende",
+  "staEngTkt": null,
+  "cityCode": "67000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4270",
+  "staName": "中洲",
+  "staZhtwTkt": "中洲",
+  "staEngName": "Zhongzhou",
+  "staEngTkt": "Zhongzhou",
+  "cityCode": "67000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4271",
+  "staName": "長榮大學",
+  "staZhtwTkt": null,
+  "staEngName": "Chang Jung Christian University",
+  "staEngTkt": null,
+  "cityCode": "67000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4272",
+  "staName": "沙崙",
+  "staZhtwTkt": null,
+  "staEngName": "Shalun",
+  "staEngTkt": null,
+  "cityCode": "67000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4290",
+  "staName": "大湖",
+  "staZhtwTkt": "大湖",
+  "staEngName": "Dahu",
+  "staEngTkt": "Dahu",
+  "cityCode": "64000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4300",
+  "staName": "路竹",
+  "staZhtwTkt": "路竹",
+  "staEngName": "Luzhu",
+  "staEngTkt": "Luzhu",
+  "cityCode": "64000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4310",
+  "staName": "岡山",
+  "staZhtwTkt": "岡山",
+  "staEngName": "Gangshan",
+  "staEngTkt": "Gangshan",
+  "cityCode": "64000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "4320",
+  "staName": "橋頭",
+  "staZhtwTkt": "橋頭",
+  "staEngName": "Qiaotou",
+  "staEngTkt": "Qiaotou",
+  "cityCode": "64000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4330",
+  "staName": "楠梓",
+  "staZhtwTkt": "楠梓",
+  "staEngName": "Nanzi",
+  "staEngTkt": "Nanzi",
+  "cityCode": "64000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4340",
+  "staName": "新左營",
+  "staZhtwTkt": "新左營",
+  "staEngName": "Xinzuoying",
+  "staEngTkt": "Xinzuoying",
+  "cityCode": "64000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "4350",
+  "staName": "左營",
+  "staZhtwTkt": null,
+  "staEngName": "Zuoying",
+  "staEngTkt": null,
+  "cityCode": "64000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4360",
+  "staName": "內惟",
+  "staZhtwTkt": null,
+  "staEngName": "Neiwei",
+  "staEngTkt": null,
+  "cityCode": "64000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4370",
+  "staName": "美術館",
+  "staZhtwTkt": null,
+  "staEngName": "Museum of Fine Arts",
+  "staEngTkt": null,
+  "cityCode": "64000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4380",
+  "staName": "鼓山",
+  "staZhtwTkt": null,
+  "staEngName": "Gushan",
+  "staEngTkt": null,
+  "cityCode": "64000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4390",
+  "staName": "三塊厝",
+  "staZhtwTkt": null,
+  "staEngName": "Sankuaicuo",
+  "staEngTkt": null,
+  "cityCode": "64000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4400",
+  "staName": "高雄",
+  "staZhtwTkt": "高雄",
+  "staEngName": "Kaohsiung",
+  "staEngTkt": "Kaohsiung",
+  "cityCode": "64000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "4410",
+  "staName": "民族",
+  "staZhtwTkt": null,
+  "staEngName": "Minzu",
+  "staEngTkt": null,
+  "cityCode": "64000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4420",
+  "staName": "科工館",
+  "staZhtwTkt": null,
+  "staEngName": "Science And Technology Museum",
+  "staEngTkt": null,
+  "cityCode": "64000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4430",
+  "staName": "正義",
+  "staZhtwTkt": null,
+  "staEngName": "Zhengyi",
+  "staEngTkt": null,
+  "cityCode": "64000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4440",
+  "staName": "鳳山",
+  "staZhtwTkt": "鳳山",
+  "staEngName": "Fengshan",
+  "staEngTkt": "Fengshan",
+  "cityCode": "64000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4450",
+  "staName": "後庄",
+  "staZhtwTkt": null,
+  "staEngName": "Houzhuang",
+  "staEngTkt": null,
+  "cityCode": "64000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4460",
+  "staName": "九曲堂",
+  "staZhtwTkt": "九曲堂",
+  "staEngName": "Jiuqutang",
+  "staEngTkt": "Jiuqutang",
+  "cityCode": "64000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "4470",
+  "staName": "六塊厝",
+  "staZhtwTkt": null,
+  "staEngName": "Liukuaicuo",
+  "staEngTkt": null,
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5000",
+  "staName": "屏東",
+  "staZhtwTkt": "屏東",
+  "staEngName": "Pingtung",
+  "staEngTkt": "Pingtung",
+  "cityCode": "10013",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "5010",
+  "staName": "歸來",
+  "staZhtwTkt": null,
+  "staEngName": "Guilai",
+  "staEngTkt": null,
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5020",
+  "staName": "麟洛",
+  "staZhtwTkt": null,
+  "staEngName": "Linluo",
+  "staEngTkt": null,
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5030",
+  "staName": "西勢",
+  "staZhtwTkt": "西勢",
+  "staEngName": "Xishi",
+  "staEngTkt": "Xishi",
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5040",
+  "staName": "竹田",
+  "staZhtwTkt": null,
+  "staEngName": "Zhutian",
+  "staEngTkt": null,
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5050",
+  "staName": "潮州",
+  "staZhtwTkt": "潮州",
+  "staEngName": "Chaozhou",
+  "staEngTkt": "Chaozhou",
+  "cityCode": "10013",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "5060",
+  "staName": "崁頂",
+  "staZhtwTkt": null,
+  "staEngName": "Kanding",
+  "staEngTkt": null,
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5070",
+  "staName": "南州",
+  "staZhtwTkt": "南州",
+  "staEngName": "Nanzhou",
+  "staEngTkt": "Nanzhou",
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5080",
+  "staName": "鎮安",
+  "staZhtwTkt": null,
+  "staEngName": "Zhen'an",
+  "staEngTkt": null,
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5090",
+  "staName": "林邊",
+  "staZhtwTkt": "林邊",
+  "staEngName": "Linbian",
+  "staEngTkt": "Linbian",
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5100",
+  "staName": "佳冬",
+  "staZhtwTkt": null,
+  "staEngName": "Jiadong",
+  "staEngTkt": null,
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5110",
+  "staName": "東海",
+  "staZhtwTkt": null,
+  "staEngName": "Donghai",
+  "staEngTkt": null,
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5120",
+  "staName": "枋寮",
+  "staZhtwTkt": "枋寮",
+  "staEngName": "Fangliao",
+  "staEngTkt": "Fangliao",
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5130",
+  "staName": "加祿",
+  "staZhtwTkt": "加祿",
+  "staEngName": "Jialu",
+  "staEngTkt": "Jialu",
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5140",
+  "staName": "內獅",
+  "staZhtwTkt": "內獅",
+  "staEngName": "Neishi",
+  "staEngTkt": "Neishi",
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5160",
+  "staName": "枋山",
+  "staZhtwTkt": "枋山",
+  "staEngName": "Fangshan",
+  "staEngTkt": "Fangshan",
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5190",
+  "staName": "大武",
+  "staZhtwTkt": "大武",
+  "staEngName": "Dawu",
+  "staEngTkt": "Dawu",
+  "cityCode": "10014",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5200",
+  "staName": "瀧溪",
+  "staZhtwTkt": "瀧溪",
+  "staEngName": "Longxi",
+  "staEngTkt": "Longxi",
+  "cityCode": "10014",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5210",
+  "staName": "金崙",
+  "staZhtwTkt": "金崙",
+  "staEngName": "Jinlun",
+  "staEngTkt": "Jinlun",
+  "cityCode": "10014",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5220",
+  "staName": "太麻里",
+  "staZhtwTkt": "太麻里",
+  "staEngName": "Taimali",
+  "staEngTkt": "Taimali",
+  "cityCode": "10014",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5230",
+  "staName": "知本",
+  "staZhtwTkt": "知本",
+  "staEngName": "Zhiben",
+  "staEngTkt": "Zhiben",
+  "cityCode": "10014",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5240",
+  "staName": "康樂",
+  "staZhtwTkt": "康樂",
+  "staEngName": "Kangle",
+  "staEngTkt": "Kangle",
+  "cityCode": "10014",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "5998",
+  "staName": "南方小站",
+  "staZhtwTkt": null,
+  "staEngName": "South",
+  "staEngTkt": null,
+  "cityCode": "10013",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6000",
+  "staName": "臺東",
+  "staZhtwTkt": "臺東",
+  "staEngName": "Taitung",
+  "staEngTkt": "Taitung",
+  "cityCode": "10014",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "6010",
+  "staName": "山里",
+  "staZhtwTkt": "山里",
+  "staEngName": "Shanli",
+  "staEngTkt": "Shanli",
+  "cityCode": "10014",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6020",
+  "staName": "鹿野",
+  "staZhtwTkt": "鹿野",
+  "staEngName": "Luye",
+  "staEngTkt": "Luye",
+  "cityCode": "10014",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6030",
+  "staName": "瑞源",
+  "staZhtwTkt": "瑞源",
+  "staEngName": "Ruiyuan",
+  "staEngTkt": "Ruiyuan",
+  "cityCode": "10014",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6040",
+  "staName": "瑞和",
+  "staZhtwTkt": null,
+  "staEngName": "Ruihe",
+  "staEngTkt": null,
+  "cityCode": "10014",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6050",
+  "staName": "關山",
+  "staZhtwTkt": "關山",
+  "staEngName": "Guanshan",
+  "staEngTkt": "Guanshan",
+  "cityCode": "10014",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6060",
+  "staName": "海端",
+  "staZhtwTkt": null,
+  "staEngName": "Haiduan",
+  "staEngTkt": null,
+  "cityCode": "10014",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6070",
+  "staName": "池上",
+  "staZhtwTkt": "池上",
+  "staEngName": "Chishang",
+  "staEngTkt": "Chishang",
+  "cityCode": "10014",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6080",
+  "staName": "富里",
+  "staZhtwTkt": "富里",
+  "staEngName": "Fuli",
+  "staEngTkt": "Fuli",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6090",
+  "staName": "東竹",
+  "staZhtwTkt": "東竹",
+  "staEngName": "Dongzhu",
+  "staEngTkt": "Dongzhu",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6100",
+  "staName": "東里",
+  "staZhtwTkt": "東里",
+  "staEngName": "Dongli",
+  "staEngTkt": "Dongli",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6110",
+  "staName": "玉里",
+  "staZhtwTkt": "玉里",
+  "staEngName": "Yuli",
+  "staEngTkt": "Yuli",
+  "cityCode": "10015",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "6120",
+  "staName": "三民",
+  "staZhtwTkt": null,
+  "staEngName": "Sanmin",
+  "staEngTkt": null,
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6130",
+  "staName": "瑞穗",
+  "staZhtwTkt": "瑞穗",
+  "staEngName": "Ruisui",
+  "staEngTkt": "Ruisui",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6140",
+  "staName": "富源",
+  "staZhtwTkt": "富源",
+  "staEngName": "Fuyuan",
+  "staEngTkt": "Fuyuan",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6150",
+  "staName": "大富",
+  "staZhtwTkt": null,
+  "staEngName": "Dafu",
+  "staEngTkt": null,
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6160",
+  "staName": "光復",
+  "staZhtwTkt": "光復",
+  "staEngName": "Guangfu",
+  "staEngTkt": "Guangfu",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6170",
+  "staName": "萬榮",
+  "staZhtwTkt": "萬榮",
+  "staEngName": "Wanrong",
+  "staEngTkt": "Wanrong",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6180",
+  "staName": "鳳林",
+  "staZhtwTkt": "鳳林",
+  "staEngName": "Fenglin",
+  "staEngTkt": "Fenglin",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6190",
+  "staName": "南平",
+  "staZhtwTkt": "南平",
+  "staEngName": "Nanping",
+  "staEngTkt": "Nanping",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6200",
+  "staName": "林榮新光",
+  "staZhtwTkt": "林榮新光",
+  "staEngName": "Linrong Shin Kong",
+  "staEngTkt": "L.R.S.K.",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6210",
+  "staName": "豐田",
+  "staZhtwTkt": "豐田",
+  "staEngName": "Fengtian",
+  "staEngTkt": "Fengtian",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6220",
+  "staName": "壽豐",
+  "staZhtwTkt": "壽豐",
+  "staEngName": "Shoufeng",
+  "staEngTkt": "Shoufeng",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6230",
+  "staName": "平和",
+  "staZhtwTkt": null,
+  "staEngName": "Pinghe",
+  "staEngTkt": null,
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6240",
+  "staName": "志學",
+  "staZhtwTkt": "志學",
+  "staEngName": "Zhixue",
+  "staEngTkt": "Zhixue",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "6250",
+  "staName": "吉安",
+  "staZhtwTkt": "吉安",
+  "staEngName": "Ji'an",
+  "staEngTkt": "Ji'an",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7000",
+  "staName": "花蓮",
+  "staZhtwTkt": "花蓮",
+  "staEngName": "Hualien",
+  "staEngTkt": "Hualien",
+  "cityCode": "10015",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "7010",
+  "staName": "北埔",
+  "staZhtwTkt": "北埔",
+  "staEngName": "Beipu",
+  "staEngTkt": "Beipu",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7020",
+  "staName": "景美",
+  "staZhtwTkt": null,
+  "staEngName": "Jingmei",
+  "staEngTkt": null,
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7030",
+  "staName": "新城",
+  "staZhtwTkt": "新城",
+  "staEngName": "Xincheng",
+  "staEngTkt": "Xincheng",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7040",
+  "staName": "崇德",
+  "staZhtwTkt": "崇德",
+  "staEngName": "Chongde",
+  "staEngTkt": "Chongde",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7050",
+  "staName": "和仁",
+  "staZhtwTkt": "和仁",
+  "staEngName": "Heren",
+  "staEngTkt": "Heren",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7060",
+  "staName": "和平",
+  "staZhtwTkt": "和平",
+  "staEngName": "Heping",
+  "staEngTkt": "Heping",
+  "cityCode": "10015",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7070",
+  "staName": "漢本",
+  "staZhtwTkt": "漢本",
+  "staEngName": "Hanben",
+  "staEngTkt": "Hanben",
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7080",
+  "staName": "武塔",
+  "staZhtwTkt": null,
+  "staEngName": "Wuta",
+  "staEngTkt": null,
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7090",
+  "staName": "南澳",
+  "staZhtwTkt": "南澳",
+  "staEngName": "Nan'ao",
+  "staEngTkt": "Nan'ao",
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7100",
+  "staName": "東澳",
+  "staZhtwTkt": "東澳",
+  "staEngName": "Dong'ao",
+  "staEngTkt": "Dong'ao",
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7110",
+  "staName": "永樂",
+  "staZhtwTkt": "永樂",
+  "staEngName": "Yongle",
+  "staEngTkt": "Yongle",
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7120",
+  "staName": "蘇澳",
+  "staZhtwTkt": "蘇澳",
+  "staEngName": "Su'ao",
+  "staEngTkt": "Su'ao",
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7130",
+  "staName": "蘇澳新",
+  "staZhtwTkt": "蘇澳新",
+  "staEngName": "Su'aoxin",
+  "staEngTkt": "Su'aoxin",
+  "cityCode": "10002",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "7150",
+  "staName": "冬山",
+  "staZhtwTkt": "冬山",
+  "staEngName": "Dongshan",
+  "staEngTkt": "Dongshan",
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7160",
+  "staName": "羅東",
+  "staZhtwTkt": "羅東",
+  "staEngName": "Luodong",
+  "staEngTkt": "Luodong",
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7170",
+  "staName": "中里",
+  "staZhtwTkt": null,
+  "staEngName": "Zhongli_Yilan",
+  "staEngTkt": null,
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7180",
+  "staName": "二結",
+  "staZhtwTkt": "二結",
+  "staEngName": "Erjie",
+  "staEngTkt": "Erjie",
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7190",
+  "staName": "宜蘭",
+  "staZhtwTkt": "宜蘭",
+  "staEngName": "Yilan",
+  "staEngTkt": "Yilan",
+  "cityCode": "10002",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "7200",
+  "staName": "四城",
+  "staZhtwTkt": null,
+  "staEngName": "Sicheng",
+  "staEngTkt": null,
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7210",
+  "staName": "礁溪",
+  "staZhtwTkt": "礁溪",
+  "staEngName": "Jiaoxi",
+  "staEngTkt": "Jiaoxi",
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7220",
+  "staName": "頂埔",
+  "staZhtwTkt": null,
+  "staEngName": "Dingpu",
+  "staEngTkt": null,
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7230",
+  "staName": "頭城",
+  "staZhtwTkt": "頭城",
+  "staEngName": "Toucheng",
+  "staEngTkt": "Toucheng",
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7240",
+  "staName": "外澳",
+  "staZhtwTkt": null,
+  "staEngName": "Wai'ao",
+  "staEngTkt": null,
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7250",
+  "staName": "龜山",
+  "staZhtwTkt": null,
+  "staEngName": "Guishan",
+  "staEngTkt": null,
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7260",
+  "staName": "大溪",
+  "staZhtwTkt": null,
+  "staEngName": "Daxi",
+  "staEngTkt": null,
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7270",
+  "staName": "大里",
+  "staZhtwTkt": null,
+  "staEngName": "Dali",
+  "staEngTkt": null,
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7280",
+  "staName": "石城",
+  "staZhtwTkt": null,
+  "staEngName": "Shicheng",
+  "staEngTkt": null,
+  "cityCode": "10002",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7290",
+  "staName": "福隆",
+  "staZhtwTkt": "福隆",
+  "staEngName": "Fulong",
+  "staEngTkt": "Fulong",
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7300",
+  "staName": "貢寮",
+  "staZhtwTkt": "貢寮",
+  "staEngName": "Gongliao",
+  "staEngTkt": "Gongliao",
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7310",
+  "staName": "雙溪",
+  "staZhtwTkt": "雙溪",
+  "staEngName": "Shuangxi",
+  "staEngTkt": "Shuangxi",
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7320",
+  "staName": "牡丹",
+  "staZhtwTkt": null,
+  "staEngName": "Mudan",
+  "staEngTkt": null,
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7330",
+  "staName": "三貂嶺",
+  "staZhtwTkt": "三貂嶺",
+  "staEngName": "Sandiaoling",
+  "staEngTkt": "Sandiaoling",
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7331",
+  "staName": "大華",
+  "staZhtwTkt": null,
+  "staEngName": "Dahua",
+  "staEngTkt": null,
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7332",
+  "staName": "十分",
+  "staZhtwTkt": null,
+  "staEngName": "Shifen",
+  "staEngTkt": null,
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7333",
+  "staName": "望古",
+  "staZhtwTkt": null,
+  "staEngName": "Wanggu",
+  "staEngTkt": null,
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7334",
+  "staName": "嶺腳",
+  "staZhtwTkt": null,
+  "staEngName": "Lingjiao",
+  "staEngTkt": null,
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7335",
+  "staName": "平溪",
+  "staZhtwTkt": null,
+  "staEngName": "Pingxi",
+  "staEngTkt": null,
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7336",
+  "staName": "菁桐",
+  "staZhtwTkt": null,
+  "staEngName": "Jingtong",
+  "staEngTkt": null,
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7350",
+  "staName": "猴硐",
+  "staZhtwTkt": "猴硐",
+  "staEngName": "Houtong",
+  "staEngTkt": "Houtong",
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7360",
+  "staName": "瑞芳",
+  "staZhtwTkt": "瑞芳",
+  "staEngName": "Ruifang",
+  "staEngTkt": "Ruifang",
+  "cityCode": "65000",
+  "isCommonSta": true
+ },
+ {
+  "staCode": "7361",
+  "staName": "海科館",
+  "staZhtwTkt": null,
+  "staEngName": "Haikeguan",
+  "staEngTkt": null,
+  "cityCode": "10017",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7362",
+  "staName": "八斗子",
+  "staZhtwTkt": null,
+  "staEngName": "Badouzi",
+  "staEngTkt": null,
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7380",
+  "staName": "四腳亭",
+  "staZhtwTkt": "四腳亭",
+  "staEngName": "Sijiaoting",
+  "staEngTkt": "Sijiaoting",
+  "cityCode": "65000",
+  "isCommonSta": false
+ },
+ {
+  "staCode": "7390",
+  "staName": "暖暖",
+  "staZhtwTkt": null,
+  "staEngName": "Nuannuan",
+  "staEngTkt": null,
+  "cityCode": "10017",
+  "isCommonSta": false
+ }
+]

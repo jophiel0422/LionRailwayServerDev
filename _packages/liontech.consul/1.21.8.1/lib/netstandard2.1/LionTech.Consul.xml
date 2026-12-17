@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LionTech.Consul</name>
+    </assembly>
+    <members>
+        <member name="M:LionTech.Consul.ConsulApplicationBuilderExtensions.UseConsul(Microsoft.AspNetCore.Builder.IApplicationBuilder,System.Action{System.Action},System.Action{System.Action})">
+            <summary>
+            註冊服務至Consul
+            </summary>
+            <param name="app"></param>
+            <param name="applicationStarted"></param>
+            <param name="applicationStopping"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

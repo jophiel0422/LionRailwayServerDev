@@ -1,0 +1,1227 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LionTech.Utility</name>
+    </assembly>
+    <members>
+        <member name="T:LionTech.Utility.Common">
+            <summary>
+            共用元件
+            </summary>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetNewLineString(System.Int32)">
+            <summary>
+            取得換行字串
+            </summary>
+            <param name="repeatTimes">行數</param>
+            <returns>換行字串</returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetMethodBase(System.Int32)">
+            <summary>
+            取得MethodBase
+            </summary>
+            <param name="frameIndex">堆疊位置</param>
+            <returns>MethodBase</returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetBaseType(System.Type,System.Type)">
+            <summary>
+            取得基底類別
+            </summary>
+            <param name="type">型別</param>
+            <param name="targetType">目標型別</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetEnumDesc(System.Object)">
+            <summary>
+            取得列舉說明
+            </summary>
+            <param name="enumField">列舉欄位</param>
+            <returns>說明</returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetEnumCategory(System.Object)">
+            <summary>
+            取得列舉類目
+            </summary>
+            <param name="enumField">列舉欄位</param>
+            <returns>類目</returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetEnumField``1(System.String)">
+            <summary>
+            取得列舉欄位
+            </summary>
+            <typeparam name="T">型別</typeparam>
+            <param name="enumDesc">名稱、描述</param>
+            <returns>列舉型別</returns>
+        </member>
+        <member name="T:LionTech.Utility.Common.EnumDateTimeFormatted">
+            <summary>
+            日期時間格式化類型
+            </summary>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetDateString(System.DateTime)">
+            <summary>
+            取得轉換日期數字字串
+            </summary>
+            <param name="dateTime">日期</param>
+            <returns>8碼數字日期格式</returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.GetDateString(new DateTime(2014, 4, 6)); // "20140406"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetDateString">
+            <summary>
+            取得轉換日期數字字串
+            </summary>
+            <returns>8碼數字日期格式</returns>
+            <example>
+            <code title="Model" language="C#">
+            // 系統日期
+            Common.GetDateString(); // "20140406"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.FormatDateString(System.String)">
+            <summary>
+            取得轉換日期字串
+            </summary>
+            <param name="text">8碼數字日期格式</param>
+            <returns>日期字串</returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.FormatDateString("20140406"); // "2014/04/06"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetTimeString(System.DateTime)">
+            <summary>
+            取得轉換時間數字字串
+            </summary>
+            <param name="dateTime">日期時間</param>
+            <returns>時間數字字串</returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.GetTimeString(new DateTime(2014, 4, 6, 18, 30, 59, 999)); // "183059999"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetTimeString">
+            <summary>
+            取得轉換時間數字字串
+            </summary>
+            <returns>時間數字字串</returns>
+            <example>
+            <code title="Model" language="C#">
+            // 系統日期時間
+            Common.GetTimeString(); // "183059999"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.FormatTimeString(System.String)">
+            <summary>
+            取得轉換時間字串
+            </summary>
+            <param name="text">9碼時間數字</param>
+            <returns>時間字串</returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.FormatTimeString("190655666"); // "19:06:55.666"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetDateTimeString(System.DateTime)">
+            <summary>
+            取得轉換日期時間數字字串
+            </summary>
+            <param name="dateTime">日期時間</param>
+            <returns>日期時間數字字串</returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.GetDateTimeString(new DateTime(2014, 4, 6, 18, 30, 59, 999)); // "20140406183059999"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetDateTimeString">
+            <summary>
+            取得轉換日期時間數字字串
+            </summary>
+            <returns>日期時間數字字串</returns>
+            <example>
+            <code title="Model" language="C#">
+            // 系統日期時間
+            Common.GetDateTimeString(); // "20140406183059999"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.FormatDateTimeString(System.String)">
+            <summary>
+            取得轉換日期時間完整字串
+            </summary>
+            <param name="text">17碼數字日期時間格式</param>
+            <returns>日期時間完整格式</returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.FormatDateTimeString("20140406190655666"); // "2014/04/06 19:06:55.666"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.FormatLongDateTimeString(System.String)">
+            <summary>
+            取得轉換日期時間字串
+            </summary>
+            <param name="text">12碼數字日期時間格式</param>
+            <returns>日期時間格式</returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.FormatLongDateTimeString("201404061906"); // "2014/04/06 19:06"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetDateTimeFormattedText(System.DateTime,LionTech.Utility.Common.EnumDateTimeFormatted)">
+            <summary>
+            取得日期時間格式化
+            </summary>
+            <param name="dateTime">日期時間</param>
+            <param name="format">格式化類型</param>
+            <returns>格式化結果</returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.GetDateTimeFormattedText(new DateTime(2014, 4, 6), Common.EnumDateTimeFormatted.ShortDate); // "2014/04/06"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetDateTimeFormattedText(System.String,LionTech.Utility.Common.EnumDateTimeFormatted)">
+            <summary>
+            取得日期時間格式化
+            </summary>
+            <param name="dateTimeText">日期時間</param>
+            <param name="format">格式化類型</param>
+            <returns>格式化結果</returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.GetDateTimeFormattedText("2014/04/06 19:01:37.610", Common.EnumDateTimeFormatted.ShortDate); // "2014/04/06"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetDateTextFormattedText(System.String,LionTech.Utility.Common.EnumDateTimeFormatted)">
+            <summary>
+            取得日期格式化
+            </summary>
+            <param name="dateText">日期</param>
+            <param name="format">格式化類型</param>
+            <returns>格式化結果</returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.GetDateTextFormattedText("2014/04/06", Common.EnumDateTimeFormatted.ShortDateForMonthNumber); // "201404"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetDateSerialFormattedText(System.String,LionTech.Utility.Common.EnumDateTimeFormatted)">
+            <summary>
+            取得簡易文字日期格式化
+            </summary>
+            <param name="dateSerial">日期</param>
+            <param name="format">格式化類型</param>
+            <returns>格式化結果</returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.GetDateSerialFormattedText("20140406", Common.EnumDateTimeFormatted.ShortDateForMonthNumber); // "201404"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetDateTimeText(System.DateTime)">
+            <summary>
+            取得轉換日期時間完整字串
+            </summary>
+            <param name="dateTime"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.GetDateTimeText(new DateTime(2014, 4, 6, 18, 30, 59, 999)); // "2014/04/06 18:30:59.999"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetDateTimeText">
+            <summary>
+            取得轉換日期時間完整字串
+            </summary>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            // 系統日期時間
+            Common.GetDateTimeText(); // "2014/04/06 18:30:59.999"
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetDateTime(System.String)">
+            <summary>
+            取得轉換日期時間物件
+            </summary>
+            <param name="dateTimeText">日期時間完整字串</param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.GetDateTime("2014/04/06 18:30:59.999"); // new DateTime(2014, 4, 6, 18, 30, 59, 999)
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetDateTime(System.String,System.String)">
+            <summary>
+            取得轉換日期時間物件
+            </summary>
+            <param name="dateText">日期字串</param>
+            <param name="timeText">時間字串</param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.GetDateTime("2014/04/06", "18:30:59.999"); // new DateTime(2014, 4, 6, 18, 30, 59, 999)
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetDate(System.String)">
+            <summary>
+            取得日期時間
+            </summary>
+            <param name="dateText">日期時間格式</param>
+            <returns>日期時間</returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.GetDate("2014/04/06"); // new DateTime(2014, 4, 6)
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetDateTimeDays(System.String)">
+            <summary>
+            取得年月總天數
+            </summary>
+            <param name="dateYM">年月</param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.GetDateTimeDays("201601"); // 31
+            Common.GetDateTimeDays("201604"); // 30
+            Common.GetDateTimeDays("201602"); // 29
+            Common.GetDateTimeDays("201502"); // 28
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetXMLAttributeValue(System.Xml.Linq.XElement,System.String)">
+            <summary>
+            取得XML屬性值
+            </summary>
+            <param name="xElement"></param>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetXMLElementValue(System.Xml.Linq.XElement,System.String)">
+            <summary>
+            取得XML元素值
+            </summary>
+            <param name="xElement"></param>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetXMLDeserializeFromFile``1(System.String)">
+            <summary>
+            從檔案載入XML，並反序列化
+            </summary>
+            <typeparam name="TModel"></typeparam>
+            <param name="filePath"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetStreamToBytes(System.IO.Stream)">
+            <summary>
+            Stream 轉換 Bytes
+            </summary>
+            <param name="stream"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetBytesToStream(System.Byte[])">
+            <summary>
+            Bytes 轉換 Stream
+            </summary>
+            <param name="bytes"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetStreamToString(System.IO.Stream,System.Text.Encoding)">
+            <summary>
+            Stream 轉換 String
+            </summary>
+            <param name="stream"></param>
+            <param name="encoding"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetBytesToString(System.Byte[],System.Text.Encoding)">
+            <summary>
+            Bytes 轉換 String
+            </summary>
+            <param name="bytes"></param>
+            <param name="encoding"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.FileReadStream(System.String)">
+            <summary>
+            檔案讀取
+            </summary>
+            <param name="filePath">檔案路徑</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.FileReadByte(System.String,System.Int32)">
+            <summary>
+            檔案讀取
+            </summary>
+            <param name="filePath">檔案路徑</param>
+            <param name="bufferLength">緩衝大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.FileWriteStream(System.String,System.String)">
+            <summary>
+            寫入檔案
+            </summary>
+            <param name="filePath">檔案路徑</param>
+            <param name="writtenStream"></param>
+        </member>
+        <member name="M:LionTech.Utility.Common.FileWriteStream(System.String,System.String,System.Text.Encoding)">
+            <summary>
+            寫入檔案
+            </summary>
+            <param name="filePath">檔案路徑</param>
+            <param name="writtenStream"></param>
+            <param name="encoding">編碼</param>
+        </member>
+        <member name="M:LionTech.Utility.Common.FileWriteStream(System.String,System.Byte[])">
+            <summary>
+            寫入檔案
+            </summary>
+            <param name="filePath">檔案路徑</param>
+            <param name="byteArray">位元</param>
+        </member>
+        <member name="M:LionTech.Utility.Common.FileDelete(System.String)">
+            <summary>
+            刪除檔案
+            </summary>
+            <param name="filePath">檔案路徑</param>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestGetResponseString(System.String,System.Int32,System.String)">
+            <summary>
+            取得網際網路資源回應
+            </summary>
+            <param name="requestUriString">網址</param>
+            <param name="timeOut">TimeOut時間</param>
+            <param name="requestMethod">通訊協定</param>
+            <returns>回傳結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestGetResponseString(System.String,System.Int32,System.Collections.Generic.Dictionary{System.Net.HttpRequestHeader,System.String},System.String)">
+            <summary>
+            取得網際網路資源回應
+            </summary>
+            <param name="requestUriString">網址</param>
+            <param name="timeOut">TimeOut時間</param>
+            <param name="headers">表頭</param>
+            <param name="requestMethod">通訊協定</param>
+            <returns>回傳結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestGetResponseString(System.String,System.Int32,System.Byte[])">
+            <summary>
+            取得網際網路資源回應
+            </summary>
+            <param name="requestUriString">網址</param>
+            <param name="timeOut">TimeOut時間</param>
+            <param name="byteArray">位元組</param>
+            <returns>回傳結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestGetResponseString(System.String,System.Int32,System.Byte[],System.Collections.Generic.Dictionary{System.Net.HttpRequestHeader,System.String})">
+            <summary>
+            取得網際網路資源回應
+            </summary>
+            <param name="requestUriString">網址</param>
+            <param name="timeOut">TimeOut時間</param>
+            <param name="byteArray">位元組</param>
+            <param name="headers">表頭</param>
+            <returns>回傳結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestGetResponseStream(System.String,System.Int32,System.Int32,System.String)">
+            <summary>
+            取得網際網路資源回應
+            </summary>
+            <param name="requestUriString">網址</param>
+            <param name="timeOut">TimeOut時間</param>
+            <param name="bufferLength">緩衝大小</param>
+            <param name="requestMethod">通訊協定</param>
+            <returns>回傳結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestGetResponseStream(System.String,System.Int32,System.Int32,System.Collections.Generic.Dictionary{System.Net.HttpRequestHeader,System.String},System.String)">
+            <summary>
+            取得網際網路資源回應
+            </summary>
+            <param name="requestUriString">網址</param>
+            <param name="timeOut">TimeOut時間</param>
+            <param name="bufferLength">緩衝大小</param>
+            <param name="headers">表頭</param>
+            <param name="requestMethod">通訊協定</param>
+            <returns>回傳結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestGetWithoutResponseAsync(System.String,System.Int32,System.Byte[])">
+            <summary>
+            取得網際網路資源回應
+            </summary>
+            <param name="requestUriString">網址</param>
+            <param name="timeOut">TimeOut時間</param>
+            <param name="byteArray">位元組</param>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestGetWithoutResponseAsync(System.String,System.Int32,System.Byte[],System.Collections.Generic.Dictionary{System.Net.HttpRequestHeader,System.String})">
+            <summary>
+            取得網際網路資源回應
+            </summary>
+            <param name="requestUriString">網址</param>
+            <param name="timeOut">TimeOut時間</param>
+            <param name="headers">表頭</param>
+            <param name="byteArray">位元組</param>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestGetWithoutResponse(System.String,System.Int32,System.String)">
+            <summary>
+            取得網際網路資源回應
+            </summary>
+            <param name="requestUriString">網址</param>
+            <param name="timeOut">TimeOut時間</param>
+            <param name="requestMethod">通訊協定</param>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestGetWithoutResponse(System.String,System.Int32,System.Collections.Generic.Dictionary{System.Net.HttpRequestHeader,System.String},System.String)">
+            <summary>
+            取得網際網路資源回應
+            </summary>
+            <param name="requestUriString">網址</param>
+            <param name="timeOut">TimeOut時間</param>
+            <param name="headers">表頭</param>
+            <param name="requestMethod">通訊協定</param>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestGetResponseString(System.String,System.Int32,System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{System.String,System.Object}})">
+            <summary>
+            取得網際網路資源回應
+            </summary>
+            <param name="requestUriString">網址</param>
+            <param name="timeOut">TimeOut時間</param>
+            <param name="param">通訊協定</param>
+            <returns></returns>
+        </member>
+        <member name="T:LionTech.Utility.Common.HttpWebRequestFile">
+            <summary>
+            網際網路檔案資源
+            </summary>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestFile.#ctor(System.Byte[])">
+            <summary>
+            網際網路檔案資源
+            </summary>
+            <param name="file">檔案位元組</param>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestFile.#ctor(System.Byte[],System.String)">
+            <summary>
+            網際網路檔案資源
+            </summary>
+            <param name="file">檔案位元組</param>
+            <param name="filename">檔案名稱</param>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestFile.#ctor(System.IO.Stream)">
+            <summary>
+            網際網路檔案資源
+            </summary>
+            <param name="file">檔案串流</param>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestFile.#ctor(System.IO.Stream,System.String)">
+            <summary>
+            網際網路檔案資源
+            </summary>
+            <param name="file">檔案串流</param>
+            <param name="filename">檔案名稱</param>
+        </member>
+        <member name="M:LionTech.Utility.Common.HttpWebRequestFile.#ctor(System.Byte[],System.String,System.String)">
+            <summary>
+            網際網路檔案資源
+            </summary>
+            <param name="file">檔案位元組</param>
+            <param name="filename">檔案名稱</param>
+            <param name="contenttype">檔案類型</param>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetHostIPAddress(System.Collections.Specialized.NameValueCollection)">
+            <summary>
+            取得Server IP Address
+            </summary>
+            <param name="requestServerVariables">Server環境變數</param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetClientIPAddress(System.Collections.Specialized.NameValueCollection)">
+            <summary>
+            取得用戶端 IP Address
+            </summary>
+            <param name="requestServerVariables"></param>
+            <returns>IP Address</returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.GetClientIPAddress(Request.ServerVariables); // 127.0.0.1
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.ValidateIPAddress(System.String,System.String)">
+            <summary>
+            驗證IP Address
+            </summary>
+            <param name="targetIPAddress">目標IP Address</param>
+            <param name="validationIPAddressString">驗證IP Address字串</param>
+            <returns>驗證結果</returns>
+            <example>
+            <code title="Model" language="C#">
+            Common.ValidateIPAddress("10.34.5.176", "10.34.5"); // true
+            Common.ValidateIPAddress("10.34.5.176", "10.34.6"); // false
+            Common.ValidateIPAddress("10.34.5.176", "10.34"); // true
+            Common.ValidateIPAddress("10.34.5.176", "10.31"); // false
+            Common.ValidateIPAddress("10.34.5.176", "10.34.5;10.34.6"); // true
+            Common.ValidateIPAddress("10.34.5.176", "10.34.6;10.34.7"); // false
+            Common.ValidateIPAddress("127.0.0.1", "10.34"); // targetIPAddress 是 127.0.0.1 永遠為 true
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetFormingJsonString(System.String)">
+            <summary>
+            Json 格式化排版
+            </summary>
+            <param name="jsonString"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetJsonSerializeObject(System.Object)">
+            <summary>
+            取得Json序列化
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetJsonDeserializeObject(System.String)">
+            <summary>
+            取得Json反序列化
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetJsonDeserializeObject``1(System.String)">
+            <summary>
+            取得Json反序列化
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetJsonDeserializeAnonymousType``1(System.String,``0)">
+            <summary>
+            取得匿名型別Json反序列化
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="value"></param>
+            <param name="target"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.CreateAttachment(System.String,System.String)">
+            <summary>
+            建立E-Mail附件
+            </summary>
+            <param name="attachmentFile">檔案路徑</param>
+            <param name="displayName">顯示名稱</param>
+            <returns>E-Mail附件</returns>
+        </member>
+        <member name="T:LionTech.Utility.Common.EnumRegexFormatted">
+            <summary>
+            表達式格式
+            </summary>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetTextValidationResult(System.String,System.String)">
+            <summary>
+            取得表達式驗證結果
+            </summary>
+            <param name="text">文字</param>
+            <param name="format">表達式</param>
+            <returns>驗證結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.GetTextValidationResult(System.String,LionTech.Utility.Common.EnumRegexFormatted)">
+            <summary>
+            取得表達式驗證結果
+            </summary>
+            <param name="text">文字</param>
+            <param name="format">表達式</param>
+            <returns>驗證結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.LCMapString(System.Int32,System.Int32,System.String,System.Int32,System.String,System.Int32)">
+            <summary>
+            繁簡轉換
+            </summary>
+            <param name="locale"></param>
+            <param name="dwMapFlags"></param>
+            <param name="lpSrcStr"></param>
+            <param name="cchSrc"></param>
+            <param name="lpDestStr"></param>
+            <param name="cchDest"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.TranslateSimplified(System.String)">
+            <summary>
+            繁轉簡
+            </summary>
+            <param name="argSource"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.TranslateTraditional(System.String)">
+            <summary>
+            簡轉繁
+            </summary>
+            <param name="argSource"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Common.ZipDirectory(System.String,System.String)">
+            <summary>
+            壓縮檔案
+            </summary>
+            <param name="zipDirectoryPath">壓縮資料夾路徑</param>
+            <param name="zipFilePath">壓縮檔路徑</param>
+            <example>
+            <code title="Model" language="C#">
+            Common.ZipDirectory("E:\FileData\CMD", "E:\FileData\FlowCMD.zip");
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.Common.ZipExtractToDirectory(System.String,System.String)">
+            <summary>
+            解壓縮檔案
+            </summary>
+            <param name="zipFilePath">壓縮檔路徑</param>
+            <param name="zipDirectoryPath">解壓縮資料夾路徑</param>
+            <example>
+            <code title="Model" language="C#">
+            Common.ZipDirectory("E:\FileData\FlowCMD.zip", "E:\FileData\CMD");
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Utility.PolicyBuilder.Or``1">
+            <summary>
+            Specifies the type of exception that this policy can handle.
+            </summary>
+            <typeparam name="TException">The type of the exception to handle.</typeparam>
+            <returns>The PolicyBuilder instance.</returns>
+        </member>
+        <member name="M:LionTech.Utility.PolicyBuilder.Or``1(System.Func{``0,System.Boolean})">
+            <summary>
+            Specifies the type of exception that this policy can handle with additional filters on this exception type.
+            </summary>
+            <typeparam name="TException">The type of the exception.</typeparam>
+            <param name="exceptionPredicate">The exception predicate to filter the type of exception this policy can handle.</param>
+            <returns>The PolicyBuilder instance.</returns>
+        </member>
+        <member name="T:LionTech.Utility.RandomString">
+            <summary>
+            亂數產生器
+            </summary>
+        </member>
+        <member name="M:LionTech.Utility.RandomString.Generate">
+            <summary>
+            產生亂數
+            </summary>
+            <returns>產生結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.RandomString.Generate(System.Int32)">
+            <summary>
+            產生亂數
+            </summary>
+            <param name="length">長度</param>
+            <returns>產生結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.RandomString.Generate(System.Int32,System.Int32)">
+            <summary>
+            產生亂數
+            </summary>
+            <param name="minLength">最小長度</param>
+            <param name="maxLength">最大長度</param>
+            <returns>產生結果</returns>
+        </member>
+        <member name="T:LionTech.Utility.Security">
+            <summary>
+            加解密元件
+            </summary>
+        </member>
+        <member name="T:LionTech.Utility.Security.EnumEncodeType">
+            <summary>
+            編碼類型
+            </summary>
+        </member>
+        <member name="M:LionTech.Utility.Security.Encrypt(System.String,LionTech.Utility.Security.EnumEncodeType)">
+            <summary>
+            加密
+            </summary>
+            <param name="value">加密字串</param>
+            <param name="encodeType">編碼</param>
+            <returns>加密結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.Security.Decrypt(System.String,LionTech.Utility.Security.EnumEncodeType)">
+            <summary>
+            解密
+            </summary>
+            <param name="value">解密字串</param>
+            <param name="encodeType">編碼</param>
+            <returns>解密結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.Security.Encrypt(System.String,System.String,LionTech.Utility.Security.EnumEncodeType)">
+            <summary>
+            加密
+            </summary>
+            <param name="value">加密字串</param>
+            <param name="key">金鑰</param>
+            <param name="encodeType">編碼</param>
+            <returns>加密結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.Security.Decrypt(System.String,System.String,LionTech.Utility.Security.EnumEncodeType)">
+            <summary>
+            解密
+            </summary>
+            <param name="value">解密字串</param>
+            <param name="key">金鑰</param>
+            <param name="encodeType">編碼</param>
+            <returns>解密結果</returns>
+        </member>
+        <member name="T:LionTech.Utility.Token">
+            <summary>
+            Token
+            </summary>
+        </member>
+        <member name="M:LionTech.Utility.Token.Encrypt(System.String)">
+            <summary>
+            加密
+            </summary>
+            <param name="value">需加密字串</param>
+            <returns>加密結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.Token.Decrypt(System.String)">
+            <summary>
+            解密
+            </summary>
+            <param name="value">需解密字串</param>
+            <returns>解密結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.Token.Encrypt(System.String,System.String)">
+            <summary>
+            加密
+            </summary>
+            <param name="value">需加密字串</param>
+            <param name="key">金鑰</param>
+            <returns>加密結果</returns>
+        </member>
+        <member name="M:LionTech.Utility.Token.Decrypt(System.String,System.String)">
+            <summary>
+            解密
+            </summary>
+            <param name="value">需解密字串</param>
+            <param name="key">金鑰</param>
+            <returns>解密結果</returns>
+        </member>
+        <member name="T:LionTech.Utility.Validator">
+            <summary>
+            驗證
+            </summary>
+        </member>
+        <member name="M:LionTech.Utility.Validator.AuthenticatingERP(System.String,System.String,System.String,System.String)">
+            <summary>
+            ERP授權
+            </summary>
+            <param name="erpAuthenticatingUrl"></param>
+            <param name="userID"></param>
+            <param name="password"></param>
+            <param name="clientIP"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Validator.AuthenticatingERP(System.String,System.String,System.String,LionTech.Utility.LocationEnum,System.String,System.String,System.String,System.String)">
+            <summary>
+            ERP授權
+            </summary>
+            <param name="erpAuthenticatingUrl"></param>
+            <param name="userID"></param>
+            <param name="password"></param>
+            <param name="location"></param>
+            <param name="locationDesc"></param>
+            <param name="idNo"></param>
+            <param name="birthday"></param>
+            <param name="clientIP"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Validator.AuthenticatingERPMsg(System.String,System.String,System.String,System.String)">
+            <summary>
+            ERP授權訊息
+            </summary>
+            <param name="erpAuthenticatingUrl"></param>
+            <param name="userID"></param>
+            <param name="password"></param>
+            <param name="clientIP"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Validator.AuthenticatingERPMsg(System.String,System.String,System.String,LionTech.Utility.LocationEnum,System.String,System.String,System.String,System.String)">
+            <summary>
+            ERP授權
+            </summary>
+            <param name="erpAuthenticatingUrl"></param>
+            <param name="userID"></param>
+            <param name="password"></param>
+            <param name="location"></param>
+            <param name="locationDesc"></param>
+            <param name="idNo"></param>
+            <param name="birthday"></param>
+            <param name="clientIP"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LionTech.Utility.Validator.GetEncodeString(System.String)">
+            <summary>
+            加密
+            </summary>
+            <param name="InputString">需要被加密的字串</param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:LionTech.Utility.Validator.GetDecodeString(System.String)">
+            <summary>
+            解密
+            </summary>
+            <param name="EncodeString">需要被解密的字串</param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:LionTech.Utility.EncryptionProcess.Encrypt(System.String,System.String)">
+            <summary>
+            加密
+            </summary>
+            <param name="secretContent">需要加密的字串</param>
+            <param name="keyString">金鑰</param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:LionTech.Utility.EncryptionProcess.Decrypt(System.String,System.String)">
+            <summary>
+            解密
+            </summary>
+            <param name="secretContent">需要被解密的字串</param>
+            <param name="keyString">金鑰</param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="T:LionTech.Utility.LocationEnum">
+            <summary>
+            目前所在地
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.LocationEnum.COMP">
+            <summary>
+            公司
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.LocationEnum.HOME">
+            <summary>
+            在家
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.LocationEnum.OTHER">
+            <summary>
+            所在地
+            </summary>
+        </member>
+        <member name="T:LionTech.Utility.AuthenticationFunction">
+            <summary>
+            授權方法
+            </summary>
+        </member>
+        <member name="T:LionTech.Utility.AuthenticationResultEnum">
+            <summary>
+            授權結果
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.AuthenticationResultEnum.None">
+            <summary>
+            無處理
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.AuthenticationResultEnum.Success">
+            <summary>
+            登入成功
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.AuthenticationResultEnum.DisableIP">
+            <summary>
+            禁用IP
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.AuthenticationResultEnum.PasswordError">
+            <summary>
+            密碼錯誤
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.AuthenticationResultEnum.TryPassword">
+            <summary>
+            錯誤次數太多
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.AuthenticationResultEnum.LocationeErrorExtraIP">
+            <summary>
+            外部IP,但位置選擇公司
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.AuthenticationResultEnum.LocationeErroriIntraIP">
+            <summary>
+            內部IP,但位置選擇非公司
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.AuthenticationResultEnum.ExtraIPBasicDataError">
+            <summary>
+            非公司ip，身分證＆生日異常
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.AuthenticationResultEnum.ParameterError">
+            <summary>
+            參數錯誤
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.AuthenticationResultEnum.EmpNotExist">
+            <summary>
+            帳號不存在
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.AuthenticationResultEnum.Locked">
+            <summary>
+            帳號鎖定
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.AuthenticationResultEnum.EmpTurnover">
+            <summary>
+            員工離職
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.AuthenticationResultEnum.PasswordExpires">
+            <summary>
+            密碼到期,請變更密碼
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.AuthenticationResultEnum.LockedPasswordError">
+            <summary>
+            帳號鎖定時又一直登入且密碼錯誤
+            </summary>
+        </member>
+        <member name="T:LionTech.Utility.AuthenticationParam">
+            <summary>
+            授權參數
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationParam.sStfn">
+            <summary>
+            員編
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationParam.sPswd">
+            <summary>
+            密碼，使用SHA512(不可反解)加密
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationParam.sLocation">
+            <summary>
+            登入所在地
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationParam.sLocationDesc">
+            <summary>
+            如選擇非公司非在家，擇要傳入所在地
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationParam.sIdnoBirthday">
+            <summary>
+            選擇非公司時，傳入生日8碼與身分證大寫字串，[20120101A123456789]使用SHA512(不可反解)加密
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationParam.sClientIP">
+            <summary>
+            登入IP
+            </summary>
+        </member>
+        <member name="T:LionTech.Utility.AuthenticationResult">
+            <summary>
+            授權結果
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationResult.isVerified">
+            <summary>
+            是否已驗證
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationResult.authResultCode">
+            <summary>
+            授權結果類型
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationResult.authResultMsg">
+            <summary>
+            授權結果訊息
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationResult.message">
+            <summary>
+            無所在地及個人資訊驗證訊息，承接舊版本使用
+            </summary>
+        </member>
+        <member name="T:LionTech.Utility.EncryptHelper">
+            <summary>
+            加密Helper
+            </summary>
+        </member>
+        <member name="M:LionTech.Utility.EncryptHelper.Encrypt_SHA(System.String)">
+            <summary>
+            加密，不可反解 SHA
+            </summary>
+            <param name="content">明文</param>
+            <returns></returns>
+        </member>
+        <member name="T:LionTech.Utility.EnumLocation">
+            <summary>
+            目前所在地
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.EnumLocation.COMP">
+            <summary>
+            公司
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.EnumLocation.HOME">
+            <summary>
+            在家
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.EnumLocation.OTHER">
+            <summary>
+            所在地
+            </summary>
+        </member>
+        <member name="T:LionTech.Utility.EnumVerificationResult">
+            <summary>
+            驗證結果
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.EnumVerificationResult.None">
+            <summary>
+            未執行
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.EnumVerificationResult.Success">
+            <summary>
+            驗證成功
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.EnumVerificationResult.ValidateError">
+            <summary>
+            帳號或密碼驗證錯誤
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.EnumVerificationResult.RejectIP">
+            <summary>
+            不受信任IP
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.EnumVerificationResult.ExternalIPUserInfoRequired">
+            <summary>
+            外部IP驗證需輸入身分證字號及生日
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.EnumVerificationResult.ExternalIPUserInfoError">
+            <summary>
+            外部IP驗證身分證字號或生日錯誤
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.EnumVerificationResult.ExternalIPLocationError">
+            <summary>
+            外部IP登入地點不可選擇在公司
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.EnumVerificationResult.InternalIPLocationError">
+            <summary>
+            內部IP登入地點只可選擇在公司
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.EnumVerificationResult.AccountNotExist">
+            <summary>
+            帳號不存在
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.EnumVerificationResult.AccountIsLock">
+            <summary>
+            帳號狀態為已鎖定
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.EnumVerificationResult.AccountIsLeft">
+            <summary>
+            帳號狀態為離職
+            </summary>
+        </member>
+        <member name="F:LionTech.Utility.EnumVerificationResult.ParameterProcessingError">
+            <summary>
+            參數處理錯誤
+            </summary>
+        </member>
+        <member name="T:LionTech.Utility.AuthenticationPara">
+            <summary>
+            授權參數
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationPara.UserID">
+            <summary>
+            使用者代碼
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationPara.UserPWD">
+            <summary>
+            使用者密碼
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationPara.Location">
+            <summary>
+            所在地
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationPara.LocationDesc">
+            <summary>
+            所在地描述
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationPara.UserIDNo">
+            <summary>
+            使用者身份證字號
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationPara.UserBirthday">
+            <summary>
+            使用者出生日期
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationPara.IPAddress">
+            <summary>
+            IP Address
+            </summary>
+        </member>
+        <member name="T:LionTech.Utility.AuthenticationResults">
+            <summary>
+            授權結果
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationResults.VerificationResult">
+            <summary>
+            驗證結果
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationResults.VerificationMessage">
+            <summary>
+            驗證訊息
+            </summary>
+        </member>
+        <member name="P:LionTech.Utility.AuthenticationResults.ErrorTimes">
+            <summary>
+            登入錯誤次數
+            </summary>
+        </member>
+    </members>
+</doc>

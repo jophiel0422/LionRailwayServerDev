@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>LionTech.AspNetCore.InApi</id>
+    <version>8.23.12.2-beta</version>
+    <authors>LionTech.AspNetCore.InApi</authors>
+    <description>LionTech.AspNetCore.InApi with liontech</description>
+    <repository type="git" commit="7a448b0b0d17e9654f7b826cd7c09de8a3a426da" />
+    <dependencies>
+      <group targetFramework="net6.0">
+        <dependency id="Confluent.Kafka" version="2.3.0" exclude="Build,Analyzers" />
+        <dependency id="LionTech.AspNetCore.Utility.SERP" version="8.23.11.2-beta" exclude="Build,Analyzers" />
+        <dependency id="LionTech.AspNetCore.WebApi" version="8.23.12.2-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.Authentication.JwtBearer" version="6.0.25" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.Authorization" version="8.0.0" exclude="Build,Analyzers" />
+        <dependency id="OpenIddict.Validation.AspNetCore" version="4.10.0" exclude="Build,Analyzers" />
+        <dependency id="OpenIddict.Validation.SystemNetHttp" version="4.10.0" exclude="Build,Analyzers" />
+        <dependency id="prometheus-net.DotNetRuntime" version="4.4.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net8.0">
+        <dependency id="Confluent.Kafka" version="2.3.0" exclude="Build,Analyzers" />
+        <dependency id="LionTech.AspNetCore.Utility.SERP" version="8.23.11.2-beta" exclude="Build,Analyzers" />
+        <dependency id="LionTech.AspNetCore.WebApi" version="8.23.12.2-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.Authentication.JwtBearer" version="8.0.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.Authorization" version="8.0.0" exclude="Build,Analyzers" />
+        <dependency id="OpenIddict.Validation.AspNetCore" version="4.10.0" exclude="Build,Analyzers" />
+        <dependency id="OpenIddict.Validation.SystemNetHttp" version="4.10.0" exclude="Build,Analyzers" />
+        <dependency id="prometheus-net.DotNetRuntime" version="4.4.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

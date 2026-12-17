@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>LionTech.AspNetCore.Utility</id>
+    <version>8.23.11.1-beta</version>
+    <title>LionTech.AspNetCore.Utility</title>
+    <authors>LionTech</authors>
+    <description>asp.net core utility with liontech</description>
+    <copyright>Copyright © 2023</copyright>
+    <repository type="git" commit="e7964b5a19066e3d1ce765d7b9057aa55ba25916" />
+    <dependencies>
+      <group targetFramework="net6.0" />
+      <group targetFramework="net8.0" />
+    </dependencies>
+    <frameworkReferences>
+      <group targetFramework="net6.0">
+        <frameworkReference name="Microsoft.AspNetCore.App" />
+      </group>
+      <group targetFramework="net8.0">
+        <frameworkReference name="Microsoft.AspNetCore.App" />
+      </group>
+    </frameworkReferences>
+  </metadata>
+</package>

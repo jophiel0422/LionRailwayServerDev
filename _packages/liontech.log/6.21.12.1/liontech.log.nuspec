@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>LionTech.Log</id>
+    <version>6.21.12.1</version>
+    <title>LionTech.Log</title>
+    <authors>LionTech</authors>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>LionTech.Log with liontech</description>
+    <copyright>Copyright © 2021</copyright>
+    <dependencies>
+      <group targetFramework=".NETFramework4.6.1">
+        <dependency id="NLog" version="4.7.2" exclude="Build,Analyzers" />
+        <dependency id="NLog.Config" version="4.7.2" exclude="Build,Analyzers" />
+        <dependency id="Newtonsoft.Json" version="9.0.1" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETFramework4.8">
+        <dependency id="NLog" version="4.7.2" exclude="Build,Analyzers" />
+        <dependency id="NLog.Config" version="4.7.2" exclude="Build,Analyzers" />
+        <dependency id="Newtonsoft.Json" version="9.0.1" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETCoreApp3.1">
+        <dependency id="NLog" version="4.7.2" exclude="Build,Analyzers" />
+        <dependency id="NLog.Config" version="4.7.2" exclude="Build,Analyzers" />
+        <dependency id="Newtonsoft.Json" version="9.0.1" exclude="Build,Analyzers" />
+        <dependency id="System.Net.Http" version="4.3.4" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="NLog" version="4.7.2" exclude="Build,Analyzers" />
+        <dependency id="NLog.Config" version="4.7.2" exclude="Build,Analyzers" />
+        <dependency id="Newtonsoft.Json" version="9.0.1" exclude="Build,Analyzers" />
+        <dependency id="System.Net.Http" version="4.3.4" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.1">
+        <dependency id="NLog" version="4.7.2" exclude="Build,Analyzers" />
+        <dependency id="NLog.Config" version="4.7.2" exclude="Build,Analyzers" />
+        <dependency id="Newtonsoft.Json" version="9.0.1" exclude="Build,Analyzers" />
+        <dependency id="System.Net.Http" version="4.3.4" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <frameworkAssemblies>
+      <frameworkAssembly assemblyName="System.Net.Http" targetFramework=".NETFramework4.6.1, .NETFramework4.8" />
+    </frameworkAssemblies>
+  </metadata>
+</package>

@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LionTech.Log</name>
+    </assembly>
+    <members>
+        <member name="T:LionTech.Log.FileLog">
+            <summary>
+            檔案紀錄
+            </summary>
+        </member>
+        <member name="M:LionTech.Log.FileLog.Write(System.String,System.Exception)">
+            <summary>
+            寫入
+            </summary>
+            <param name="filePath">檔案路徑</param>
+            <param name="ex">錯誤</param>
+        </member>
+        <member name="M:LionTech.Log.FileLog.Write(System.String,System.String)">
+            <summary>
+            寫入
+            </summary>
+            <param name="filePath">檔案路徑</param>
+            <param name="writtenStream">寫入訊息</param>
+        </member>
+        <member name="M:LionTech.Log.FileLog.GetFilePath(System.String,System.String,System.String)">
+            <summary>
+            取得檔案完整路徑
+            </summary>
+            <param name="rootPath">實體路徑</param>
+            <param name="filePath">檔案路徑</param>
+            <param name="targetDateString"></param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class Example
+            {
+                private const string _rootPath = @"E:\Source--ERP\FileData\LionTech.EDIService.ERP\";
+            
+                public static void Main()
+                {
+                    FileLog.GetFilePath(_rootPath, @"Log\{0}.log", "20160101");
+                    // E:\Source--ERP\FileData\LionTech.EDIService.ERP\Log\20160101.log
+                }
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="M:LionTech.Log.FileLog.GetFilePath(System.String,System.String)">
+            <summary>
+            取得檔案完整路徑
+            </summary>
+            <param name="rootPath">實體路徑</param>
+            <param name="filePath">檔案路徑</param>
+            <returns></returns>
+            <example>
+            <code title="Model" language="C#">
+            <![CDATA[
+            public class Example
+            {
+                private const string _rootPath = @"E:\Source--ERP\FileData\LionTech.EDIService.ERP\";
+            
+                public static void Main()
+                {
+                    FileLog.GetFilePath(_rootPath, @"Log\20160101.log");
+                    // E:\Source--ERP\FileData\LionTech.EDIService.ERP\Log\20160101.log
+                }
+            }
+            ]]>
+            </code>
+            </example>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,6 @@
+# CLAUDE.local.md（本機專用，不進 repo）
+# 複製成 CLAUDE.local.md 後依自己的電腦修改。Claude Code 會和 CLAUDE.md 一起自動載入。
+
+Railway 專案路徑：`/Users/<你的帳號>/<路徑>/Railway/`。
+
+<!-- 可加上個人偏好，例如熟悉的語言、希望 Claude 說明到多細 -->
