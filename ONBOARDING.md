@@ -44,7 +44,7 @@ brew services start redis
 ## 第 2 步：取得工作區
 
 ```bash
-git clone <工作區 GitHub repo 網址> railway_server
+git clone https://github.com/jophiel0422/LionRailwayServerDev.git railway_server
 ```
 
 ## 第 3 步：把公司 repo clone 到 `server_repo/`
