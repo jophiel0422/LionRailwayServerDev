@@ -30,18 +30,18 @@
 | `/api/v2/code/list` | `/api/Common/GetCodeList` | 2026-12-16 12:15 | 2026-12-16 12:15 |
 | `/api/v2/dept/list` | （新增） | 2026-12-15 11:12 | 2026-12-15 11:12 |
 | `/api/v2/file/get` | `/api/Common/GetFile` | 2026-12-16 16:40 | 已改接，未記錄 |
-| `/api/v2/order/detail` | `/api/Orders/QueryOrderDetails` | 2026-12-18 10:45 | 2026-12-16 11:34 |
+| `/api/v2/order/detail` | `/api/Orders/QueryOrderDetails` | 2026-12-18 10:45 | 2026-12-18 10:45 |
 | `/api/v2/order/list` | `/api/Orders/QueryOrderList` | 2026-12-16 11:34 | 2026-12-16 11:34 |
 | `/api/v2/permission/definitions` | （新增） | 2026-12-14 14:10 | 2026-12-14 14:10 |
 | `/api/v2/permission/mine` | （新增） | 2026-12-14 14:10 | 2026-12-14 14:10 |
 | `/api/v2/request/bookinginfo` | `/api/Request/QueryBookingTimeAndBookedCount` | 2026-12-16 16:10 | 2026-12-16 16:10 |
-| `/api/v2/request/cancel` | `/api/Request/CancelRequest` | 2026-12-18 10:26 | 未改接 |
-| `/api/v2/request/detail` | `/api/Request/QueryRequestDetails` | 2026-12-18 10:45 | 2026-12-15 09:49 |
-| `/api/v2/request/list` | `/api/Request/QueryRequestList` | 2026-12-18 10:45 | 2026-12-15 10:43 |
+| `/api/v2/request/cancel` | `/api/Request/CancelRequest` | 2026-12-18 10:26 | 已改接，未記錄 |
+| `/api/v2/request/detail` | `/api/Request/QueryRequestDetails` | 2026-12-18 10:45 | 2026-12-18 10:45 |
+| `/api/v2/request/list` | `/api/Request/QueryRequestList` | 2026-12-18 10:45 | 2026-12-18 10:45 |
 | `/api/v2/role/delete` | （新增） | 2026-12-14 14:10 | 已改接，未記錄 |
 | `/api/v2/role/list` | （新增） | 2026-12-15 11:29 | 2026-12-15 11:29 |
 | `/api/v2/role/save` | （新增） | 2026-12-15 11:29 | 2026-12-15 11:29 |
-| `/api/v2/seat/query` | `/api/Tickets/QueryRemainSeats` | 2026-12-18 10:45 | 2026-12-17 10:09 |
+| `/api/v2/seat/query` | `/api/Tickets/QueryRemainSeats` | 2026-12-18 10:45 | 2026-12-18 10:45 |
 | `/api/v2/station/list` | `/api/Common/GetTrainStationList` | 2026-12-16 12:15 | 2026-12-16 12:15 |
 | `/api/v2/user/delete` | （新增） | 2026-12-14 14:10 | 已改接，未記錄 |
 | `/api/v2/user/list` | （新增） | 2026-12-15 11:12 | 2026-12-15 11:12 |
