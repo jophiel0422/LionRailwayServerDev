@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>LionTech.AspNetCore.WebApi</id>
+    <version>10.26.10.3</version>
+    <authors>LionTech.AspNetCore.WebApi</authors>
+    <description>LionTech.AspNetCore.WebApi with liontech</description>
+    <repository type="git" commit="0241107c64d9d8a88fd3c3723e0acef83dca5e6c" />
+    <dependencies>
+      <group targetFramework="net10.0">
+        <dependency id="AspNetCore.HealthChecks.UI.Client" version="9.0.0" exclude="Build,Analyzers" />
+        <dependency id="LionTech.AspNetCore.Log" version="10.26.7.1" exclude="Build,Analyzers" />
+        <dependency id="LionTech.AspNetCore.Utility" version="10.26.10.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Data.SqlClient" version="5.2.2" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Configuration.Binder" version="10.0.9" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Http.Polly" version="10.0.9" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.IO.RecyclableMemoryStream" version="3.0.1" exclude="Build,Analyzers" />
+        <dependency id="NLog" version="5.3.4" exclude="Build,Analyzers" />
+        <dependency id="NLog.Schema" version="5.3.4" exclude="Build,Analyzers" />
+        <dependency id="NLog.Web.AspNetCore" version="5.3.15" exclude="Build,Analyzers" />
+        <dependency id="StackExchange.Redis" version="2.8.24" exclude="Build,Analyzers" />
+        <dependency id="prometheus-net" version="8.2.1" exclude="Build,Analyzers" />
+        <dependency id="prometheus-net.AspNetCore.Grpc" version="8.2.1" exclude="Build,Analyzers" />
+        <dependency id="prometheus-net.AspNetCore.HealthChecks" version="8.2.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>LionTech.AspNetCore.InApi</id>
+    <version>10.26.12.1</version>
+    <authors>LionTech.AspNetCore.InApi</authors>
+    <description>LionTech.AspNetCore.InApi with liontech</description>
+    <repository type="git" commit="c279f27d7052a501c1b27b2175759796df1ef636" />
+    <dependencies>
+      <group targetFramework="net10.0">
+        <dependency id="AspNetCore.HealthChecks.Kafka" version="9.0.0" exclude="Build,Analyzers" />
+        <dependency id="AspNetCore.HealthChecks.Redis" version="9.0.0" exclude="Build,Analyzers" />
+        <dependency id="AspectInjector" version="2.8.1" exclude="Build,Analyzers" />
+        <dependency id="Confluent.Kafka" version="2.3.0" exclude="Build,Analyzers" />
+        <dependency id="Keycloak.AuthServices.Authentication" version="2.4.1" exclude="Build,Analyzers" />
+        <dependency id="LionTech.AspNetCore.Service.Workflow" version="10.26.10.1" exclude="Build,Analyzers" />
+        <dependency id="LionTech.AspNetCore.Utility.SERP" version="10.26.7.1" exclude="Build,Analyzers" />
+        <dependency id="LionTech.AspNetCore.WebApi" version="10.26.10.3" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.Authentication.JwtBearer" version="10.0.9" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.Authorization" version="10.0.9" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry" version="1.16.0" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Exporter.OpenTelemetryProtocol" version="1.16.0" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Exporter.Prometheus.AspNetCore" version="1.16.0-beta.1" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Extensions.Hosting" version="1.16.0" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Instrumentation.AspNetCore" version="1.16.0" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Instrumentation.Http" version="1.16.0" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Instrumentation.Process" version="1.16.0-rc.1" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Instrumentation.Runtime" version="1.16.0" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Instrumentation.SqlClient" version="1.16.0" exclude="Build,Analyzers" />
+        <dependency id="OpenTelemetry.Instrumentation.StackExchangeRedis" version="1.16.0-beta.1" exclude="Build,Analyzers" />
+        <dependency id="prometheus-net.AspNetCore.HealthChecks" version="8.2.1" exclude="Build,Analyzers" />
+        <dependency id="prometheus-net.DotNetRuntime" version="4.4.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

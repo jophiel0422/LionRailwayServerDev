@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>LionTech.AspNetCore.Log</id>
+    <version>10.26.7.1</version>
+    <title>LionTech.AspNetCore.Log</title>
+    <authors>LionTech</authors>
+    <description>LionTech.AspNetCore.Log with liontech</description>
+    <copyright>Copyright © 2026</copyright>
+    <repository type="git" commit="3fa41ef57ea4bc34076f80fc4131d0155f6cbe3e" />
+    <dependencies>
+      <group targetFramework="net10.0">
+        <dependency id="NLog" version="5.3.4" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>
