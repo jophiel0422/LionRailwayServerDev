@@ -2,12 +2,12 @@
    - 每段都可重複執行（先檢查物件是否存在），重跑或中途失敗後再跑都不會出錯。
    - 請在 CENTCTRLAPI 的資料庫上執行（本檔不寫 USE，請先選好資料庫）。
    - 檔案為 UTF-8（含 BOM），角色名稱等中文字串以 N'...' 寫入。
-   - 來源 server_repo feature/20261207_權限管理。各段腳本與內容的 SHA-256：
+   - 各段腳本與內容的 SHA-256：
        202612041700_add_index_Request_list.sql  7aff2e0964c949e78a6e20f80f0311f1f6a1d47734fc280d4ebfa311337cbe3d
        202612141100_create_AppUser_Role_AppUserRole.sql  a7c60b9f645fd31b52f8d62ad19ccea626ef891c85fb73808a5560c041b73f49
        202612141500_add_deptId_Request_TrhProduct.sql  3e6f363ca73c4bb3153c795c161bd886ec20381a7c6746e29627f8943f6d1ff7
        202612141600_create_AppUserDept.sql  b109de9dab00e4790f96694eebee2a22372383e78f03414266cc696eed55cf04
-       202612141610_seed_roles_and_users.sql  82a1766c4d2cc7f39919072d278e4ffa1871f723ffce8f24a7b524f11b63e9c6
+       202612141610_seed_roles_and_users.sql  00a965877dcfb8c94611df91b058b8dac85d4bacdd92412fda011b096fafdfa4
        202612141700_create_PermissionAuditLog.sql  5f63d00cdadf14ee4c077f3688d5668c89568b298a959330a0e19580d22e0348
        202612161500_add_index_Ticket_bookOrdrNo.sql  bf9a49e21099fe064af293d19d148b09c394504babd4dbcf87f4665cd16af56f
        202612161800_alter_ApiCallLog_for_TrhClient.sql  2b8f2cdf6061e9b558d2272be5784210e6f70b21aeb0b2eebb97e1d94404e6a7
@@ -179,9 +179,9 @@ GO
    - 一般使用者（roleType 1）：沒有任何角色的已登錄使用者自動套用。網站權限：所有讀、查詢餘座、三個本人與三個同部門操作、產品審核操作
      （位元 0～11 = 4095；不含報表匯出）。
    - 超級管理者（roleType 100）：兩欄權限第 0～62 位全為 1。成員：260488、260251；增減只能由 DBA 執行 SQL。
-   - 系統管理（roleType 10）：管理權限全部勾選（位元 0～4 = 31），沒有網站權限。初始沒有成員。
+   - 系統管理（roleType 10）：管理權限全部勾選（位元 0～4 = 31），沒有網站權限。成員：ZZZ437、ZZZ393、260675。
    - 報表匯出（roleType 0）：report.read 與 report.export（位元 11、12 = 6144），單獨指派也能匯出。
-     成員：原設定檔 ExportReportAuth:AllowedUserIds 的員編，同時指派一般使用者，能做的事與原本相同。 */
+     成員：原設定檔 ExportReportAuth:AllowedUserIds 的員編與 260675，同時指派一般使用者，能做的事與原本相同。 */
 DECLARE @now datetime = GETDATE();
 
 -- 超級管理者先建立（id 最小）
@@ -207,11 +207,12 @@ INSERT INTO @users (userId, roleName) VALUES
     ('007257', N'一般使用者'), ('190783', N'一般使用者'), ('180219', N'一般使用者'), ('230260', N'一般使用者'),
     ('220537', N'一般使用者'), ('240578', N'一般使用者'), ('250573', N'一般使用者'), ('00D899', N'一般使用者'),
     ('260230', N'一般使用者'), ('260251', N'一般使用者'), ('007499', N'一般使用者'), ('220134', N'一般使用者'),
-    ('250509', N'一般使用者'), ('ZZZ437', N'一般使用者'), ('ZZZ393', N'一般使用者'),
+    ('250509', N'一般使用者'), ('ZZZ437', N'一般使用者'), ('ZZZ393', N'一般使用者'), ('260675', N'一般使用者'),
     ('007257', N'報表匯出'), ('190783', N'報表匯出'), ('180219', N'報表匯出'), ('230260', N'報表匯出'),
     ('220537', N'報表匯出'), ('240578', N'報表匯出'), ('250573', N'報表匯出'), ('00D899', N'報表匯出'),
     ('260230', N'報表匯出'), ('260251', N'報表匯出'), ('007499', N'報表匯出'), ('220134', N'報表匯出'),
-    ('250509', N'報表匯出'), ('ZZZ437', N'報表匯出'), ('ZZZ393', N'報表匯出');
+    ('250509', N'報表匯出'), ('ZZZ437', N'報表匯出'), ('ZZZ393', N'報表匯出'), ('260675', N'報表匯出'),
+    ('ZZZ437', N'系統管理'), ('ZZZ393', N'系統管理'), ('260675', N'系統管理');
 
 -- 只有員編的使用者（還沒登入過），登入時由 SerpSingleSignOn 補上姓名等資料
 INSERT INTO dbo.AppUser (userId, createdAt)
