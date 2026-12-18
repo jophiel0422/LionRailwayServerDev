@@ -162,3 +162,12 @@
 | 2 | 安全 | 不限副檔名，`image/` 開頭的一律內嵌顯示；產品圖片上傳只檢查檔名含 `.jpg` 等字樣 | `a.jpg.svg` 能上傳，再以 `image/svg+xml` 內嵌回傳，svg 可夾帶腳本 | 已處理（2026-12-16 使用者決定）：產品圖片只回 jpg、jpeg、png、gif，退票證明只回 pdf，其他當作查無檔案 |
 | 3 | 正確性 | 另有規格沒寫的類別 `ReportWeeklyCsv`；規格的 `Video` 沒有任何上傳程式 | 前端只用 ProductImage、RefundDoc | 已處理（2026-12-16 使用者決定）：只收 ProductImage、RefundDoc，其他類別用到時再加 |
 | 4 | 正確性 | 新版自行加了三項檔名檢核，事後才確認：長度 ≤255、含作業系統不能用在檔名的字元、含反斜線，回 400（長度回「檔案名稱最多 255 字」，另兩項回「檔案名稱不正確」） | 正式環境檔案根目錄為 `C:\FileData\...`（`appsettings.json`），是 Windows。舊版在 Windows 上遇到這三種檔名同樣回 400：反斜線被 `Path.GetFileName` 當成路徑分隔而回「fileName 檔名不合法」；不能用的字元與超過 255 字的檔名存不進去，回「查無檔案資料」。差別只在訊息 | 已處理（2026-12-17 使用者決定）：保留；寫成差異測試 `差異_檔案名稱不正確` |
+
+## CancelRequest（2026-12-18）
+
+舊版程式：`LionTech.InAPI.CENTCTRLAPI/Application/Services/Request/CancelRequestService.cs`、`Infrastructure/Repositories/Request/RequestRepository.cs`。新版：`Centctrl.Api/Features/Requests/RequestCancel.cs`。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 競態 | 交易內以 `WITH (NOLOCK)` 讀需求單、在程式判斷狀態，最後以讀到的整筆資料無條件 `UPDATE`。訂票 job 的 `TryClaimAsync` 在讀取與更新之間把狀態從 2 改成 1 時，取消仍會成功並把狀態覆寫為已取消 | job 照樣向台鐵訂票，需求單顯示已取消卻有車票 | 2026-12-18 使用者決定：以條件式更新 `UPDATE … WHERE status IN (2, 6)`，影響 0 筆時重讀狀態回對應錯誤；取消與 job 接手只有一方成功 |
+| 2 | 效能 | 需求單、方向、票種分三次查詢，方向逐筆 `UPDATE` | 一張單最多兩個方向，影響輕微 | 已處理：取得張數合併在條件式更新的同一個批次 |
