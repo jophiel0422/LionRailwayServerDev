@@ -63,7 +63,7 @@ step "本機 SQL Server"
 "$ROOT/db/db.sh" up
 # shellcheck disable=SC1090
 source "$ENV"
-tables="$(docker exec -e SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" centctrl-mssql /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa \
+tables="$(docker exec -e SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" centctrl-mssql /opt/mssql-tools18/bin/sqlcmd -C -S 127.0.0.1 -U sa \
   -h -1 -W -d Centctrl -Q "SET NOCOUNT ON; SELECT COUNT(*) FROM sys.tables")"
 if [ "${tables//[^0-9]/}" -eq 0 ]; then
   step "載入測試站 dump（約數分鐘）"
@@ -76,7 +76,7 @@ fi
 # ---------- 4. 套件與連線字串 ----------
 step "還原套件"
 for p in LionTech.InAPI.CENTCTRLAPI/LionTech.InAPI.CENTCTRLAPI.csproj Centctrl.Api.Tests/Centctrl.Api.Tests.csproj; do
-  dotnet restore "$ROOT/server_repo/$p" >/dev/null || fail "還原失敗：$p（再執行 dotnet restore $ROOT/server_repo/$p 看完整訊息；找不到 LionTech.* 表示連不到公司套件庫）"
+  dotnet restore "$ROOT/server_repo/$p" >/dev/null || fail "還原失敗：${p}（再執行 dotnet restore $ROOT/server_repo/$p 看完整訊息；找不到 LionTech.* 表示連不到公司套件庫）"
 done
 echo "✓ 套件還原完成"
 

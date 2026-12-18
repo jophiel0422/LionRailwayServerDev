@@ -21,7 +21,7 @@ CONTAINER=centctrl-mssql
 DB=Centctrl
 
 if [ "${1:-}" != "--yes" ]; then
-  echo "將以 dump 重建本機資料庫 $DB（整個資料庫會被刪除重建）。確認請加 --yes"
+  echo "將以 dump 重建本機資料庫 ${DB}（整個資料庫會被刪除重建）。確認請加 --yes"
   exit 1
 fi
 
@@ -65,7 +65,7 @@ docker cp "$TMP/." "$CONTAINER":/tmp/dump/ >/dev/null
 
 sqlcmd() {
   docker exec -e SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" "$CONTAINER" \
-    /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -b -I -f 65001 "$@"
+    /opt/mssql-tools18/bin/sqlcmd -C -S 127.0.0.1 -U sa -b -I -f 65001 "$@"
   # -b：遇錯即停　-I：QUOTED_IDENTIFIER ON（Ticket 等表有篩選索引，INSERT 需要）
 }
 

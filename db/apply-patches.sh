@@ -19,7 +19,7 @@ for f in "${files[@]}"; do
   echo "▶ $(basename "$f")"
   docker cp "$f" "$CONTAINER":/tmp/patches/patch.sql >/dev/null
   docker exec -e SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" "$CONTAINER" \
-    /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -b -I -f 65001 -d "$DB" -i /tmp/patches/patch.sql
+    /opt/mssql-tools18/bin/sqlcmd -C -S 127.0.0.1 -U sa -b -I -f 65001 -d "$DB" -i /tmp/patches/patch.sql
 done
 docker exec "$CONTAINER" rm -rf /tmp/patches
 echo "✓ patch 套用完成"

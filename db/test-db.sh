@@ -34,7 +34,7 @@ docker cp "$TMP/." "$CONTAINER":/tmp/testdb/ >/dev/null
 
 sqlcmd() {
   docker exec -e SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" "$CONTAINER" \
-    /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -b -I -f 65001 "$@" \
+    /opt/mssql-tools18/bin/sqlcmd -C -S 127.0.0.1 -U sa -b -I -f 65001 "$@" \
     | grep -vE '^\([0-9]+ rows? affected\)$|^$|^Changed database context' || true
   return "${PIPESTATUS[0]}"
 }
@@ -46,7 +46,7 @@ sqlcmd -d "$DB" -i /tmp/testdb/schema.sql
 docker exec "$CONTAINER" rm -rf /tmp/testdb
 
 "$ROOT/db/apply-patches.sh" "$DB" >/dev/null
-n="$(docker exec -e SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" "$CONTAINER" /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -h -1 -W -d "$DB" \
+n="$(docker exec -e SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" "$CONTAINER" /opt/mssql-tools18/bin/sqlcmd -C -S 127.0.0.1 -U sa -h -1 -W -d "$DB" \
       -Q "SET NOCOUNT ON; SELECT COUNT(*) FROM sys.tables")"
 [ "${n//[^0-9]/}" -gt 0 ] || { echo "$DB 沒有建出資料表" >&2; exit 1; }
 echo "✓ 測試資料庫 $DB 已重建（只有結構）"

@@ -36,7 +36,7 @@ if docker container inspect "$CONTAINER" >/dev/null 2>&1; then
   echo "▶ 啟動既有容器 $CONTAINER"
   docker start "$CONTAINER" >/dev/null
 else
-  echo "▶ 建立容器 $CONTAINER（$IMAGE）"
+  echo "▶ 建立容器 ${CONTAINER}（${IMAGE}）"
   docker run -d \
     --name "$CONTAINER" \
     --platform linux/amd64 \
@@ -55,7 +55,7 @@ fi
 
 sqlcmd() {
   docker exec -e SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" "$CONTAINER" \
-    /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -b "$@"
+    /opt/mssql-tools18/bin/sqlcmd -C -S 127.0.0.1 -U sa -b "$@"
 }
 
 echo -n "▶ 等待 SQL Server 就緒"
