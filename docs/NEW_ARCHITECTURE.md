@@ -402,6 +402,7 @@ Task<TrhResult<TOut>> SendAsync<TIn, TOut>(TrhCall<TIn> call, CancellationToken 
 開始前先讀已完成的範例 RequestList，照同樣的寫法：規格 `server_repo/ApiSpec/Requests/RequestList.md`、程式 `server_repo/Centctrl.Api/Features/Requests/RequestList.cs`、測試 `server_repo/Centctrl.Api.Tests/Features/Requests/`。
 
 1. 寫規格：依甲方 Excel（`Railway/api/EXTRACT.md`）整理成 `ApiSpec/<群組>/<API名稱>.md`，寫法與規則依 `ApiSpec/GUIDE.md` 與 `ApiSpec/common/`，並在 `ApiSpec/API_LIST.md` 加一列。
+   寫規格時對照前端讀取這支 API 的程式（`Railway/project_railway/src/api/`，回應契約檔 `contracts*.js` 不算使用）。Excel 有、前端沒有送出的請求欄位或沒有讀取的回應欄位，逐一列出來問使用者，使用者決定拿掉的才不寫進規格（2026-12-18 決定）。
 2. 補舊版的測試：對要取代的那支 API 寫黑箱測試（正常流程、各種篩選與分頁、輸入錯誤、未登入、無權限），跑舊版並記下實際回應作為基準。這一步不改舊程式。
 3. 在 `Centctrl.Api` 寫新版。
 4. 同一組測試改打新版，與基準不同之處逐一歸類為「預期的修正」或「新版的 bug」（STRANGLER 6.2）；預期的修正寫成名稱以「差異_」開頭的測試。沒有未歸類的差異才往下。
