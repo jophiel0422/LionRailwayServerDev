@@ -233,6 +233,10 @@ Task<TrhResult<TOut>> SendAsync<TIn, TOut>(TrhCall<TIn> call, CancellationToken 
 
 舊程式的 `ApiClientHelper` 另有兩個處理，新 client 還沒有：送出前把請求中的 `extTxTime` 往前調 10 秒（註解寫明是台鐵端驗證有誤的暫時解法）；解密後把字串 `"true"`／`"false"` 換成布林值。加入用到這兩項的電文時再決定是否沿用；`extTxTime` 的調整已列為待詢問前任工程師的 Q-01（`docs/QUESTIONS_FOR_PREV_ENGINEER.md`）。
 
+已加入的電文：TRH009 查詢餘座（唯讀，重試 1 次）、TRH101 傳入行程資料（產品提案送審，會在台鐵建立申請單，不重試，總逾時 30 秒，2026-12-21）。
+
+台鐵 SFTP（2026-12-21）：產品提案送審前要把圖片上傳到台鐵的 req 路徑。`Shared/Trh/TrhSftp`（介面 `ITrhSftp`，SSH.NET），設定沿用主程式的 `TRHSftp` 區段，台鐵端已有同名檔案時覆蓋，失敗時不重試。測試以 `FakeSftp` 取代。
+
 #### 呼叫紀錄（2026-12-16 決定）
 
 寫進既有的 `ApiCallLog`，不另建新表；擴充欄位並改變新程式的寫法。舊程式照舊在呼叫結束後寫一筆，不受影響。
@@ -282,6 +286,8 @@ Task<TrhResult<TOut>> SendAsync<TIn, TOut>(TrhCall<TIn> call, CancellationToken 
 - 端點宣告 `.WithIdempotency()`。`ApiPipeline` 在權限檢查之後檢查 `Idempotency-Key`（UUID），讀請求內容時記下摘要（欄位依名稱排序後的 SHA-256）。
 - handler 以 `Idempotency.RunAsync` 執行寫入：查紀錄（`UPDLOCK, HOLDLOCK`）、執行、寫紀錄在同一個交易內，同時送達的請求依序處理；唯一約束 `UX_IdempotencyKey` 是最後一道防線（P7）。只記錄成功的請求，保留 48 小時，過期紀錄在建立紀錄的交易提交後分批刪除。
 - 紀錄表 `IdempotencyKey`，腳本 `Centctrl.Api/Database/202612211207_create_IdempotencyKey.sql`。
+- 寫入要呼叫外部服務、不能放進交易時（ProductSubmit 要上傳 SFTP、呼叫 TRH101），改用 `TryReplayAsync`（先查紀錄）與 `RecordAsync`（成功後記錄）。同一筆資料的並行請求由 handler 以 applock 排隊，取得鎖後再查一次紀錄（2026-12-21）。
+- 套用的 API：RequestCreate、ProductSave、ProductSubmit、ProductCopy。
 
 ### D12 追蹤 ─ 提議
 
@@ -296,7 +302,7 @@ Task<TrhResult<TOut>> SendAsync<TIn, TOut>(TrhCall<TIn> call, CancellationToken 
 |---|---|---|---|
 | 單元測試 | Request 檢核、不需要 DB 的業務判斷、`TrhClient` 的重試／逾時／限流順序、`TrhTransactionNo`、根路由群組的 filter | 直接呼叫。`TrhClient` 用假的 `HttpMessageHandler` 與假的 `ITrhRateGate`，時間用 `FakeTimeProvider` | 每條檢核規則各有通過與不通過的案例；每個錯誤碼、每個分支各有案例 |
 | 黑箱測試 | 每支新 API | `WebApplicationFactory` 啟動整個應用程式，打 HTTP；DB 用本機 SQL Server 容器；台鐵用程式內的假 `HttpMessageHandler`（不需另外啟動服務）；登入用測試專用的 authentication handler | 正常流程、輸入錯誤、未登入、無權限、台鐵業務錯誤、台鐵逾時；會改變狀態的 API 加上重複送出與並發；前端用的端點，回應欄位與 API 規格逐欄比對 |
-| 架構測試 | `Centctrl.Api` 組件 | 以反射檢查 | 所有匿名端點都在白名單內；所有新端點都經過共用處理流程 `ApiPipeline`（登入、檢核、例外；直接用 MapPost 等方式註冊的端點會被擋下）；每支 API 都有規格檔；每個 Request 類別的每個屬性至少有一個檢核屬性（所有輸入必須檢查）；`Features` 下各功能的類別不參考其他功能的類別，只能參考 `Shared`（P1） |
+| 架構測試 | `Centctrl.Api` 組件 | 以反射檢查 | 所有匿名端點都在白名單內；實際呼叫每支需要登入的端點，未登入回 401，宣告了權限的以沒有任何權限的測試使用者呼叫回 403／S4030（新增 API 自動納入，不靠逐支撰寫）；所有新端點都經過共用處理流程 `ApiPipeline`（登入、檢核、例外；直接用 MapPost 等方式註冊的端點會被擋下）；每支 API 都有規格檔；每個 Request 類別的每個屬性至少有一個檢核屬性（所有輸入必須檢查）；`Features` 下各功能的類別不參考其他功能的類別，只能參考 `Shared`（P1） |
 
 - 黑箱測試標 `[Trait("Category", "Integration")]`。需要 DB 容器的測試因此可以分開跑：CI 沒有 DB 時以 `dotnet test --filter "Category!=Integration"` 只跑單元測試與架構測試。
 - CI 沒有執行測試的步驟（建置 #20261203.4 的步驟只有 checkout、產生 Dockerfile、建置並推送映像），路徑以 `Tests.csproj` 結尾的專案也不會被 restore。測試專案名稱必須以 `Tests.csproj` 結尾，才不會被帶進映像建置。測試在本機執行。CI 不跑測試，多人協作時測試沒有強制力，要請維護 Pipelines 的人在建置映像前加上 `dotnet test --filter "Category!=Integration"`，失敗就不建置（Q7）；在那之前，推送前必須在本機跑過單元測試與架構測試。

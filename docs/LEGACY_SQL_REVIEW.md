@@ -224,3 +224,25 @@
 | 2 | 效能 | 狀態與活動日期迄沒有索引，讀整張表 | 本機 74 筆 | 資料量小，不處理 |
 
 其他行為差異：新版是 POST（GUIDE：GET 只用在回應為檔案的 API）；不回傳甲方規格沒有的 `rowCount`（`差異_不回傳筆數` 測試）。
+
+## CreateProductProposal、DeleteProductProposalTemp、UploadProductImage、DeleteProductImage（2026-12-21）
+
+舊版程式：`LionTech.InAPI.CENTCTRLAPI/Controllers/Product/ProductController.cs`、`Application/Services/Product/ProductService.cs`、`Application/Services/TRH101/TRH101Service.cs`、`Infrastructure/Repositories/TRH101/TRH101Repository.cs`、`Application/Services/UploadfileService.cs`、`Application/Services/TrhSFTP/TrhSFTPService.cs`。新版：`Centctrl.Api/Features/Products/`（ProductSave、ProductSubmit、ProductCopy、ProductDelete、ProductImageUpload、ProductImageDelete），`CreateProductProposal` 依 action 拆成前三支。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 權限 | 四支都只要登入；更新的 SQL 只以 `productRowId` 找資料，不檢查申請人與狀態 | 任何登入者都能修改、送審、刪除任何人任何狀態的提案，覆蓋別人提案的圖片 | 已處理（2026-12-21 使用者決定）：需要 `product.operate`；除了複製，只能操作自己的暫存（404／403／422 B2001） |
+| 2 | 交易 | 送審寫兩次 DB，中間上傳 SFTP、呼叫 TRH101，全程沒有交易，每條 SQL 各開連線 | 中途失敗時第一次寫入已生效 | 已處理：內容寫入（含產品說明）在一個交易內；外部呼叫不能放進交易，失敗時內容保留為暫存（使用者決定） |
+| 3 | 重送 | TRH101 的 client 在逾時、WAF、S00450 時最多重試 10 次 | 逾時重試可能在台鐵建立多張申請單 | 已處理：TRH101 不重試（新架構會改變台鐵狀態的電文一律不重試）；送出後沒有回應時回「台鐵沒有回應，無法確定是否已收件」 |
+| 4 | 競態 | 同一筆提案同時送審兩次，兩次都呼叫台鐵 | 台鐵端多一張申請單 | 已處理：同一筆提案的送審以 applock 排隊，第一次成功後第二次回 B2001；加上重複送出防護（使用者決定） |
+| 5 | 狀態 | 送審失敗寫 `status=0, apiSuccess=0`，符合舊版送審排程的條件，排程被觸發時會自動重送；修改已退回提案再送審（edit 模式）成功後寫成 `status=0, apiSuccess=0`、清掉送審日 | 使用者修改中的內容可能被排程送出；edit 模式成功後兩個排程都不再處理 | 已處理（使用者決定）：失敗時維持暫存、`apiSuccess=1`，原因記在 `errorMessage`；前端沒有 edit 模式，新版不提供 |
+| 6 | SFTP | 依檔案紀錄 `FilesLog` 上傳這筆的所有檔案；台鐵端已有同名檔案時不上傳但視為成功；上傳失敗也回成功（一律回空字串）；設定鍵讀 `RetryDelaySeconds`，appsettings 是 `RetryIntervalSeconds` | 換過的圖片送不到台鐵；上傳失敗仍呼叫 TRH101 | 已處理：只上傳內容用到的圖片，覆蓋同名檔案，失敗時不呼叫台鐵、回 503 |
+| 7 | 圖片 | 先寫檔才解析檔名開頭的產品 Id；開頭不是數字時檔案已留在磁碟再回 500；超過大小上限的錯誤被包成 500；寫入路徑以字串相接 | 留下孤兒檔案；錯誤代碼不對 | 已處理：先檢查檔名格式（`{產品Id}-{t/c}{1～5}.{副檔名}`）、擁有者、大小、檔頭與寬高，再寫到暫存檔後換名；錯誤回 400 |
+| 8 | 刪除 | 刪除暫存時先刪檔案才刪 DB，沒有交易；沒帶 Id 時以 0 執行，會刪掉 `HolidayRowId=0` 的檔案紀錄與檔案 | 刪除失敗時檔案已不見；誤刪檔名不含產品 Id 的上傳 | 已處理：先在交易內刪除提案、產品說明與檔案紀錄，提交後依檔名規則刪這筆的圖片；產品 Id 必填 |
+| 9 | 複製 | 圖片改名用字串取代 `{舊Id}-`；說明圖片找不到檔案時保留原檔名；旅行社產品編號沿用來源 | 檔名中間相同字串也被換掉；新提案指向來源的圖片 | 已處理（使用者決定）：依檔名規則改名，找不到的圖片不複製，旅行社產品編號用新的 Id |
+| 10 | 暫存 | 判斷寫成 `productRowId > 1`，產品 Id 1 會被當成新建 | 產品 Id 1 的暫存無法更新 | 已處理：有帶產品 Id 就是更新 |
+| 11 | 其他 | 價格敘述的每一串數字轉千分位（年份、電話也轉）；`pics`、`descList` 傳 null 時 500；TRH101 以 `.GetAwaiter().GetResult()` 同步等待；`File.OpenRead` 的 stream 沒有 dispose | — | 已處理：不轉千分位（使用者決定）；其餘改為一般的非同步寫法 |
+
+不再寫入 `FilesLog`：前端 4 支寫入 API 同一次改接，之後舊版的寫入功能不會被呼叫；新版刪除時一併刪掉舊紀錄（2026-12-21 使用者決定）。
+
+舊版複製時把旅遊類型清成空白（`'' AS [holidayType]`），程式看不出原因，新版照做，待確認。
