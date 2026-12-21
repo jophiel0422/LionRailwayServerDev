@@ -184,3 +184,43 @@
 | 4 | 時間 | 單號的日期由 `Request.reqOrdrNo` 的預設值以 DB 的 `GETDATE()` 產生，建立時間由程式的 `DateTime.Now` 產生 | 兩者來源不同 | 已處理：單號日期與建立時間都用程式的台灣時間（D10），流水號沿用 `seq_Request` |
 | 5 | 寫入 | 來源 IP 原樣寫入 `creatorIp`（`nvarchar(30)`），完整的 IPv6 位址最長 39 字 | 從 IPv6 位址連入時寫入失敗，回 500 | IPv4 對應的 IPv6 位址轉回 IPv4，超過 30 字的部分截掉 |
 
+
+## QueryProductList（2026-12-21）
+
+舊版程式：`LionTech.InAPI.CENTCTRLAPI/Infrastructure/Repositories/Product/ProductRepository.cs`（`ProductListAsync`、`ProductListCountAsync`）、`Application/Services/Product/ProductService.cs`（`GetProductList`、`MapToProductList`）。新版：`Centctrl.Api/Features/Products/ProductList.cs`。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 效能 | 總筆數的查詢把所有符合條件的 `productRowId` 讀回程式再數筆數 | 筆數越多，傳回的資料越多 | 已處理：`COUNT(*)`，與當頁同一次往返 |
+| 2 | 效能 | 當頁以 `SELECT *` 讀出整列，含簡介、注意事項等最長 4000 字的欄位與英文欄位 | 每頁多讀用不到的大段文字 | 已處理：只讀列表需要的欄位 |
+| 3 | 效能 | `TrhProduct` 只有主鍵與 `holidayId` 唯一索引；狀態、申請人、主題的篩選都讀整張表。新版的主題改為部分符合（`LIKE '%…%'`），本來就用不到索引 | 本機 74 筆 | 資料量小，不處理 |
+| 4 | 競態 | 當頁的查詢加 `NOLOCK`、總筆數的查詢沒有加，兩支查詢的資料可能不一致，也可能讀到還沒確定的寫入 | 只讀 | 已處理：不加 `NOLOCK`，兩支查詢同一次往返 |
+| 5 | 時間 | 等待天數以應用程式主機的 `DateTime.Now` 計算 | 主機時區不是台灣時，跨日前後差一天 | 已處理：台灣時間的今天（D10）。算法見下方 |
+
+等待天數（2026-12-21 使用者決定）：DB 沒有進入審核中的時間（同步排程變成審核中時不寫時間），起點維持舊版的 `submitedAt`（送到台鐵當天）。暫存為 0；草稿、審核中算到今天；退回、審核完成凍結在 `appliedAt`。舊版有 `appliedAt` 就相減，退回後再次送審時 `submitedAt` 晚於上一次的 `appliedAt`，得到負數；新版依狀態決定，`差異_等待天數_退回後再次送審` 測試。
+
+其他行為差異（2026-12-21 使用者決定，各有 `差異_` 測試）：主題改為部分符合；申請日期只回日期；不回傳前端沒有讀取的上架日期起迄。
+
+## QueryProductDetails（2026-12-21）
+
+舊版程式：同上 `ProductRepository.cs`（`ProductByIdAsync`、`ProductDetailAsync`）、`ProductService.GetProductDetail`。新版：`Centctrl.Api/Features/Products/ProductDetail.cs`。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 參數 | `productRowId` 是 `bigint`，查詢參數卻以 `DbType.Int32` 傳入 | 產品 Id 超過 2147483647 時查詢失敗 | 已處理：以 `Int64` 傳入 |
+| 2 | 效能 | 提案與產品說明分兩次查詢，各開一條連線 | 一次請求兩次往返 | 已處理：同一次往返讀兩個結果集 |
+| 3 | 順序 | 產品說明的查詢沒有 `ORDER BY`，順序由 SQL Server 決定。寫入時是整份刪除後依畫面順序新增，流水號的順序就是畫面順序 | 目前查詢走 `productRowId` 索引，回傳的通常是流水號順序，但沒有保證 | 已處理（2026-12-21 使用者決定）：`ORDER BY productDescId`。結果與舊版目前相同，不寫 `差異_` 測試 |
+| 4 | 判斷 | 查無資料以「`holidayOrigId` 是空白」判斷：查不到時 repository 回一個空的物件，再看它的 `holidayOrigId` | `holidayOrigId` 是 NOT NULL，舊版寫入時一定有值，所以結果與「查不到」相同 | 新版只以查不到判斷 |
+
+其他行為差異（各有 `差異_` 測試）：不回傳前端沒有讀取的旅行社產品編號（2026-12-21 使用者決定）；需要 `product.read`；退回原因沒有值時回 `""`。
+
+## GetHolidayList（2026-12-21）
+
+舊版程式：同上 `ProductRepository.GetHolidayListAsync`、`ProductService.GetHolidayList`。新版：`Centctrl.Api/Features/Holidays/HolidayList.cs`。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 時間 | 條件 `departDateE >= GETDATE() + 3` 以 DB 主機的時間比到時分秒 | 活動日期迄在今天加 3 天的行程，過了它的時分秒就不列出；結束在 00:00 的行程（本機 22 筆）整天都不列出，但建立需求單當天仍可選那一天 | 已處理（2026-12-21 使用者決定）：台灣時間今天加 3 天的 00:00，只比日期，與建立需求單最早可選的發車日共用 `BookingWindow.MinAdvanceDays`。`差異_活動日期迄只比日期` 測試 |
+| 2 | 效能 | 狀態與活動日期迄沒有索引，讀整張表 | 本機 74 筆 | 資料量小，不處理 |
+
+其他行為差異：新版是 POST（GUIDE：GET 只用在回應為檔案的 API）；不回傳甲方規格沒有的 `rowCount`（`差異_不回傳筆數` 測試）。

@@ -7,7 +7,7 @@
 | 項目 | 來源 |
 |---|---|
 | 前端用到的 API | `Railway/api/EXTRACT.md` 的 FunctionList（`台鐵假期_API_261202.01.xlsx`，37 支） |
-| v2 已完成 | `server_repo/ApiSpec/API_LIST.md`、各規格檔的「取代舊版」、端點的 `.ReplacesLegacy(...)`（server_repo `feature/20261218_建立需求單`，`3cf7fd0` 之後尚未 commit 的變更） |
+| v2 已完成 | `server_repo/ApiSpec/API_LIST.md`、各規格檔的「取代舊版」、端點的 `.ReplacesLegacy(...)`（server_repo `feature/20261218_建立需求單`，`8b24d40` 之後尚未 commit 的變更） |
 | 前端是否已改接 | `Railway/project_railway/src/api/endpoints.js` |
 | 前端依據的規格 | `Railway/project_railway/src/api/contractsV2.js` 的 `SPEC_UPDATED_V2`（前端產生回應契約時，規格檔的「最後修改」） |
 | 群組 | [STRANGLER_PLAN.md](STRANGLER_PLAN.md) 第 3 節 |
@@ -17,9 +17,9 @@
 - 後端：取代一支 API 或修改規格後，新的 v2 加進「v2 API」表並從「尚未取代」移除，「規格最後修改」照 `API_LIST.md` 更新，並更新盤點日期與 commit。
 - 前端：改接 v2 或重跑 `_contracts_v2.py` 後，更新「前端依據的規格」欄，值照 `SPEC_UPDATED_V2`。
 
-## v2 API（22 支）
+## v2 API（25 支）
 
-取代舊版的 12 支，舊版仍留在原路徑，回應帶停用標頭（Sunset 2027-01-31）。另外 10 支是權限管理新增的，沒有舊版。
+取代舊版的 15 支，舊版仍留在原路徑，回應帶停用標頭（Sunset 2027-01-31）。另外 10 支是權限管理新增的，沒有舊版。
 
 「前端依據的規格」比「規格最後修改」舊，就表示規格改過、前端還沒跟上。
 
@@ -30,10 +30,13 @@
 | `/api/v2/code/list` | `/api/Common/GetCodeList` | 2026-12-16 12:15 | 2026-12-16 12:15 |
 | `/api/v2/dept/list` | （新增） | 2026-12-15 11:12 | 2026-12-15 11:12 |
 | `/api/v2/file/get` | `/api/Common/GetFile` | 2026-12-16 16:40 | 已改接，未記錄 |
+| `/api/v2/holiday/list` | `/api/Product/GetHolidayList` | 2026-12-21 15:20 | 未改接 |
 | `/api/v2/order/detail` | `/api/Orders/QueryOrderDetails` | 2026-12-18 10:45 | 2026-12-18 10:45 |
 | `/api/v2/order/list` | `/api/Orders/QueryOrderList` | 2026-12-16 11:34 | 2026-12-16 11:34 |
 | `/api/v2/permission/definitions` | （新增） | 2026-12-14 14:10 | 2026-12-14 14:10 |
 | `/api/v2/permission/mine` | （新增） | 2026-12-14 14:10 | 2026-12-14 14:10 |
+| `/api/v2/product/detail` | `/api/Product/QueryProductDetails` | 2026-12-21 15:20 | 未改接 |
+| `/api/v2/product/list` | `/api/Product/QueryProductList` | 2026-12-21 15:20 | 未改接 |
 | `/api/v2/request/bookinginfo` | `/api/Request/QueryBookingTimeAndBookedCount` | 2026-12-16 16:10 | 2026-12-16 16:10 |
 | `/api/v2/request/cancel` | `/api/Request/CancelRequest` | 2026-12-18 10:26 | 已改接，未記錄 |
 | `/api/v2/request/create` | `/api/Request/CreateRequest` | 2026-12-21 12:11 | 未改接 |
@@ -50,14 +53,14 @@
 
 「已改接，未記錄」：`endpoints.js` 有呼叫，但 `SPEC_UPDATED_V2` 沒有這支。「未改接」：`endpoints.js` 還在呼叫舊版。
 
-## 尚未取代（25 支）
+## 尚未取代（22 支）
 
 依 STRANGLER_PLAN 第 5 節的替換順序排列。
 
 | 群組 | 舊版 | 數量 |
 |---|---|---|
 | G2 報表 | `Report/QueryDailySettlementList`、`QueryDailySettlementDetail`、`QueryBoardingSalesStatList`、`QueryBoardingSalesStatDetail`、`QueryBoardingMonthlyList`、`QueryMonthlySettlementList`、`QueryBoardingQuarterlyList`、`QueryQuarterlySettlementList`、`QueryMonthlyRefundDetail`、`ExportReport`、`ExportDailyReportCsv` | 11 |
-| G5 商品 | `Product/QueryProductList`、`QueryProductDetails`、`CreateProductProposal`、`DeleteProductProposalTemp`、`UploadProductImage`、`DeleteProductImage`、`GetHolidayList` | 7 |
+| G5 商品 | `Product/CreateProductProposal`、`DeleteProductProposalTemp`、`UploadProductImage`、`DeleteProductImage` | 4 |
 | G3 退票、換票 | `Tickets/CalculateChangeTicket`、`ConfirmChangeTicket`、`CalculateRefundTicket`、`ConfirmRefundTicket`、`RefundTicketInfo`、`UploadRefundDoc`、`GetETicket` | 7 |
 
 舊版路徑都在 `/api/` 下。
