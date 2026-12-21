@@ -7,7 +7,7 @@
 | 項目 | 來源 |
 |---|---|
 | 前端用到的 API | `Railway/api/EXTRACT.md` 的 FunctionList（`台鐵假期_API_261202.01.xlsx`，37 支） |
-| v2 已完成 | `server_repo/ApiSpec/API_LIST.md`、各規格檔的「取代舊版」、端點的 `.ReplacesLegacy(...)`（server_repo `feature/20261218_建立需求單`，`8b24d40` 之後尚未 commit 的變更） |
+| v2 已完成 | `server_repo/ApiSpec/API_LIST.md`、各規格檔的「取代舊版」、端點的 `.ReplacesLegacy(...)`（server_repo `feature/20261218_建立需求單`，`894fb77` 之後尚未 commit 的變更） |
 | 前端是否已改接 | `Railway/project_railway/src/api/endpoints.js` |
 | 前端依據的規格 | `Railway/project_railway/src/api/contractsV2.js` 的 `SPEC_UPDATED_V2`（前端產生回應契約時，規格檔的「最後修改」） |
 | 群組 | [STRANGLER_PLAN.md](STRANGLER_PLAN.md) 第 3 節 |
@@ -36,7 +36,7 @@
 | `/api/v2/permission/definitions` | （新增） | 2026-12-14 14:10 | 2026-12-14 14:10 |
 | `/api/v2/permission/mine` | （新增） | 2026-12-14 14:10 | 2026-12-14 14:10 |
 | `/api/v2/product/detail` | `/api/Product/QueryProductDetails` | 2026-12-21 15:20 | 未改接 |
-| `/api/v2/product/list` | `/api/Product/QueryProductList` | 2026-12-21 15:20 | 未改接 |
+| `/api/v2/product/list` | `/api/Product/QueryProductList` | 2026-12-21 15:32 | 未改接 |
 | `/api/v2/request/bookinginfo` | `/api/Request/QueryBookingTimeAndBookedCount` | 2026-12-16 16:10 | 2026-12-16 16:10 |
 | `/api/v2/request/cancel` | `/api/Request/CancelRequest` | 2026-12-18 10:26 | 已改接，未記錄 |
 | `/api/v2/request/create` | `/api/Request/CreateRequest` | 2026-12-21 12:11 | 未改接 |
