@@ -276,11 +276,12 @@ Task<TrhResult<TOut>> SendAsync<TIn, TOut>(TrhCall<TIn> call, CancellationToken 
 - 寫入 DB 的時間由程式產生並以參數傳入，不用 SQL 的 `GETDATE()`（DB 盤點 K-01）。
 - 一律用台灣時間（UTC+8），與舊程式寫入的時間一致（Q1，2026-12-03 定案）。`TimeProvider` 取得的時間轉成台灣時間後使用；DB 欄位維持 `datetime`，不存時區。
 
-### D11 冪等 ─ 提議
+### D11 冪等 ─ 已實作（2026-12-21，RequestCreate）
 
-- 會改變狀態的端點加上冪等 filter（例如 `.WithIdempotency()`），要求呼叫端帶 `Idempotency-Key` 標頭。
-- filter 第一次處理時記下唯一鍵與回應；之後收到相同唯一鍵就直接回傳先前的回應。唯一鍵在 DB 有唯一索引，同時送達的兩個請求只有一個能成立（P7）。
-- 需要一張新資料表，DDL 依 D14 管理。第一支會改變狀態的 API 才實作。
+- 呼叫端看到的規則寫在 `ApiSpec/common/envelope.md`「重複送出防護」；規格「基本資訊」寫「重複送出防護｜需要」的 API 才套用，架構測試檢查規格與端點一致。
+- 端點宣告 `.WithIdempotency()`。`ApiPipeline` 在權限檢查之後檢查 `Idempotency-Key`（UUID），讀請求內容時記下摘要（欄位依名稱排序後的 SHA-256）。
+- handler 以 `Idempotency.RunAsync` 執行寫入：查紀錄（`UPDLOCK, HOLDLOCK`）、執行、寫紀錄在同一個交易內，同時送達的請求依序處理；唯一約束 `UX_IdempotencyKey` 是最後一道防線（P7）。只記錄成功的請求，保留 48 小時，過期紀錄在建立紀錄的交易提交後分批刪除。
+- 紀錄表 `IdempotencyKey`，腳本 `Centctrl.Api/Database/202612211207_create_IdempotencyKey.sql`。
 
 ### D12 追蹤 ─ 提議
 
@@ -434,6 +435,7 @@ Task<TrhResult<TOut>> SendAsync<TIn, TOut>(TrhCall<TIn> call, CancellationToken 
 |---|---|---|---|
 | 台鐵每秒額度 | `ITrhRateGate` | 呼叫舊的 `ITrhApiThrottle` | 兩份額度加總會超過台鐵上限 |
 | 登入 cookie | 無；新程式只讀 claims | 沿用主程式現有的 cookie 與 SSO 設定 | 同一個網域只能有一套登入 cookie |
+| 喚醒訂票排程 | `IBookingTrigger` | `BookingTriggerAdapter` 寫入舊的 `IJobTriggerQueue` | 訂票排程還是舊程式，新版建單要與舊版一樣喚醒它 |
 | 組裝 | `AddCentctrlApi()`、`MapCentctrlApi()` | `Program.cs` 各呼叫一次，並註冊上面的轉接類別 | ─ |
 
 ---

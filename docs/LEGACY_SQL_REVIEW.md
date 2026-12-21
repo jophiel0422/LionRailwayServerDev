@@ -171,3 +171,16 @@
 |---|---|---|---|---|
 | 1 | 競態 | 交易內以 `WITH (NOLOCK)` 讀需求單、在程式判斷狀態，最後以讀到的整筆資料無條件 `UPDATE`。訂票 job 的 `TryClaimAsync` 在讀取與更新之間把狀態從 2 改成 1 時，取消仍會成功並把狀態覆寫為已取消 | job 照樣向台鐵訂票，需求單顯示已取消卻有車票 | 2026-12-18 使用者決定：以條件式更新 `UPDATE … WHERE status IN (2, 6)`，影響 0 筆時重讀狀態回對應錯誤；取消與 job 接手只有一方成功 |
 | 2 | 效能 | 需求單、方向、票種分三次查詢，方向逐筆 `UPDATE` | 一張單最多兩個方向，影響輕微 | 已處理：取得張數合併在條件式更新的同一個批次 |
+
+## CreateRequest（2026-12-21）
+
+舊版程式：`LionTech.InAPI.CENTCTRLAPI/Application/Services/Request/CreateRequestService.cs`、`Infrastructure/Repositories/Request/RequestRepository.cs`、`RequestLegRepository.cs`、`RequestTicketNeedRepository.cs`。新版：`Centctrl.Api/Features/Requests/RequestCreate.cs`、`Centctrl.Api/Shared/Http/Idempotency.cs`。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 重送 | 沒有重複送出防護。前端的 `submittingRef` 只擋同一個頁面的連點 | 回應逾時後重送、或重新整理後再送，會建出第二張需求單並重複訂票 | 2026-12-21 使用者決定：`Idempotency-Key` 標頭（UUID）必填，紀錄表 `IdempotencyKey` 與需求單在同一個交易內寫入，以 `UPDLOCK, HOLDLOCK` 讓同時送出的請求依序處理；只記錄成功的請求，保留 48 小時；同一個識別碼內容不同時回 422／S4220 並帶出第一張單號 |
+| 2 | 寫入 | 需求數量逐筆 `INSERT`，請求中同一個身分票種出現兩次時違反主鍵 | 回 500，`rDesc` 帶出 DB 的錯誤訊息（含資料表與鍵值） | 2026-12-21 使用者決定的規則「身分票種不可重複」：檢核時回 400 |
+| 3 | 效能 | 需求單、各方向、各票種需求數量逐筆 `INSERT`，一張去回程、五種票種的單要 13 次往返 | 交易持有鎖的時間隨往返次數增加 | 已處理：一個批次寫入，一次往返 |
+| 4 | 時間 | 單號的日期由 `Request.reqOrdrNo` 的預設值以 DB 的 `GETDATE()` 產生，建立時間由程式的 `DateTime.Now` 產生 | 兩者來源不同 | 已處理：單號日期與建立時間都用程式的台灣時間（D10），流水號沿用 `seq_Request` |
+| 5 | 寫入 | 來源 IP 原樣寫入 `creatorIp`（`nvarchar(30)`），完整的 IPv6 位址最長 39 字 | 從 IPv6 位址連入時寫入失敗，回 500 | IPv4 對應的 IPv6 位址轉回 IPv4，超過 30 字的部分截掉 |
+
