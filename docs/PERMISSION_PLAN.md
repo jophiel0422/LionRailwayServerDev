@@ -18,7 +18,7 @@
 | 新程式的授權 | `ApiPipeline` 檢查登入，並合併端點宣告的具名政策；回 403「沒有權限」（S4030） | `Shared/Http/ApiPipeline.cs` |
 | 舊程式的驗證 | 前端用的端點標 `[Authorize]`，預設政策要求公司框架的 Basic（網址參數 `ClientSysID`）與 SSO 登入 cookie 都通過；給其他系統呼叫的端點標 `[Authorize(Policy = "ExternalSystemCaller")]`，只要求 Basic、不需要登入 cookie；免驗證的端點標 `[AllowAnonymous]`。另有全域 `AuthorizeFilter`（`MvcOptions.Filters`） | `Program.cs`（`AddAuthorization`、`Configure<MvcOptions>`）、`Infrastructure/Auth/RequireAllAuthenticationSchemesRequirement.cs` |
 | 前端使用但不需登入的端點 | `api/Tickets/GetETicket` 標 `ExternalSystemCaller`：不需要登入 cookie，另供外部系統使用；業務層再以 `IExternalCallerAuthPolicy` 檢查 IP 與呼叫者員編白名單（設定 `ExternalApi`）。`api/Common/GetFile` 標 `[AllowAnonymous]`，也用來下載 EDI 產生的週報 CSV。兩者都沒有登入者，後端無法檢查權限 | `Controllers/Tickets/Actions/GetETicketController.cs`、`Infrastructure/Auth/ExternalCallerAuthPolicy.cs`、`Controllers/Common/Actions/CommonController.GetFileController.cs:16`；工作區 `docs/STRANGLER_PLAN.md` 附錄 A |
-| 部門資料 | 部門清單在 `pstbm20`：公司部門為 `Tb20_type1 = 'B' AND Tb20_type2 = 'dept'`，代號 `Tb20_seq`、名稱 `Tb20_name`（`Tb20_type1 = 'A'` 是學校科系，不是公司部門）。人員的部門在 `psppm01`：員編 `pp01_stfn`（主鍵，varchar(20)）、部門代號 `Pp01_dept`（varchar(15)），對到 `pstbm20.Tb20_seq`。有人員的部門代號在 `pstbm20` 找不到，或部門是空值 | 本機 DB（2026-12-11 dump） |
+| 部門資料 | 部門清單在 `osm01`（2026-12-22 起取代 `pstbm20`，由 `Centctrl.Api/Database/202612221030_create_osm01.sql` 建立並放入資料）：部門為 `osm01_category = 'DEPT' AND osm01_culture = 'zh_tw'`，代號 `osm01_no`（varchar(10)）、名稱 `osm01_name`、排列順序 `osm01_sorted`，`osm01_data_status = 'Y'` 為使用中。人員的部門在 `psppm01`：員編 `pp01_stfn`（主鍵，varchar(20)）、部門代號 `Pp01_dept`（varchar(15)），對到 `osm01.osm01_no`。`psppm01` 的 389 個部門代號有 255 個在 `osm01` 中，其餘找不到；也有人員的部門是空值 | 本機 DB（2026-12-11 dump）、osm01 建表 SQL |
 | 組別代碼 | 建立需求單時，舊程式把登入者的組別（SERP 給的）寫入 `Request.applicantTeamId`（nvarchar(10)） | `Application/Services/Request/CreateRequestService.cs:253` |
 
 ## 2. 權限模型
@@ -162,7 +162,7 @@ CREATE INDEX IX_PermissionAuditLog_createdAt ON dbo.PermissionAuditLog(createdAt
 - 欄位長度（姓名、email、單位）在寫腳本前，以 SERP 回傳的實際長度與既有欄位核對後定稿。
 - 刪除不刪列（2026-12-14 決定）：AppUser、Role 加 `dtime bigint NOT NULL DEFAULT 0`，0 表示沒刪除，刪除時寫入當下的 unix timestamp（秒）。員編、角色名稱與「一般使用者／超級管理者各一筆」的唯一性改為只限 `dtime = 0` 的篩選唯一索引。所有讀取只看 `dtime = 0`。刪除使用者時，AppUserRole、AppUserDept 的列直接刪除（刪除前的內容記在異動紀錄），避免已刪除的人仍算角色成員。實際 DDL 以 `Centctrl.Api/Database/202612141100_create_AppUser_Role_AppUserRole.sql` 為準。
 - 異動紀錄查詢的篩選條件定案後，依實際條件調整索引。
-- 權限功能完全不讀寫 `opagm20`（外部匯入、沒有人維護的表），使用者資料只來自登入（AppUser）。部門清單直接讀 `pstbm20`（`Tb20_type1 = 'B' AND Tb20_type2 = 'dept'`），不另建部門表；人員的部門代號在登入時讀 `psppm01`。兩張表都只讀不寫。
+- 權限功能完全不讀寫 `opagm20`（外部匯入、沒有人維護的表），使用者資料只來自登入（AppUser）。部門清單讀 `osm01`（`osm01_category = 'DEPT' AND osm01_culture = 'zh_tw'`），人員的部門代號在登入時讀 `psppm01`。兩張表程式都只讀不寫。
 
 ### 3.1 初始資料腳本
 
@@ -274,7 +274,7 @@ GetETicket、GetFile 改寫新版時的處理記在 `docs/STRANGLER_PLAN.md` 第
 | 儲存角色 | `admin.role.operate` | 新增（選定種類）或修改；依第 4 節檢查；以 rowVer 做條件式更新 |
 | 刪除角色 | `admin.role.operate` | 不能刪除一般使用者；以 rowVer 做條件式刪除 |
 | 使用者列表 | `admin.user.read` | AppUser 與其角色、額外部門；可依員編、姓名、部門、角色篩選並分頁。擁有超級管理者角色的人照常列出，角色欄包含超級管理者角色；設定 API 拒絕修改這些人的角色與額外部門（超級管理者不能透過管理頁操作） |
-| 部門清單 | `admin.user.read` | `pstbm20` 的公司部門代號與名稱（`Tb20_type1 = 'B' AND Tb20_type2 = 'dept'`），供指派額外部門時選擇，以及前端對照部門名稱 |
+| 部門清單 | `admin.user.read` | `osm01` 的部門代號與名稱（`osm01_category = 'DEPT' AND osm01_culture = 'zh_tw'`），依排列順序排序，供指派額外部門時選擇，以及前端對照部門名稱 |
 | 設定使用者的角色與額外部門 | `admin.user.operate` | 依第 4 節檢查；員編尚無 AppUser 時新增一筆只有員編的資料（不驗證員編是否存在，打錯的員編只會留下一筆從未登入的資料）；以 `accessVersion` 做條件式更新 |
 | 異動紀錄查詢 | `admin.audit.read` | 依時間區間、操作者、對象篩選並分頁 |
 
