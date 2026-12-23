@@ -28,7 +28,7 @@
 | `/api/v2/audit/list` | （新增） | 2026-12-15 11:29 | 2026-12-15 11:29 |
 | `/api/v2/auth/login` | `/api/Common/SerpSingleSignOn` | 2026-12-14 11:56 | 2026-12-14 11:56 |
 | `/api/v2/code/list` | `/api/Common/GetCodeList` | 2026-12-16 12:15 | 2026-12-16 12:15 |
-| `/api/v2/dept/list` | （新增） | 2026-12-15 11:12 | 2026-12-15 11:12 |
+| `/api/v2/dept/list` | （新增） | 2026-12-23 10:51 | 2026-12-15 11:12 |
 | `/api/v2/file/get` | `/api/Common/GetFile` | 2026-12-16 16:40 | 已改接，未記錄 |
 | `/api/v2/holiday/list` | `/api/Product/GetHolidayList` | 2026-12-21 15:20 | 2026-12-21 15:20 |
 | `/api/v2/order/detail` | `/api/Orders/QueryOrderDetails` | 2026-12-18 10:45 | 2026-12-18 10:45 |

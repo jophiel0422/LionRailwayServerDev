@@ -274,7 +274,7 @@ GetETicket、GetFile 改寫新版時的處理記在 `docs/STRANGLER_PLAN.md` 第
 | 儲存角色 | `admin.role.operate` | 新增（選定種類）或修改；依第 4 節檢查；以 rowVer 做條件式更新 |
 | 刪除角色 | `admin.role.operate` | 不能刪除一般使用者；以 rowVer 做條件式刪除 |
 | 使用者列表 | `admin.user.read` | AppUser 與其角色、額外部門；可依員編、姓名、部門、角色篩選並分頁。擁有超級管理者角色的人照常列出，角色欄包含超級管理者角色；設定 API 拒絕修改這些人的角色與額外部門（超級管理者不能透過管理頁操作） |
-| 部門清單 | `admin.user.read` | `osm01` 的部門代號與名稱（`osm01_category = 'DEPT' AND osm01_culture = 'zh_tw'`），依排列順序排序，供指派額外部門時選擇，以及前端對照部門名稱 |
+| 部門清單 | 登入即可（2026-12-23 由 `admin.user.read` 改） | `osm01` 的部門代號與名稱（`osm01_category = 'DEPT' AND osm01_culture = 'zh_tw'`），依排列順序排序，供指派額外部門時選擇，以及前端對照部門名稱 |
 | 設定使用者的角色與額外部門 | `admin.user.operate` | 依第 4 節檢查；員編尚無 AppUser 時新增一筆只有員編的資料（不驗證員編是否存在，打錯的員編只會留下一筆從未登入的資料）；以 `accessVersion` 做條件式更新 |
 | 異動紀錄查詢 | `admin.audit.read` | 依時間區間、操作者、對象篩選並分頁 |
 
