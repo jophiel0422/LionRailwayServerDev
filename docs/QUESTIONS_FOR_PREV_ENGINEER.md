@@ -14,6 +14,24 @@
   3. 台鐵是否已修正、這個暫時解法現在是否還需要？
 - v2 的影響：新的 `TrhClient` 目前沒有這個調整。v2 已用的 TRH009 沒有 `extTxTime`，不受影響。要接入有這個欄位的電文（TRH001、TRH003、TRH005 等）前需要答案。
 
+### Q-03 月退票(費)明細報表的「訂單編號」欄放哪個號碼
+
+- 舊程式：`LionTech.InAPI.CENTCTRLAPI/Application/Services/Report/ExportReport/ExportReportService.cs` 的 `BuildRefundDetailReportAsync`，以 `BookOrdrNo = refund.holidayId` 填入範本 `Templates/RefundDetailTemplate.xlsx` 的「訂單編號」欄（`ReportExcelRenderer.RenderRefundDetailReport` 第 2 欄）。`holidayId` 是行程申請單號，同一行程的每筆退票都相同。
+- 甲方 Excel（`Railway/api/EXTRACT.md` ExportReport「月退票(費)明細報表欄位對照」）只寫「訂單編號｜逐筆一列」，沒有指定來源欄位。範本標題為「115-116 年度臺鐵假期權利經營案」，是交給台鐵的報表。
+- 要問：
+  1. 這欄放行程申請單號是刻意的嗎（例如與台鐵約定以申請單號對帳）？
+  2. 台鐵要的「訂單編號」是台鐵訂單號碼（`traOrderNo`）、我方送給台鐵的外部訂單編號（`extOrderNo`），還是其他號碼？
+- v2 的影響：2026-12-23 使用者決定先放台鐵訂單號碼（`traOrderNo`），寫成 `差異_` 測試。依答案決定是否修改。
+
+### Q-04 日結報表 CSV 的欄位與日期格式
+
+- 舊程式：`LionTech.InAPI.CENTCTRLAPI/Application/Services/Report/ExportDailyReportCsv/ExportDailyReportCsvService.cs` 的 `BuildCsv`，以反射輸出查詢結果類別的所有屬性（含列 ID、`dataSource`、`extSrcId`、`applyIdNo`、`applyIdAt`、`createdAt`、`modifiedAt`，交易日明細另有 `bookOrdrNo`、`applicant`、`applicantNo`），表頭為屬性名稱；所有日期以 `yyyy-MM-dd HH:mm:ss` 輸出，只有日期的欄位也帶 `00:00:00`。
+- 甲方 Excel（`Railway/api/EXTRACT.md` ExportDailyReportCsv「資料來源對應－TRH201／211／221／231」）為 4 種 CSV 各列了一份欄位清單，與舊版輸出的欄位不同（例如 211 沒有 `transactionType`、`refdFeePayway`，221 沒有 `totalRefdFeeAcctAmount`、`totalRefdFeeCashAmount`）；檔名比照台鐵日報檔，用途是與台鐵提供的正本比對。
+- 要問：
+  1. 輸出所有屬性是刻意的嗎（例如有人需要列 ID、建立時間或申請人）？
+  2. 台鐵日報檔（TRH201／211／221／231）實際的欄位與順序是否就是 Excel 的清單？日期欄位的格式為何？
+- v2 的影響：2026-12-23 使用者決定欄位與順序照 Excel 的清單，日期欄位輸出 `yyyy-MM-dd`、日期時間欄位輸出 `yyyy-MM-dd HH:mm:ss`，寫成 `差異_` 測試。依答案決定是否修改。
+
 ## 已解決
 
 ### Q-02 餘座查詢的訂位人數超過 9 人

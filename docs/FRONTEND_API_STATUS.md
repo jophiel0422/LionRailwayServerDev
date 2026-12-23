@@ -7,7 +7,7 @@
 | 項目 | 來源 |
 |---|---|
 | 前端用到的 API | `Railway/api/EXTRACT.md` 的 FunctionList（`台鐵假期_API_261202.01.xlsx`，37 支） |
-| v2 已完成 | `server_repo/ApiSpec/API_LIST.md`、各規格檔的「取代舊版」、端點的 `.ReplacesLegacy(...)`（server_repo `feature/20261218_建立需求單`，`3e384ce` 之後尚未 commit 的變更） |
+| v2 已完成 | `server_repo/ApiSpec/API_LIST.md`、各規格檔的「取代舊版」、端點的 `.ReplacesLegacy(...)`（server_repo `feature/20261218_建立需求單`，`1b1c530`） |
 | 前端是否已改接 | `Railway/project_railway/src/api/endpoints.js` |
 | 前端依據的規格 | `Railway/project_railway/src/api/contractsV2.js` 的 `SPEC_UPDATED_V2`（前端產生回應契約時，規格檔的「最後修改」） |
 | 群組 | [STRANGLER_PLAN.md](STRANGLER_PLAN.md) 第 3 節 |
@@ -17,9 +17,9 @@
 - 後端：取代一支 API 或修改規格後，新的 v2 加進「v2 API」表並從「尚未取代」移除，「規格最後修改」照 `API_LIST.md` 更新，並更新盤點日期與 commit。
 - 前端：改接 v2 或重跑 `_contracts_v2.py` 後，更新「前端依據的規格」欄，值照 `SPEC_UPDATED_V2`。
 
-## v2 API（40 支）
+## v2 API（47 支）
 
-取代舊版的 30 支，舊版仍留在原路徑，回應帶停用標頭（Sunset 2027-01-31）。另外 10 支是權限管理新增的，沒有舊版。
+取代舊版的 37 支，舊版仍留在原路徑，回應帶停用標頭（Sunset 2027-01-31）。另外 10 支是權限管理新增的，沒有舊版。
 
 「前端依據的規格」比「規格最後修改」舊，就表示規格改過、前端還沒跟上。
 
@@ -44,14 +44,21 @@
 | `/api/v2/product/save` | `/api/Product/CreateProductProposal`（`action=temp`） | 2026-12-21 16:51 | 2026-12-21 16:51 |
 | `/api/v2/product/submit` | `/api/Product/CreateProductProposal`（`action=add`） | 2026-12-21 16:51 | 2026-12-21 16:51 |
 | `/api/v2/report/boarding/monthly` | `/api/Report/QueryBoardingMonthlyList` | 2026-12-23 09:33 | 未改接 |
+| `/api/v2/report/boarding/monthly/export` | `/api/Report/ExportReport` | 2026-12-23 11:31 | 未改接 |
 | `/api/v2/report/boarding/quarterly` | `/api/Report/QueryBoardingQuarterlyList` | 2026-12-23 09:33 | 未改接 |
+| `/api/v2/report/boarding/quarterly/export` | `/api/Report/ExportReport` | 2026-12-23 11:31 | 未改接 |
 | `/api/v2/report/boarding/sales` | `/api/Report/QueryBoardingSalesStatList` | 2026-12-23 09:33 | 未改接 |
+| `/api/v2/report/boarding/sales/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 未改接 |
 | `/api/v2/report/boarding/salesdetail` | `/api/Report/QueryBoardingSalesStatDetail` | 2026-12-23 09:33 | 未改接 |
+| `/api/v2/report/boarding/salesdetail/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 未改接 |
 | `/api/v2/report/refund/detail` | `/api/Report/QueryMonthlyRefundDetail` | 2026-12-23 09:33 | 未改接 |
+| `/api/v2/report/refund/export` | `/api/Report/ExportReport` | 2026-12-23 11:31 | 未改接 |
 | `/api/v2/report/trans/monthly` | `/api/Report/QueryMonthlySettlementList` | 2026-12-23 09:33 | 未改接 |
 | `/api/v2/report/trans/quarterly` | `/api/Report/QueryQuarterlySettlementList` | 2026-12-23 09:33 | 未改接 |
 | `/api/v2/report/trans/sales` | `/api/Report/QueryDailySettlementList` | 2026-12-23 09:33 | 未改接 |
+| `/api/v2/report/trans/sales/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 未改接 |
 | `/api/v2/report/trans/salesdetail` | `/api/Report/QueryDailySettlementDetail` | 2026-12-23 09:33 | 未改接 |
+| `/api/v2/report/trans/salesdetail/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 未改接 |
 | `/api/v2/request/bookinginfo` | `/api/Request/QueryBookingTimeAndBookedCount` | 2026-12-16 16:10 | 2026-12-16 16:10 |
 | `/api/v2/request/cancel` | `/api/Request/CancelRequest` | 2026-12-18 10:26 | 已改接，未記錄 |
 | `/api/v2/request/create` | `/api/Request/CreateRequest` | 2026-12-21 12:11 | 2026-12-21 12:11 |
@@ -70,13 +77,12 @@
 
 「已改接，未記錄」：`endpoints.js` 有呼叫，但 `SPEC_UPDATED_V2` 沒有這支。「未改接」：`endpoints.js` 還在呼叫舊版。
 
-## 尚未取代（9 支）
+## 尚未取代（7 支）
 
 依 STRANGLER_PLAN 第 5 節的替換順序排列。
 
 | 群組 | 舊版 | 數量 |
 |---|---|---|
-| G2 報表 | `Report/ExportReport`、`ExportDailyReportCsv` | 2 |
 | G3 退票、換票 | `Tickets/CalculateChangeTicket`、`ConfirmChangeTicket`、`CalculateRefundTicket`、`ConfirmRefundTicket`、`RefundTicketInfo`、`UploadRefundDoc`、`GetETicket` | 7 |
 
 舊版路徑都在 `/api/` 下。
