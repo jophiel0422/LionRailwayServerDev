@@ -246,3 +246,25 @@
 不再寫入 `FilesLog`：前端 4 支寫入 API 同一次改接，之後舊版的寫入功能不會被呼叫；新版刪除時一併刪掉舊紀錄（2026-12-21 使用者決定）。
 
 舊版複製時把旅遊類型清成空白（`'' AS [holidayType]`），程式看不出原因，新版照做，待確認。
+
+## 報表查詢 9 支（2026-12-23）
+
+QueryDailySettlementList、QueryDailySettlementDetail、QueryBoardingSalesStatList、QueryBoardingSalesStatDetail、QueryBoardingMonthlyList、QueryMonthlySettlementList、QueryBoardingQuarterlyList、QueryQuarterlySettlementList、QueryMonthlyRefundDetail。
+
+舊版程式：`LionTech.InAPI.CENTCTRLAPI/Controllers/Report/ReportController.cs`、`Application/Services/Report/ReportService.cs`、`Infrastructure/Repositories/Report/ReportRepository.cs`、`ReportRefundRepository.cs`。新版：`Centctrl.Api/Features/Reports/`（ReportTransSales、ReportTransSalesDetail、ReportBoardingSales、ReportBoardingSalesDetail、ReportBoardingMonthly、ReportTransMonthly、ReportBoardingQuarterly、ReportTransQuarterly、ReportRefundDetail）。
+
+| # | 類型 | 問題 | 影響 | 新版的處理 |
+|---|---|---|---|---|
+| 1 | 效能 | 兩張明細表 `ReportDetailDailyTrans`、`ReportDetailDailyBording` 只有主鍵，查一天的明細要掃整張表 | 本機交易日明細 13435 筆，資料量隨每天的交易持續成長 | 已處理（2026-12-22 使用者決定）：`Centctrl.Api/Database/202612231100_add_index_ReportDetail_date.sql` 加 `(dataSource, transactionDate)`、`(dataSource, boardingDate)` 索引 |
+| 2 | 效能 | 交易日月報以 `OUTER APPLY` 對每個交易日各查一次 `Ticket`，條件是 `createdAt`（沒有索引） | 查一個月最多掃整張車票表 31 次 | 已處理（2026-12-22 使用者決定）：先把當月的換票後新票依建立日期加總一次，再對應到每天；車票表只掃一次。每日統計的交易日期都是 00:00（本機查證），結果與舊版相同。`Ticket.createdAt` 不加索引 |
+| 3 | 效能 | 月退票明細每個月份各查一次、各開一條連線 | 最多 3 次往返 | 已處理：所有月份一次查出 |
+| 4 | 查詢 | 月退票明細 `SELECT refund.*, tk.extOrderNo, tk.traOrderNo` 對應車票，與退票表本身的同名欄位重複，實際回傳的是車票的值 | 退票表本身已有兩個欄位（申請時由車票帶入）；本機 13 筆兩邊都一致 | 已處理：讀退票表本身的欄位，不再對應車票表 |
+| 5 | 順序 | 兩支明細只依日期排序；乘車日明細的日期都相同，交易日明細同一時間的交易順序不固定 | 每次查詢的順序可能不同 | 已處理（2026-12-22 使用者決定）：交易日明細依交易時間、列 ID；乘車日明細依出發時間、車次、列 ID。`差異_排序固定` 測試 |
+| 6 | 檢核 | 請求幾乎不檢核：沒帶或格式錯誤時改查預設的期間（上個月、昨天、今年這一季），或 SQL 轉型失敗回 500；季度大於 4 時改用請求的 `startDate`、`endDate` 查任意區間 | 查到的不是使用者要的期間，畫面看不出來 | 已處理（2026-12-22 使用者決定）：依規格檢查，錯誤回 400。`差異_欄位檢核` 測試 |
+| 7 | 權限 | 9 支都只要登入 | 沒有報表權限的使用者也能查 | 已處理：需要 `report.read`。`差異_沒有銷售報表讀權限` 測試 |
+
+交易日明細對應車票時，舊版的條件是外部訂單編號、台鐵訂單號碼、票號三者相同；本機車票沒有重複的票號，13435 筆明細中對得到車票的 12624 筆都只對到一張，新版照舊。條件改以台鐵訂單號碼開頭，用得到車票的 `UX_Ticket_traOrderNo` 索引。
+
+其他行為差異（2026-12-22 使用者決定，各有 `差異_` 測試）：只回傳甲方規格有、前端也用到的欄位；不回傳 `rowCount`；月退票明細的字串沒有值時回 `""`。
+
+不處理的項目：交易日季報的已繳交作業金、剩餘作業金一律是 0，是寫入月表的舊版排程寫成 0，取代那支排程時依甲方規格的公式計算；季報讀月表（每月報送台鐵的數字），不改從日表彙總（2026-12-22 使用者決定）。
