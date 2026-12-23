@@ -7,7 +7,7 @@
 | 項目 | 來源 |
 |---|---|
 | 前端用到的 API | `Railway/api/EXTRACT.md` 的 FunctionList（`台鐵假期_API_261202.01.xlsx`，37 支） |
-| v2 已完成 | `server_repo/ApiSpec/API_LIST.md`、各規格檔的「取代舊版」、端點的 `.ReplacesLegacy(...)`（server_repo `feature/20261218_建立需求單`，`1b1c530`） |
+| v2 已完成 | `server_repo/ApiSpec/API_LIST.md`、各規格檔的「取代舊版」、端點的 `.ReplacesLegacy(...)`（server_repo `feature/20261218_v2前端API`，`1b1c530`） |
 | 前端是否已改接 | `Railway/project_railway/src/api/endpoints.js` |
 | 前端依據的規格 | `Railway/project_railway/src/api/contractsV2.js` 的 `SPEC_UPDATED_V2`（前端產生回應契約時，規格檔的「最後修改」） |
 | 群組 | [STRANGLER_PLAN.md](STRANGLER_PLAN.md) 第 3 節 |
