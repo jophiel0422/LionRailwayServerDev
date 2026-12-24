@@ -17,6 +17,8 @@
 
 新程式（`server_repo/Centctrl.Api`）的每支 API 都要有規格檔 `server_repo/ApiSpec/<群組>/<API名稱>.md`，寫法依 `server_repo/ApiSpec/GUIDE.md`（這份是新規格，不屬於下方「repo 內的規範文件當作不存在」的範圍）。新增或修改 API 時，先改規格再改程式：同步更新規格檔的「最後修改」時間（到分鐘）、`ApiSpec/API_LIST.md` 的清單列、程式的請求類別與檢核屬性，最後用 `./test-local.sh` 跑全部測試；規格與程式、清單不一致時測試會失敗。
 
+撰寫或修改新程式的註解時，依 `docs/NEW_ARCHITECTURE.md` D17。
+
 使用者要取代某支舊 API 時，先讀 `docs/NEW_ARCHITECTURE.md`「取代一支舊 API 的順序」，照它進行。
 
 API 的呼叫端（前端 Railway 與其他部門系統）及各自的認證、欄位依據見 `docs/NEW_ARCHITECTURE.md` 0.2。要確認前端用到的端點或欄位時，讀 Railway 專案（路徑見 `CLAUDE.local.md`）`api/` 下最新的 `台鐵假期_API_*.xlsx` 的文字版 `EXTRACT.md`。Railway 專案只讀取作為參考，不修改。
