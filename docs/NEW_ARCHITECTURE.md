@@ -231,7 +231,7 @@ Task<TrhResult<TOut>> SendAsync<TIn, TOut>(TrhCall<TIn> call, CancellationToken 
 
 可重試的失敗：逾時、連線失敗、WAF 拒絕、S00450、HTTP 非 2xx。台鐵的業務錯誤與回應無法解析不重試。
 
-舊程式的 `ApiClientHelper` 另有兩個處理，新 client 還沒有：送出前把請求中的 `extTxTime` 往前調 10 秒（註解寫明是台鐵端驗證有誤的暫時解法）；解密後把字串 `"true"`／`"false"` 換成布林值。加入用到這兩項的電文時再決定是否沿用；`extTxTime` 的調整已列為待詢問前任工程師的 Q-01（`docs/QUESTIONS_FOR_PREV_ENGINEER.md`）。
+舊程式的 `ApiClientHelper` 另有兩個處理：送出前把請求中的 `extTxTime` 往前調 10 秒，2026-12-24 確認已不需要，新 client 不加入（`docs/QUESTIONS_FOR_PREV_ENGINEER.md` Q-01）；解密後把字串 `"true"`／`"false"` 換成布林值，新 client 還沒有，加入用到的電文時再決定是否沿用。
 
 已加入的電文：TRH009 查詢餘座（唯讀，重試 1 次）、TRH101 傳入行程資料（產品提案送審，會在台鐵建立申請單，不重試，總逾時 30 秒，2026-12-21）。
 

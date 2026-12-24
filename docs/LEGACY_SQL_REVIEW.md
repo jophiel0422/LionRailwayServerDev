@@ -278,10 +278,10 @@ QueryDailySettlementList、QueryDailySettlementDetail、QueryBoardingSalesStatLi
 | 1 | 寫入 | 月結匯出前先以 `InsertReportMonthBordingDataAsync` 從車票表重算該月，MERGE 寫入乘車日月表；季結匯出前同樣寫入乘車日季表 | 匯出（查詢動作）會改寫季結報表所讀的月表，也就是每月報送台鐵的數字 | 已處理（2026-12-23 使用者決定）：只讀已存的表，不寫入。`差異_不寫入月表`、`差異_不寫入季表` 測試 |
 | 2 | 錯誤 | 季結匯出寫入季表的 MERGE，來源子查詢少了結尾的 `) AS agg` | 任何季度的季結匯出都回 500（測試資料實測） | 新版不寫入季表，不受影響。舊版已補上 `) AS agg`（2026-12-23 使用者要求，讓季結測試能對舊版跑；`ReportRepository.InsertReportQuarterBordingDataAsync`） |
 | 3 | 資料 | 季結 F 欄（人工退票金額）取車票狀態 99、`refundedAt` 在該月的車票 `finalPrice` | 狀態 99 是人工退票審查中；核准後車票改為 8、駁回改為 5，已處理完的退票不會列入 | 已處理（2026-12-23 使用者決定）：取 `ReportManualRefund` 中核准（`processStatus = 1`）、實際退票時間在該月的實退金額。`差異_F欄取核准的人工退票` 測試 |
-| 4 | 資料 | 月退票明細的「訂單編號」欄放 `holidayId`（假期編號） | 與欄名不符 | 已處理（2026-12-23 使用者決定）：放台鐵訂單號碼，另記在 QUESTIONS_FOR_PREV_ENGINEER Q-03。`差異_訂單編號放台鐵訂單號碼` 測試 |
+| 4 | 資料 | 月退票明細的「訂單編號」欄放 `holidayId`（假期編號） | 與欄名不符 | 已處理（2026-12-23 使用者決定）：放台鐵訂單號碼，2026-12-24 確認（QUESTIONS_FOR_PREV_ENGINEER Q-03）。`差異_訂單編號放台鐵訂單號碼` 測試 |
 | 5 | 查詢 | 月退票明細查出該月所有處理狀態的退票，再在程式中篩選核准的 | 多讀不需要的資料 | 已處理：在 SQL 中只查核准的 |
 | 6 | 格式 | CSV 以 `UTF8Encoding(true).GetBytes` 輸出，這個方法不會帶出 BOM | 程式要輸出 BOM（變數名為 utf8WithBom），實際沒有（測試實測） | 已處理：輸出 BOM。`差異_UTF8含BOM` 測試 |
-| 7 | 格式 | CSV 以反射輸出查詢結果類別的全部屬性（含列 ID、資料來源、建立時間等），欄位順序依類別定義 | 欄位與台鐵規格清單不同 | 已處理（2026-12-23 使用者決定）：欄位依 Excel 清單，日期與金額格式固定，另記在 QUESTIONS_FOR_PREV_ENGINEER Q-04。`差異_欄位與值的格式` 測試 |
+| 7 | 格式 | CSV 以反射輸出查詢結果類別的全部屬性（含列 ID、資料來源、建立時間等），欄位順序依類別定義 | 欄位與台鐵規格清單不同 | 已處理（2026-12-23 使用者決定）：欄位依 Excel 清單，日期與金額格式固定，2026-12-24 確認（QUESTIONS_FOR_PREV_ENGINEER Q-04）。`差異_欄位與值的格式` 測試 |
 | 8 | 權限 | 只允許 `appsettings.json` 的 `ExportReportAuth:AllowedUserIds` 清單內的員工編號 | 調整人員要改設定檔並重新部署 | 已處理：需要 `report.export`。`差異_匯出權限` 測試 |
 | 9 | 檢核 | CSV 匯出沒有資料來源時當作 0（鐵道元件） | 少帶參數時查到的資料來源可能不是使用者要的 | 已處理：依規格檢查必填。`差異_欄位檢核` 測試 |
 
