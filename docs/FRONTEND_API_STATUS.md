@@ -43,22 +43,22 @@
 | `/api/v2/product/list` | `/api/Product/QueryProductList` | 2026-12-21 15:32 | 2026-12-21 15:32 |
 | `/api/v2/product/save` | `/api/Product/CreateProductProposal`（`action=temp`） | 2026-12-21 16:51 | 2026-12-21 16:51 |
 | `/api/v2/product/submit` | `/api/Product/CreateProductProposal`（`action=add`） | 2026-12-21 16:51 | 2026-12-21 16:51 |
-| `/api/v2/report/boarding/monthly` | `/api/Report/QueryBoardingMonthlyList` | 2026-12-23 09:33 | 未改接 |
-| `/api/v2/report/boarding/monthly/export` | `/api/Report/ExportReport` | 2026-12-23 11:31 | 未改接 |
-| `/api/v2/report/boarding/quarterly` | `/api/Report/QueryBoardingQuarterlyList` | 2026-12-23 09:33 | 未改接 |
-| `/api/v2/report/boarding/quarterly/export` | `/api/Report/ExportReport` | 2026-12-23 11:31 | 未改接 |
-| `/api/v2/report/boarding/sales` | `/api/Report/QueryBoardingSalesStatList` | 2026-12-23 09:33 | 未改接 |
-| `/api/v2/report/boarding/sales/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 未改接 |
-| `/api/v2/report/boarding/salesdetail` | `/api/Report/QueryBoardingSalesStatDetail` | 2026-12-23 09:33 | 未改接 |
-| `/api/v2/report/boarding/salesdetail/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 未改接 |
-| `/api/v2/report/refund/detail` | `/api/Report/QueryMonthlyRefundDetail` | 2026-12-23 09:33 | 未改接 |
-| `/api/v2/report/refund/export` | `/api/Report/ExportReport` | 2026-12-23 11:31 | 未改接 |
-| `/api/v2/report/trans/monthly` | `/api/Report/QueryMonthlySettlementList` | 2026-12-23 09:33 | 未改接 |
-| `/api/v2/report/trans/quarterly` | `/api/Report/QueryQuarterlySettlementList` | 2026-12-23 09:33 | 未改接 |
-| `/api/v2/report/trans/sales` | `/api/Report/QueryDailySettlementList` | 2026-12-23 09:33 | 未改接 |
-| `/api/v2/report/trans/sales/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 未改接 |
-| `/api/v2/report/trans/salesdetail` | `/api/Report/QueryDailySettlementDetail` | 2026-12-23 09:33 | 未改接 |
-| `/api/v2/report/trans/salesdetail/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 未改接 |
+| `/api/v2/report/boarding/monthly` | `/api/Report/QueryBoardingMonthlyList` | 2026-12-23 09:33 | 2026-12-23 09:33 |
+| `/api/v2/report/boarding/monthly/export` | `/api/Report/ExportReport` | 2026-12-23 11:31 | 已改接，未記錄 |
+| `/api/v2/report/boarding/quarterly` | `/api/Report/QueryBoardingQuarterlyList` | 2026-12-23 09:33 | 2026-12-23 09:33 |
+| `/api/v2/report/boarding/quarterly/export` | `/api/Report/ExportReport` | 2026-12-23 11:31 | 已改接，未記錄 |
+| `/api/v2/report/boarding/sales` | `/api/Report/QueryBoardingSalesStatList` | 2026-12-23 09:33 | 2026-12-23 09:33 |
+| `/api/v2/report/boarding/sales/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 已改接，未記錄 |
+| `/api/v2/report/boarding/salesdetail` | `/api/Report/QueryBoardingSalesStatDetail` | 2026-12-23 09:33 | 2026-12-23 09:33 |
+| `/api/v2/report/boarding/salesdetail/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 已改接，未記錄 |
+| `/api/v2/report/refund/detail` | `/api/Report/QueryMonthlyRefundDetail` | 2026-12-23 09:33 | 2026-12-23 09:33 |
+| `/api/v2/report/refund/export` | `/api/Report/ExportReport` | 2026-12-23 11:31 | 已改接，未記錄 |
+| `/api/v2/report/trans/monthly` | `/api/Report/QueryMonthlySettlementList` | 2026-12-23 09:33 | 2026-12-23 09:33 |
+| `/api/v2/report/trans/quarterly` | `/api/Report/QueryQuarterlySettlementList` | 2026-12-23 09:33 | 2026-12-23 09:33 |
+| `/api/v2/report/trans/sales` | `/api/Report/QueryDailySettlementList` | 2026-12-23 09:33 | 2026-12-23 09:33 |
+| `/api/v2/report/trans/sales/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 已改接，未記錄 |
+| `/api/v2/report/trans/salesdetail` | `/api/Report/QueryDailySettlementDetail` | 2026-12-23 09:33 | 2026-12-23 09:33 |
+| `/api/v2/report/trans/salesdetail/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 已改接，未記錄 |
 | `/api/v2/request/bookinginfo` | `/api/Request/QueryBookingTimeAndBookedCount` | 2026-12-16 16:10 | 2026-12-16 16:10 |
 | `/api/v2/request/cancel` | `/api/Request/CancelRequest` | 2026-12-18 10:26 | 已改接，未記錄 |
 | `/api/v2/request/create` | `/api/Request/CreateRequest` | 2026-12-21 12:11 | 2026-12-21 12:11 |
