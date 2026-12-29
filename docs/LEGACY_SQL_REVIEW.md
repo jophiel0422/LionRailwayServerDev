@@ -322,6 +322,6 @@ RefundTicketInfo、UploadRefundDoc、CalculateRefundTicket、ConfirmRefundTicket
 | 11 | 資料庫 | 換票兩支的 SQL 寫死資料庫名稱 `[Centctrl].[dbo]` | 測試時會讀寫開發用的 `Centctrl`，不能做新舊版對照 | 新版不寫資料庫名稱。舊版也已拿掉（2026-12-28 使用者決定，共 8 處，連線的資料庫不變，行為相同），`對照_` 測試比對電文、`Ticket` 全部欄位與回應 |
 | 12 | 金額 | 換票確認的雄獅退補金額不含手續費，試算的同一個金額含手續費 | 有手續費時，試算與確認的金額不同；舊程式註解寫第一次更換的手續費固定為 0 | 新版兩支都含手續費 |
 
-其他行為差異：回應拿掉前端沒有讀取的欄位（2026-12-28 使用者決定）；團號與線8單號的兩段直接相接，與其他 v2 相同；人工退票的原因代碼要是 `SystemCodes` 中啟用的 `RefundReason`；上傳不再寫 `FilesLog`。
+其他行為差異：回應拿掉前端沒有讀取的欄位（2026-12-28 使用者決定）；團號與線8單號的兩段以一個空格相接，與舊版相同，只有一段有值時不留多餘空格；人工退票的原因代碼要是 `SystemCodes` 中啟用的 `RefundReason`；上傳不再寫 `FilesLog`。
 
 下載電子車票的紀錄保留（2026-12-28 使用者決定），寫在 `ApiCallLog`：`source` 為員編，成功與失敗（查無車票、沒有權限）都寫，紀錄寫不進去時不給檔案。欄位檢核不通過的請求新版不寫，舊版會寫。舊版的 `transCode` 是 `Tickets.GetETicket`，但欄位只有 10 字，實際存成 `Tickets.Ge`；新版為 `ETicket`，並在 `refType = 'Request'`、`refNo` 記需求單號。查某張需求單的新版下載紀錄用 `transCode = 'ETicket' AND refNo = <需求單號>`。
