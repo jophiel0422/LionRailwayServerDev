@@ -80,6 +80,7 @@ trh_mock 端對端測試（需先 `/mock up`）
 | `docs/OPTIMIZATION_BACKLOG.md` | 檢查 repo 時記下的優化建議（未排入、未改 repo） |
 | `docs/CODE_REVIEW_ISSUES_20261127.md` | 程式審查問題清單（92 項，依嚴重度排列，含修正順序與架構改善方向）。**交付與追蹤修正以這份為準** |
 | `docs/DB_DESIGN_AUDIT_20261202.md` | 資料表設計盤點：問題、影響、在現有表範圍內的優化作法與處理順序（重構重新設計資料表的基礎） |
+| `docs/PACKAGE_SECURITY.md` | 公司共用套件（`LionTech.*`）造成的資安問題：log 記錄登入 cookie、Basic／IP 可偽造、連線字串 DES 加密、套件已知弱點，供回報團隊 |
 | `docs/trh_spec/` | 台鐵官方規格與 mock 用精簡版（[README](docs/trh_spec/README.md)） |
 | `run-local.sh` | 本機啟動主程式（所有本機設定覆寫都在這裡） |
 | `NuGet.Config` | 套件來源：nuget.org ＋ `_packages/`（私有套件） |
