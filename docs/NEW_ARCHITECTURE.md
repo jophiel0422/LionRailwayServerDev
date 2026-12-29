@@ -237,6 +237,15 @@ Task<TrhResult<TOut>> SendAsync<TIn, TOut>(TrhCall<TIn> call, CancellationToken 
 
 台鐵 SFTP（2026-12-21）：產品提案送審前要把圖片上傳到台鐵的 req 路徑。`Shared/Trh/TrhSftp`（介面 `ITrhSftp`，SSH.NET），設定沿用主程式的 `TRHSftp` 區段，台鐵端已有同名檔案時覆蓋，失敗時不重試。測試以 `FakeSftp` 取代。
 
+#### 外部系統的轉換邊界（2026-12-29 決定）
+
+作用等同 Anti-Corruption Layer，不另建一層（P10）。
+
+- 台鐵與 SERP 的型別不出現在 API 回應中，回應一律用該 API 自己的型別。
+- 台鐵電文的日期與日期時間格式只寫在 `Shared/Trh/TrhFormat`。來源 IP 用 `Shared/Http/ClientIp`（IPv4 對應的 IPv6 轉回 IPv4、最多 30 字）；它也用於寫入資料表的 `creatorIp`，所以不放在 `Shared/Trh`。
+- 電文內容的轉換留在使用它的功能內。同一支電文有第二個功能要用時，才抽出共用轉換並改用自己的型別。TRH001～TRH003 會由訂票排程與其他部門的建單、確認 API 共用，取代訂票核心時集中成一份轉換。
+- 舊資料表不做隔離，直接以 SQL 讀寫：收尾後它們仍是新程式的表。狀態代碼用 `Shared/Codes`，共用的查詢條件用 `Shared/Db`。
+
 #### 呼叫紀錄（2026-12-16 決定）
 
 寫進既有的 `ApiCallLog`，不另建新表；擴充欄位並改變新程式的寫法。舊程式照舊在呼叫結束後寫一筆，不受影響。
@@ -412,7 +421,7 @@ Task<TrhResult<TOut>> SendAsync<TIn, TOut>(TrhCall<TIn> call, CancellationToken 
 5. 在 `Centctrl.Api.Tests` 寫單元測試（檢核、業務判斷）與黑箱測試。
 6. 不必改 DI 註冊、端點註冊或主程式；架構測試會檢查匿名白名單與路由群組。
 
-台鐵電文：寫 Input／Output 模型，在 `TrhClient` 對照表加一列，並在單元測試中加上該電文的重試設定案例。
+台鐵電文：寫 Input／Output 模型，在 `TrhClient` 對照表加一列，格式轉換依 D9「外部系統的轉換邊界」，並在單元測試中加上該電文的重試設定案例。
 
 ### 取代一支舊 API 的順序
 
