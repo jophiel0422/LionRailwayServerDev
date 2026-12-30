@@ -7,7 +7,8 @@
 - 複核更新：2026-12-03 依 `testing` 分支 `bf36f18` 複核並更新本文件（端點 109 → 130、Redis 限流與監控、新資料表、新待確認事項），核對結果見 [RECHECK_20261203.md](RECHECK_20261203.md)
 - 複核更新：2026-12-11 依 `testing` 分支 `bb88dc3` 更新驗證方式（改為 Basic＋Cookie、移除匿名名稱規則與設定清單）、端點（130 → 105）、台鐵電文直通與 SFTP 主控台的移除（第 2、3、4、8 節與附錄 A）
 - 相關文件：[archive/CODE_REVIEW_20261126.md](archive/CODE_REVIEW_20261126.md)（問題清單）、[OPTIMIZATION_BACKLOG.md](OPTIMIZATION_BACKLOG.md)（優化建議，新架構的設計依據）
-- 狀態：規劃中，尚未開始
+- 狀態：進行中。前端用的 37 支 API 都已有 v2（2026-12-28），接著是其他部門呼叫的 API，最後是排程與日報對帳。逐支狀態見 [FRONTEND_API_STATUS.md](FRONTEND_API_STATUS.md)
+- 第 2 節與附錄 A 是舊程式的盤點，依 `bb88dc3`；其中的行號之後會有出入
 
 ## 1. 做法
 
@@ -200,31 +201,31 @@ G3 會讀寫 G4 的票與訂單。G3 先換時，只能改它自己的流程（�
 
 在取代任何舊功能前先建立。設計細節見 [NEW_ARCHITECTURE.md](NEW_ARCHITECTURE.md)。
 
-「狀態」欄依 `feature/20261207_權限管理` 的 `7f9756c`（2026-12-17）。
+「狀態」欄依 `feature/20261218_v2前端API` 的 `cb519839`（2026-12-30）。
 
 「位置」欄：新程式＝寫在 `Centctrl.Api`，不改舊程式；主程式＝掛在主程式的全域設定，會影響舊端點；舊程式＝要改舊程式本身，屬舊程式的問題，整理成回報交給團隊（見 [RECHECK_20261203.md](RECHECK_20261203.md)）。
 
 | 項目 | 內容 | 位置 | 對應 | 狀態 |
 |---|---|---|---|---|
-| 專案結構 | `Centctrl.Api`：`Features/<群組>/<功能>/` 放端點、輸入、handler；`Shared/` 放新程式的共用元件 | 新程式 | OPT-002 | 完成 |
+| 專案結構 | `Centctrl.Api`：`Features/<群組>/<功能>.cs` 放端點、輸入、handler；`Shared/` 放新程式的共用元件 | 新程式 | OPT-002 | 完成 |
 | 預設要登入 | 新程式的處理流程對每支端點以登入 cookie 檢查登入，匿名只在個別 endpoint 標 `AllowAnonymous()`，並由架構測試比對白名單。不使用主程式的預設授權政策（見 NEW_ARCHITECTURE D8）。主程式的預設政策在 `bb88dc3` 改為 Basic 與登入 cookie 都要通過，前端網頁用的新端點只檢查登入 cookie、不要求 Basic；給其他部門呼叫的端點另成一組，驗證方式見 Q14（NEW_ARCHITECTURE D8，2026-12-11） | 新程式 | OPT-001 | 完成（`ApiPipeline`；架構測試比對匿名白名單） |
 | 舊端點的匿名白名單 | `bb88dc3` 已移除名稱規則與設定清單，免驗證只剩方法上的 `[AllowAnonymous]`（`GetFile`、SSO），給其他系統呼叫的端點改為 `ExternalSystemCaller`。剩下的是 `Program.cs:372-375` 在登入檢查前把 wwwroot 掛到 `/api` 的靜態檔案（四個監控頁以外不受管制） | 主程式 | P0、L-05、N-05、N-11 | 未做（主程式；只寫新 API 期間不需要） |
 | 呼叫端驗證 | 其他部門的系統呼叫新端點時，用 API key 或簽章，加上 IP 限制；正確處理 `X-Forwarded-For` | 新程式 | P0、H3 | 未做（第一支給其他部門呼叫的新端點才需要） |
-| 授權宣告 | 以 policy 表達呼叫端類型；資源歸屬（本人或同組別）在 handler 中檢查 | 新程式 | OPT-001 | 完成（權限與部門範圍檢查）；呼叫端類型等呼叫端驗證 |
+| 授權宣告 | 以 policy 表達呼叫端類型；資源歸屬（本人或同部門）在 handler 中檢查 | 新程式 | OPT-001 | 完成（權限與部門範圍檢查）；呼叫端類型等呼叫端驗證 |
 | 輸入檢核 | 檢核屬性加 `IValidatableObject`，進入 handler 前回 400 | 新程式 | OPT-004、V1 | 完成 |
 | 錯誤對應 | 預期錯誤回 4xx，未預期才回 500 | 新程式 | OPT-005 | 完成 |
 | 台鐵 client | `SendAsync<TIn, TOut>`，逾時、重試依電文設定。限流額度經主程式轉接，與舊程式共用同一份。新 client 自組 pipeline：限流等待在單次逾時之外（N-01）、會改變狀態的電文（TRH001／002／003／005／007）不自動重試（N-13）。舊 client 的缺陷（N-01～N-04、N-13）屬舊程式問題 | 新程式 | OPT-002、OPT-013、B4、B12 | 完成（`Shared/Trh/TrhClient`，第一支使用的是 SeatQuery） |
-| 外部操作紀錄 | 呼叫會改變台鐵狀態的電文前先記錄意圖，結果不明時交給對帳處理；記錄在擴充後的 `ApiCallLog`（NEW_ARCHITECTURE D9「呼叫紀錄」） | 新程式 | OPT-014、B1～B4、B7～B10 | 紀錄完成（送出前寫 `ApiCallLog`、記錄狀態）；結果不明交給對帳的處理未做 |
+| 外部操作紀錄 | 呼叫會改變台鐵狀態的電文前先記錄意圖，結果不明時交給對帳處理；記錄在擴充後的 `ApiCallLog`（NEW_ARCHITECTURE D9「呼叫紀錄」） | 新程式 | OPT-014、B1～B4、B7～B10 | 紀錄完成（送出前寫 `ApiCallLog`、記錄狀態）；退票、換票結果不明時立即以 TRH008 查證；交給對帳的處理未做 |
 | 時間 | 統一用 `TimeProvider` | 新程式 | 測試性 | 完成 |
 | DB 變更 | 新程式需要的資料表、索引以版本化腳本納入 repo | 新程式 | OPT-007、OPT-003 | 完成（`Centctrl.Api/Database/`） |
 | 測試基礎 | 黑箱情境測試框架（第 6 節）：本機 DB 快照還原、trh_mock 補上請求紀錄、同一組測試可對新舊實作跑 | 新程式 | 第 6 節 | 完成，做法與內容所寫不同：測試 DB `CentctrlTest` 每次重建；台鐵端用測試內的 `FakeTrh`，新舊版的呼叫都經過它；同一組測試對新舊實作跑 |
 | 端點呼叫量紀錄 | 記錄每個端點的呼叫次數與呼叫來源，作為停用舊版的依據 | 主程式 | 第 5 節、Q3、Q4 | 未做（停用舊版前才需要） |
 | 追蹤編號 | 一個請求從進入、觸發 job、送台鐵電文到寫呼叫紀錄，都帶同一個編號 | 新程式 | OPT-008 | 部分：`TraceIdentifier` 只寫進未預期錯誤的 log，未帶進 `ApiCallLog` 與 job |
-| 重複送出防護 | 建單、確認等會產生狀態的請求，以請求帶的唯一鍵判斷是否已處理 | 新程式 | OPT-009 | 未做（第一支會改變狀態的 API 才需要） |
-| 交易邊界 | handler 開交易的統一寫法；呼叫台鐵前先 commit，不在交易中等外部回應 | 新程式 | OPT-010 | 部分：有 `Db.InTransactionAsync`；呼叫台鐵前先 commit 的寫法等第一支會改變狀態的 API |
+| 重複送出防護 | 建單、確認等會產生狀態的請求，以請求帶的唯一鍵判斷是否已處理 | 新程式 | OPT-009 | 完成（NEW_ARCHITECTURE D11） |
+| 交易邊界 | handler 開交易的統一寫法；呼叫台鐵前先 commit，不在交易中等外部回應 | 新程式 | OPT-010 | 完成（NEW_ARCHITECTURE D6） |
 | 設定與機密 | 新程式的設定啟動時檢查，不合格不啟動；機密由部署環境注入，不放 appsettings | 新程式 | OPT-011 | 部分：DB、台鐵設定啟動時檢查；機密由部署環境注入未做 |
-| job 執行權 | 新 job 同一份工作同時只有一個執行者，中斷後先向台鐵查證再接續。新程式自己管理排程，以 DB 租約與定時延長保證單一執行，前端系統管理頁可設定排程、查看執行紀錄（NEW_ARCHITECTURE D16，2026-12-17） | 新程式 | OPT-012、N-14 | 未做（設計已定，與第一個新 job 台鐵日報對帳一起做） |
-| 台鐵日報對帳 | 每日以 `/res/rpt` 日報逐筆比對我們的訂單、退票，差異發通知。新舊實作都適用，取代前就先上線 | 新程式 | 第 6 節、B1～B10 | 未做。舊程式已有逐筆比對 `api/ReportCompare/*`（頁面 `reportCompare.html`）：報表表中 `dataSource` 為 `tra`（匯入的台鐵日報）與 `internal`（由 Ticket／Train／Order／Request 產生）兩份，以 `seatUUID`、票號、交易類型比對，要人工查詢才執行、不發通知；自動執行的 `CheckReportEDI`（WatchDog 也呼叫）只比筆數。新版沿用比對規則，補每日自動執行、差異通知、與 `ApiCallLog` 結果不明的紀錄連結 |
+| job 執行權 | 新 job 同一份工作同時只有一個執行者，中斷後先向台鐵查證再接續。新程式自己管理排程，以 DB 租約與定時延長保證單一執行，前端系統管理頁可設定排程、查看執行紀錄（[SCHEDULER_DESIGN.md](SCHEDULER_DESIGN.md)，2026-12-17） | 新程式 | OPT-012、N-14 | 未做（設計已定，與第一個新 job 台鐵日報對帳一起做） |
+| 台鐵日報對帳 | 每日以 `/res/rpt` 日報逐筆比對我們的訂單、退票，差異發通知。新舊實作都適用。放在前端與其他部門的 API 之後做（2026-12-18 決定） | 新程式 | 第 6 節、B1～B10 | 未做。舊程式已有逐筆比對 `api/ReportCompare/*`（頁面 `reportCompare.html`）：報表表中 `dataSource` 為 `tra`（匯入的台鐵日報）與 `internal`（由 Ticket／Train／Order／Request 產生）兩份，以 `seatUUID`、票號、交易類型比對，要人工查詢才執行、不發通知；自動執行的 `CheckReportEDI`（WatchDog 也呼叫）只比筆數。新版沿用比對規則，補每日自動執行、差異通知、與 `ApiCallLog` 結果不明的紀錄連結 |
 
 「主程式」位置的兩項會改變現有端點的行為，上線前要依第 8 節確認每個匿名端點的實際呼叫者。只寫新 API 的期間，不需要這兩項。
 
@@ -232,20 +233,22 @@ G3 會讀寫 G4 的票與訂單。G3 先換時，只能改它自己的流程（�
 
 ## 5. 替換順序
 
-| 順序 | 群組 | 理由 |
+依呼叫端排定（2026-12-18 決定），不依群組：
+
+| 順序 | 範圍 | 狀態 |
 |---|---|---|
-| 0 | Phase 0 基礎 | 新 API 與取代舊功能都要用 |
-| 1 | G6 內部工具 | 安全風險最高、業務邏輯最少；能停用的直接停用（測試頁、`bf36f18` 新增的 mock 整合測試與 Teams 通知測試控制器；台鐵電文直通與 SFTP 主控台已在 `bb88dc3` 移除），其餘搬到管理員權限後 |
-| 2 | G1 唯讀查詢 | 風險最低，用來驗證新架構好不好用 |
-| 3 | G2 報表 | 資料表獨立；順便修正 R1～R5 |
-| 4 | G5 商品、影片、車站同步 | 獨立流程，與訂票無關 |
-| 5 | G3 退票、換票（2026-12-28 完成前端用的 7 支） | 需要台鐵 client 和外部操作紀錄 |
-| 6 | G4 訂票核心 | 規模最大、風險最高；狀態機、條件式更新、對帳 job 一次到位 |
+| 1 | 前端 Railway 用的 API（G1～G5 中前端用的部分） | 完成（2026-12-28） |
+| 2 | 其他部門呼叫的 API（例如 `api/InApi/*`） | 未開始。先決定呼叫端驗證（Q1、Q14） |
+| 3 | 排程框架、所有背景 job（含 G4 的 BookingJob、UpdateOverTimeTicket）與台鐵日報對帳 | 未開始 |
+
+G6 內部工具還沒有排入順序；能停用的直接停用（測試頁、mock 整合測試與 Teams 通知測試控制器），其餘搬到管理員權限後（Q4、Q12）。
+
+前端用的 API 先取代，所以訂票核心（G4）的建單與取消已是 v2，訂票仍由舊的 BookingJob 執行，兩邊讀寫同一份狀態。
 
 ### 5.1 每個群組的步驟
 
 1. 盤點：列出該組所有端點、job、資料表欄位與實際行為（含目前的錯誤行為是否有人依賴）。
-2. 補測試：對舊實作錄下行為，作為比對基準（第 6.1 節）。單支 API 的詳細順序見 NEW_ARCHITECTURE 第 4 節「取代一支舊 API 的順序」。
+2. 補測試：對舊實作錄下行為，作為比對基準（第 6.1 節）。單支 API 的詳細順序見 [REPLACE_LEGACY_API.md](REPLACE_LEGACY_API.md)。
 3. 實作：在 `Centctrl.Api` 以新架構實作，路徑在 `/api/v2/` 下。
 4. 驗證：差異全部歸類、該組驗證方式（第 6.3 節）通過。
 5. 發版：新版上線在 `/api/v2/...`，舊版依下表處理。前端改呼叫 v2 時，該 API 的前端 e2e 情境改由真 server 提供（第 5.3 節）。
@@ -273,19 +276,15 @@ G3 會讀寫 G4 的票與訂單。G3 先換時，只能改它自己的流程（�
 
 ### 5.3 前端開發環境與 mock_server
 
-前端（Railway）開發時經 vite proxy 呼叫後端。改寫期間分流：
+前端（Railway）開發時經 vite proxy 呼叫後端，`/api/v2` 與其他 `/api` 可以轉到不同位置（`project_railway/vite.config.ts`、`package.json`）：
 
-- `/api/v2/...` 轉到本專案的主程式（本機 6704）。
-- 其他 `/api/...` 轉到 Railway 的 `mock_server`（本機 8082）。
+| 指令 | `/api/v2` | 其他 `/api` |
+|---|---|---|
+| `dev` | 本機主程式 `127.0.0.1:6704` | 同左 |
+| `dev:mock` | 本機主程式 | mock_server（`localhost:8082`） |
+| `dev:remote` | 測試主機（環境變數 `API_TEST_HOST`） | 同左 |
 
-設定方式（`project_railway/vite.config.ts` 的 `server.proxy`，`/api/v2` 要排在 `/api` 前面）：
-
-```js
-'/api/v2': { target: process.env.API_V2_TARGET || 'http://127.0.0.1:6704', changeOrigin: true },
-'/api':    { target: API_TARGET, changeOrigin: true },
-```
-
-登入改用 `/api/v2/auth/login` 後，登入 cookie 由主程式發出，存在前端的網域下，送往兩邊的請求都會帶；mock_server 不檢查 cookie。
+登入 cookie 由主程式發出，存在前端的網域下，送往兩邊的請求都會帶；mock_server 不檢查 cookie。
 
 `mock_server` 是過渡期的工具：每支舊 API 改寫成 v2、前端改呼叫 v2 之後，它在 mock_server 的對應段落不再使用，可以刪除。全部改完時前端只接主程式，mock_server 停用。v2 的 API 不在 mock_server 另做一份，避免兩份規則不一致。
 
@@ -299,14 +298,7 @@ G3 會讀寫 G4 的票與訂單。G3 先換時，只能改它自己的流程（�
 
 用主程式跑前端時，本機要開著 SQL Server、`serp_mock`、主程式；牽涉台鐵的 API 另需 `trh_mock`。
 
-後端連線依開發者分兩種：
-
-| 開發者 | `/api/v2` 轉到 | 其他 `/api` 轉到 |
-|---|---|---|
-| 開發後端的人（本機有主程式） | 本機主程式 `127.0.0.1:6704` | 本機 mock_server，或測試主機 |
-| 只做前端的工程師 | 測試主機 | 測試主機 |
-
-測試主機跑的是同一支主程式，舊 API 與 v2 都由它提供，所以只做前端的工程師兩條 proxy 規則都指向測試主機，不需要 mock_server 與本機後端。瀏覽器看到的一律是前端的 `localhost`，主程式的同源檢查（`Sec-Fetch-Site`）與登入 cookie 不受影響。
+只做前端的工程師用 `dev:remote`，不需要 mock_server 與本機後端。瀏覽器看到的一律是前端的 `localhost`，主程式的同源檢查（`Sec-Fetch-Site`）與登入 cookie 不受影響。
 
 測試主機要滿足的條件：
 
@@ -402,8 +394,8 @@ G3 會讀寫 G4 的票與訂單。G3 先換時，只能改它自己的流程（�
 | Q10 | `IX_ApiCallLog_RequestAt`、`TrhThrottleMetricsHistory` 是否已建在正式區？由誰、用什麼腳本建立？ | Phase 0 DB 變更（遷移腳本 baseline 要涵蓋）、G6 監控頁 | 開發／DBA |
 | Q11 | 正式區反向代理實際轉送哪些路徑？`/api/*.html` 是否可從外部取得？ | Phase 0 匿名白名單的急迫程度（`Program.cs:372-375` 靜態掛載） | 維運 |
 | Q12 | `api/Watch/TrhThrottle/*` 監控端點、`api/test/mock/*` 與 `api/test/teams/*` 測試控制器（`bb88dc3` 起要 Basic＋Cookie，另經監控頁存取管制），正式區是否需要？ | G6 能否直接停用、Phase 0 匿名白名單 | 開發 |
-| Q13 | 前端用到的 `api/Tickets/GetETicket`（`bb88dc3` 起為 `ExternalSystemCaller`：只要求 Basic 與業務層 IP／員編白名單，另供外部系統）與 `api/Common/GetFile`（`[AllowAnonymous]`，也用來下載 EDI 週報 CSV）都不需要登入，權限功能無法在後端檢查（`docs/PERMISSION_PLAN.md` 5.4）。舊的 `GetETicket` 除了前端還有其他單位在用。待定：GetFile 怎麼處理；舊 `GetETicket` 的外部呼叫者是誰、之後要不要改驗證方式 | G3 改寫 GetETicket、共用 GetFile；權限功能的後端檢查 | 開發、外部呼叫端窗口 |
-| Q14 | 給其他部門呼叫的新端點要不要用框架的 Basic（`ClientSysID` 加 infra 平台登記）檢查呼叫端系統？前端網頁用的新端點不做（NEW_ARCHITECTURE D8，2026-12-11）。已查得：非 `Development` 環境會以 controller／action 名稱向 infra 平台檢查；Minimal API 可用框架的 `PermissionEndpointFilter`，擋下時直接回 401、沒有外框。待決定：用框架 Basic 還是自己的 API key；新 API 在 infra 平台的登記方式。細節見 NEW_ARCHITECTURE D8 | 給其他部門呼叫的新端點的驗證方式（與 Q1、NEW_ARCHITECTURE Q4 一起決定） | 開發、架構組 |
+| Q13 | 前端用的電子車票與檔案下載已有 v2（`ticket/export`、`file/get`，都要登入並檢查權限）。舊版 `api/Tickets/GetETicket`（只要求 Basic 與業務層 IP／員編白名單）另有其他單位在用，`api/Common/GetFile`（免驗證）也用來下載 EDI 週報 CSV。待定：這兩支的外部呼叫者是誰，停用舊版時改用什麼 | 停用舊版、其他部門的 API | 開發、外部呼叫端窗口 |
+| Q14 | 給其他部門呼叫的新端點要不要用框架的 Basic（`ClientSysID` 加 infra 平台登記）檢查呼叫端系統？前端網頁用的新端點不做（NEW_ARCHITECTURE D8，2026-12-11）。已查得：非 `Development` 環境會以 controller／action 名稱向 infra 平台檢查；Minimal API 可用框架的 `PermissionEndpointFilter`，擋下時直接回 401、沒有外框。待決定：用框架 Basic 還是自己的 API key；新 API 在 infra 平台的登記方式。細節見 [FRAMEWORK_BASIC_AUTH.md](FRAMEWORK_BASIC_AUTH.md) | 給其他部門呼叫的新端點的驗證方式（與 Q1、NEW_ARCHITECTURE Q4 一起決定） | 開發、架構組 |
 
 ---
 

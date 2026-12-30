@@ -31,7 +31,13 @@ CENTCTRLAPI（台鐵假期中控 API）在 Mac 本機運行所需的一切。程
 ```
 檢查環境 → 開 DB 與 mock → 以本機設定啟動（`--check` 只檢查不啟動、`--no-deps` 不自動開 DB／mock）
 
-單元測試（Tests 專案不在 .sln 內，需直接指定）：
+新程式的全部測試（會先套用 DB 腳本並重建測試資料庫）：
+
+```bash
+./test-local.sh
+```
+
+舊程式的單元測試（Tests 專案不在 .sln 內，需直接指定）：
 
 ```bash
 dotnet test server_repo/LionTech.InAPI.CENTCTRLAPI.Tests/LionTech.InAPI.CENTCTRLAPI.Tests.csproj
@@ -69,13 +75,20 @@ trh_mock 端對端測試（需先 `/mock up`）
 | `ONBOARDING.md` | 新電腦建置與日常使用說明 |
 | `SETUP_LOCAL.md` | 運行清單、決策紀錄、進度 |
 | `TEAM_REPORT.md` | 待回報團隊的問題與待索取項目 |
-| `db/` | DB 開關與匯入腳本；`db/patches/` 為 repo 新增但 dump 沒有的資料表（`./db/apply-patches.sh` 套用，也會套用 repo 的 `Centctrl.Api/Database/` 腳本）；`./db/test-db.sh` 重建測試專用的 `CentctrlTest`（只有結構，`./test-local.sh` 會自動執行）；`db/dump/` 為測試站 dump（含個資，勿外傳） |
+| `db/` | DB 開關與匯入腳本；`db/patches/` 為 repo 新增但 dump 沒有的資料表（`./db/apply-patches.sh` 套用，也會套用 repo 的 `Centctrl.Api/Database/` 腳本）；`./db/test-db.sh` 重建測試專用的 `CentctrlTest`（只有結構，`./test-local.sh` 會自動執行）；`db/release/` 為交給 DBA 的合併腳本；`db/dump/` 為測試站 dump（含個資，勿外傳）。結構或資料要變動時見 [DB_GUIDE.md](db/DB_GUIDE.md) |
 | `serp_mock/` | SERP 假服務（[README](serp_mock/README.md)） |
 | `trh_mock/` | 台鐵 API 假服務（[README](trh_mock/README.md)） |
 | `docs/RECHECK_20261203.md` | 依新版程式（bf36f18）複核既有問題的結果、新發現的問題與更新後的優先順序；逐項明細在 `docs/recheck_20261203/` |
-| `docs/archive/` | 已被取代或已完成的文件（第一、二次審查、審查比對、模型比較、核對紀錄、急修說明、repo 規範文件盤點），僅供歷史參考 |
+| `docs/archive/` | 已被取代或已完成的文件（第一、二次審查、審查比對、模型比較、核對紀錄、急修說明、repo 規範文件盤點、權限的前端規劃、最早兩支 API 的新舊比較），僅供歷史參考 |
 | `server_repo/ApiSpec/` | API 規格。清單見 `API_LIST.md`、寫法見 `GUIDE.md`、共用定義在 `common/`、各 API 依群組分資料夾。在公司 repo 內 |
 | `docs/NEW_ARCHITECTURE.md` | 新結構設計決策：方針、沿用與不沿用的既有元件、各項決策、新增一支 API 的步驟、待決定事項 |
+| `docs/REPLACE_LEGACY_API.md` | 取代一支舊 API 的順序與規則 |
+| `docs/SCHEDULER_DESIGN.md` | 新 job 的排程設計（未實作） |
+| `docs/FRAMEWORK_BASIC_AUTH.md` | 公司框架 Basic 驗證的調查，決定其他部門端點的驗證方式時參考 |
+| `docs/FRONTEND_API_STATUS.md` | 前端 API 的 v2 對照、規格修改時間與前端是否跟上 |
+| `docs/LEGACY_SQL_REVIEW.md` | 逐支舊 API 的 SQL 與競態檢查紀錄 |
+| `docs/PERMISSION_PLAN.md`、`docs/PERMISSION_QA.md` | 權限模型與管理規則、QA 測試說明 |
+| `docs/QUESTIONS_FOR_PREV_ENGINEER.md` | 待詢問前任後端工程師的問題與答案 |
 | `docs/V2_IMPROVEMENTS.md` | v2 相對於舊版修正的問題與補上的項目（輸入檢核、權限、重複送出、台鐵呼叫、正確性、效能），以及還沒涵蓋的部分 |
 | `docs/STRANGLER_PLAN.md` | 架構替換規劃（現況盤點、替換分組與順序） |
 | `docs/OPTIMIZATION_BACKLOG.md` | 檢查 repo 時記下的優化建議（未排入、未改 repo） |

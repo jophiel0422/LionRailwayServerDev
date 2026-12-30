@@ -1,6 +1,6 @@
 # 權限管理 前端規劃
 
-前端專案 Railway（`/Users/jophiel/DATA/web/www/Lion/Railway/project_railway`）的權限實作依據。權限模型、範圍規則、管理規則與 API 以 [PERMISSION_PLAN.md](PERMISSION_PLAN.md) 為準，本文件只寫前端怎麼用。後端與管理 API 完成後才開始實作；開始時本文件的內容搬進 Railway（見第 9 節）。
+前端專案 Railway（`/Users/jophiel/DATA/web/www/Lion/Railway/project_railway`）的權限實作依據。權限模型、範圍規則、管理規則與 API 以 [PERMISSION_PLAN.md](../PERMISSION_PLAN.md) 為準，本文件只寫前端怎麼用。後端與管理 API 完成後才開始實作；開始時本文件的內容搬進 Railway（見第 9 節）。
 
 ## 1. 現況
 

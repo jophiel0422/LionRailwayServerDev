@@ -1,6 +1,6 @@
 # 舊版 SQL 檢查紀錄
 
-取代舊 API 時檢查舊版 SQL 與資料存取的效能問題與競態情況，規則見 `docs/NEW_ARCHITECTURE.md`「取代一支舊 API 的順序」。每支 API 一節。
+取代舊 API 時檢查舊版 SQL 與資料存取的效能問題與競態情況，規則見 `docs/REPLACE_LEGACY_API.md`。每支 API 一節。
 
 量測數字為邏輯讀取頁數：SQL Server 以 8 KB 的頁儲存資料，邏輯讀取是查詢過程中讀了幾頁（不論來自記憶體或磁碟），用 `SET STATISTICS IO ON` 取得。它反映查詢要處理多少資料，不受機器忙碌程度影響，比執行時間穩定，適合比較同一支查詢的新舊寫法。
 

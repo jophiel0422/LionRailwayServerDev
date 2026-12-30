@@ -2,12 +2,12 @@
 
 前端 Railway 呼叫的 API 中，哪些已由 v2 取代、哪些還沒。
 
-盤點日期 2026-12-28，依據：
+盤點日期 2026-12-30，依據：
 
 | 項目 | 來源 |
 |---|---|
-| 前端用到的 API | `Railway/api/EXTRACT.md` 的 FunctionList（`台鐵假期_API_261202.01.xlsx`，37 支） |
-| v2 已完成 | `server_repo/ApiSpec/API_LIST.md`、各規格檔的「取代舊版」、端點的 `.ReplacesLegacy(...)`（server_repo `feature/20261218_v2前端API`，`03a2a55` 之後、尚未 commit 的 G3 7 支） |
+| 前端用到的 API | `Railway/api/EXTRACT.md` 的 FunctionList（`台鐵假期_API_261216.01.xlsx`，37 支） |
+| v2 已完成 | `server_repo/ApiSpec/API_LIST.md`、各規格檔的「取代舊版」、端點的 `.ReplacesLegacy(...)`（server_repo `feature/20261218_v2前端API`，`cb519839`） |
 | 前端是否已改接 | `Railway/project_railway/src/api/endpoints.js` |
 | 前端依據的規格 | `Railway/project_railway/src/api/contractsV2.js` 的 `SPEC_UPDATED_V2`（前端產生回應契約時，規格檔的「最後修改」） |
 | 群組 | [STRANGLER_PLAN.md](STRANGLER_PLAN.md) 第 3 節 |
@@ -28,7 +28,7 @@
 | `/api/v2/audit/list` | （新增） | 2026-12-15 11:29 | 2026-12-15 11:29 |
 | `/api/v2/auth/login` | `/api/Common/SerpSingleSignOn` | 2026-12-14 11:56 | 2026-12-14 11:56 |
 | `/api/v2/code/list` | `/api/Common/GetCodeList` | 2026-12-16 12:15 | 2026-12-16 12:15 |
-| `/api/v2/dept/list` | （新增） | 2026-12-23 10:51 | 2026-12-15 11:12 |
+| `/api/v2/dept/list` | （新增） | 2026-12-23 10:51 | 2026-12-23 10:51 |
 | `/api/v2/file/get` | `/api/Common/GetFile` | 2026-12-16 16:40 | 已改接，未記錄 |
 | `/api/v2/holiday/list` | `/api/Product/GetHolidayList` | 2026-12-21 15:20 | 2026-12-21 15:20 |
 | `/api/v2/order/detail` | `/api/Orders/QueryOrderDetails` | 2026-12-29 14:09 | 2026-12-18 10:45 |
@@ -96,12 +96,3 @@
 | `/api/v2/ticket/refund/confirm`、`/api/v2/ticket/change/confirm` | 去程成功、回程失敗時（422／`B3004` 或 503），留在原頁再送一次就會處理剩下的。離開後從訂購單明細重新進入時，明細依去程的狀態決定按鈕（`domain/refund.js` 的 `blockedBySeatStatus`、`hasRefundRecord`，`orderApi.js` 的 `changeable`），剩下的回程沒有按鈕可按；要改成任一段仍是已取票就能退、能換 |
 | `/api/v2/ticket/refund/info` | 多份證明文件合併成一份，每張車票各一份，去回程會列出兩個檔名。去程與回程的退票方式可能不同，檢視頁改讀 `refundConfirmDetail[]` 每筆的 `isSystemRefund`、`tktSeatStatus`、`refundReason`、`memo`、`refundedAt`、`refundFileNames` |
 | `/api/v2/ticket/export` | 不是本人或同部門時回 403；需要登入 |
-
-## 前端回報的回應不符
-
-前端 `Railway/STATUS.md` 記錄的 v2 回應與規格不符之處：
-
-| API | 情形 |
-|---|---|
-| `/api/v2/request/list` | 部分需求單的 `applicant` 是空字串（例：申請人 `AIIT02`），規格為必有值 |
-| `/api/v2/request/detail` | 部分需求單的 `oCanCrossTrain` 是 null（例：`REQ-20261211-01962`），規格為必有值 |

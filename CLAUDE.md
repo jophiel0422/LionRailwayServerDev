@@ -9,7 +9,7 @@
 
 ## 工作範圍
 
-使用者的工作是設計重構的結構與策略，並在新結構下撰寫新的 API；非必要不修改舊程式。舊程式的問題（例如 `docs/RECHECK_20261203.md` 中的 C-xx、N-xx）是整理成回報交給團隊的資訊，不是這裡的待辦。建議下一步時以新架構設計、Phase 0 基礎、新 API 與測試基礎為主。新程式要能與舊程式並存，共用底層設施時用組合的方式，不去改動舊程式。新結構的設計決策在 `docs/NEW_ARCHITECTURE.md`。
+使用者的工作是設計重構的結構與策略，並在新結構下撰寫新的 API；非必要不修改舊程式。舊程式的問題（例如 `docs/RECHECK_20261203.md` 中的 C-xx、N-xx）是整理成回報交給團隊的資訊，不是這裡的待辦。前端用的 API 都已有 v2，接著是其他部門呼叫的 API，最後是排程與日報對帳；建議下一步時依這個順序（`docs/STRANGLER_PLAN.md` 第 5 節）。新程式要能與舊程式並存，共用底層設施時用組合的方式，不去改動舊程式。新結構的設計決策在 `docs/NEW_ARCHITECTURE.md`。
 
 選擇做法時以最適合、最簡單、最有效率為準，團隊是否熟悉不列為考量。
 
@@ -19,7 +19,7 @@
 
 撰寫或修改新程式的註解時，依 `docs/NEW_ARCHITECTURE.md` D17。
 
-使用者要取代某支舊 API 時，先讀 `docs/NEW_ARCHITECTURE.md`「取代一支舊 API 的順序」，照它進行。
+使用者要取代某支舊 API 時，先讀 `docs/REPLACE_LEGACY_API.md`，照它進行。做排程或新 job 前，先讀 `docs/SCHEDULER_DESIGN.md`。
 
 API 的呼叫端（前端 Railway 與其他部門系統）及各自的認證、欄位依據見 `docs/NEW_ARCHITECTURE.md` 0.2。要確認前端用到的端點或欄位時，讀 Railway 專案（路徑見 `CLAUDE.local.md`）`api/` 下最新的 `台鐵假期_API_*.xlsx` 的文字版 `EXTRACT.md`。Railway 專案只讀取作為參考，不修改。
 
@@ -35,7 +35,7 @@ API 的呼叫端（前端 Railway 與其他部門系統）及各自的認證、�
 ## 公司 repo（server_repo）
 
 - 未經使用者要求，不修改、不 commit、不 push。
-- 修改 repo 程式碼前：若目前分支不是 `feature/*`，先建立新分支 `feature/yyyyMMdd_簡述`（比照既有命名，如 `feature/20261112_調整需求單訂單邏輯`）。從哪個分支切出，先向使用者確認。
+- 修改 repo 程式碼前：若目前分支不是 `feature/*`，先建立新分支 `feature/yyyyMMdd_簡述`（比照既有命名，如 `feature/20261112_調整需求單訂單邏輯`）。從最新的 `master` 切出；`master` 還沒有 `Centctrl.Api` 時，新程式的工作從哪個分支切出先向使用者確認。不把 `testing` 或從 `testing` 切出的分支 merge 進 feature。
 - 本機用的檔案、機密不放進 repo。
 - repo 內的規範文件（`LionTech.InAPI.CENTCTRLAPI/docs/`、`.github/`）一律當作不存在，不讀、不引用、不作為判斷依據（含 `docs/reference/TRH_DB_Schema.md`，已證實欄位長度與實際 DB 不符）。這些文件是舊程式用的，含過期或錯誤的資訊，所以重構時當作不存在。「當作不存在」是指不讀、不引用，不代表 repo 沒有這類內容，不可據此說 repo「沒有」某種文件。事實只以實際程式碼與本機 DB 為準，有疑義先問使用者。盤點紀錄留在 [docs/archive/REPO_DOCS_AUDIT.md](docs/archive/REPO_DOCS_AUDIT.md) 僅供歷史參考。
 - 委派 subagent 時，在指示中明確寫上這條規則。
@@ -51,7 +51,7 @@ API 的呼叫端（前端 Railway 與其他部門系統）及各自的認證、�
 - 外部相依一律用本機替代（設定在 `tools/local-env.sh`）：DB 用 Docker 的 SQL Server、SERP 與台鐵 TRH 用 mock、Redis 用本機服務、Teams 通知關閉、SFTP 指向不存在的埠。連得到公司網路的電腦也一樣不直連。
 - 本機 port：主程式 6704、serp_mock 6705、trh_mock 6706、SQL Server 1433（DB `Centctrl`）、Redis 6379（Homebrew 常駐服務，可能與其他專案共用；本專案用 database 1，不要停掉或清空其他 database）。
 - trh_mock 以 `docs/trh_spec/` 的台鐵規格為準；規格更新時重跑 `docs/trh_spec/extract_spec.py`。
-- 本機 DB 的結構或資料要變動時（收到新的測試站 dump、repo 新增資料表卻沒附建表 SQL、新程式要加表或索引），先讀 [db/DB_GUIDE.md](db/DB_GUIDE.md)。
+- 本機 DB 的結構或資料要變動時（收到新的測試站 dump、repo 新增資料表卻沒附建表 SQL、新程式要加表或索引），或要產生交給 DBA 的合併腳本時，先讀 [db/DB_GUIDE.md](db/DB_GUIDE.md)。
 
 ## 回覆
 
