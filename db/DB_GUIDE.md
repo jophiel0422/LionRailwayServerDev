@@ -6,6 +6,8 @@
 
 repo 的舊程式新增了資料表，卻沒附建表 SQL 時，在 `db/patches/` 補一支 `yyyyMMdd_說明.sql`，依實體類別與 repository 推導欄位，並在檔頭註明是推導的、非正式 DDL。這是本機補丁，不進 repo；之後 dump 有了這張表，就刪掉補丁。
 
+團隊其他人提供的 DB patch（例如 `20261218_HolidayCalendar.sql`）也放 `db/patches/`，檔名改成 `yyyyMMdd_說明.sql`，內容維持原檔不改。它只給本機用，不放進 `Centctrl.Api/Database/`，也不併入 `db/release/` 的合併腳本；測試站與正式區由提供者自行處理。
+
 新程式（`Centctrl.Api`）自己的結構變更，例如新表或索引，不放 `db/patches/`，依 `docs/NEW_ARCHITECTURE.md` D14 寫在 repo 的 `Centctrl.Api/Database/`，命名、可重複執行、送 DBA 的規則都在 D14。
 
 本機需要、但依賴新程式結構腳本建好的表才能寫入的資料，放 `db/seeds/yyyyMMdd_說明.sql`，在 repo 腳本之後套用；不進 repo。
