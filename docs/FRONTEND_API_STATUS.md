@@ -57,7 +57,7 @@
 | `/api/v2/report/trans/quarterly` | `/api/Report/QueryQuarterlySettlementList` | 2026-12-23 09:33 | 2026-12-23 09:33 |
 | `/api/v2/report/trans/sales` | `/api/Report/QueryDailySettlementList` | 2026-12-23 09:33 | 2026-12-23 09:33 |
 | `/api/v2/report/trans/sales/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 已改接，未記錄 |
-| `/api/v2/report/trans/salesdetail` | `/api/Report/QueryDailySettlementDetail` | 2026-12-23 09:33 | 2026-12-23 09:33 |
+| `/api/v2/report/trans/salesdetail` | `/api/Report/QueryDailySettlementDetail` | 2026-12-30 13:01 | 2026-12-23 09:33 |
 | `/api/v2/report/trans/salesdetail/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 已改接，未記錄 |
 | `/api/v2/request/bookinginfo` | `/api/Request/QueryBookingTimeAndBookedCount` | 2026-12-29 14:50 | 2026-12-16 16:10 |
 | `/api/v2/request/cancel` | `/api/Request/CancelRequest` | 2026-12-18 10:26 | 已改接，未記錄 |
