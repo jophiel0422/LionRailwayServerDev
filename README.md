@@ -89,7 +89,7 @@ trh_mock 端對端測試（需先 `/mock up`）
 | `docs/LEGACY_SQL_REVIEW.md` | 逐支舊 API 的 SQL 與競態檢查紀錄 |
 | `docs/PERMISSION_PLAN.md`、`docs/PERMISSION_QA.md` | 權限模型與管理規則、QA 測試說明 |
 | `docs/QUESTIONS_FOR_PREV_ENGINEER.md` | 待詢問前任後端工程師的問題與答案 |
-| `docs/V2_IMPROVEMENTS.md` | v2 相對於舊版修正的問題與補上的項目（輸入檢核、權限、重複送出、台鐵呼叫、正確性、效能），以及還沒涵蓋的部分 |
+| `docs/V2_IMPROVEMENTS.md` | v2 相對於舊版的架構重構、修正的問題與補上的項目（輸入檢核、權限、重複送出、台鐵呼叫、正確性、效能） |
 | `docs/STRANGLER_PLAN.md` | 架構替換規劃（現況盤點、替換分組與順序） |
 | `docs/OPTIMIZATION_BACKLOG.md` | 檢查 repo 時記下的優化建議（未排入、未改 repo） |
 | `docs/CODE_REVIEW_ISSUES_20261127.md` | 程式審查問題清單（92 項，依嚴重度排列，含修正順序與架構改善方向）。**交付與追蹤修正以這份為準** |
