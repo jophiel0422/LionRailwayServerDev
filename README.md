@@ -76,6 +76,7 @@ trh_mock 端對端測試（需先 `/mock up`）
 | `docs/archive/` | 已被取代或已完成的文件（第一、二次審查、審查比對、模型比較、核對紀錄、急修說明、repo 規範文件盤點），僅供歷史參考 |
 | `server_repo/ApiSpec/` | API 規格。清單見 `API_LIST.md`、寫法見 `GUIDE.md`、共用定義在 `common/`、各 API 依群組分資料夾。在公司 repo 內 |
 | `docs/NEW_ARCHITECTURE.md` | 新結構設計決策：方針、沿用與不沿用的既有元件、各項決策、新增一支 API 的步驟、待決定事項 |
+| `docs/V2_IMPROVEMENTS.md` | v2 相對於舊版修正的問題與補上的項目（輸入檢核、權限、重複送出、台鐵呼叫、正確性、效能），以及還沒涵蓋的部分 |
 | `docs/STRANGLER_PLAN.md` | 架構替換規劃（現況盤點、替換分組與順序） |
 | `docs/OPTIMIZATION_BACKLOG.md` | 檢查 repo 時記下的優化建議（未排入、未改 repo） |
 | `docs/CODE_REVIEW_ISSUES_20261127.md` | 程式審查問題清單（92 項，依嚴重度排列，含修正順序與架構改善方向）。**交付與追蹤修正以這份為準** |

@@ -59,7 +59,7 @@
 | `/api/v2/report/trans/sales/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 已改接，未記錄 |
 | `/api/v2/report/trans/salesdetail` | `/api/Report/QueryDailySettlementDetail` | 2026-12-23 09:33 | 2026-12-23 09:33 |
 | `/api/v2/report/trans/salesdetail/csv` | `/api/Report/ExportDailyReportCsv` | 2026-12-23 11:31 | 已改接，未記錄 |
-| `/api/v2/request/bookinginfo` | `/api/Request/QueryBookingTimeAndBookedCount` | 2026-12-16 16:10 | 2026-12-16 16:10 |
+| `/api/v2/request/bookinginfo` | `/api/Request/QueryBookingTimeAndBookedCount` | 2026-12-29 14:50 | 2026-12-16 16:10 |
 | `/api/v2/request/cancel` | `/api/Request/CancelRequest` | 2026-12-18 10:26 | 已改接，未記錄 |
 | `/api/v2/request/create` | `/api/Request/CreateRequest` | 2026-12-21 12:11 | 2026-12-21 12:11 |
 | `/api/v2/request/detail` | `/api/Request/QueryRequestDetails` | 2026-12-29 14:09 | 2026-12-21 11:57 |
@@ -67,7 +67,7 @@
 | `/api/v2/role/delete` | （新增） | 2026-12-14 14:10 | 已改接，未記錄 |
 | `/api/v2/role/list` | （新增） | 2026-12-15 11:29 | 2026-12-15 11:29 |
 | `/api/v2/role/save` | （新增） | 2026-12-15 11:29 | 2026-12-15 11:29 |
-| `/api/v2/seat/query` | `/api/Tickets/QueryRemainSeats` | 2026-12-18 10:45 | 2026-12-18 10:45 |
+| `/api/v2/seat/query` | `/api/Tickets/QueryRemainSeats` | 2026-12-29 14:50 | 2026-12-18 10:45 |
 | `/api/v2/station/list` | `/api/Common/GetTrainStationList` | 2026-12-16 12:15 | 2026-12-16 12:15 |
 | `/api/v2/ticket/change/calc` | `/api/Tickets/CalculateChangeTicket` | 2026-12-28 17:07 | 2026-12-28 17:07 |
 | `/api/v2/ticket/change/confirm` | `/api/Tickets/ConfirmChangeTicket` | 2026-12-28 17:07 | 2026-12-28 17:07 |
