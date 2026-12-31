@@ -6,11 +6,23 @@
 
 repo 的舊程式新增了資料表，卻沒附建表 SQL 時，在 `db/patches/` 補一支 `yyyyMMdd_說明.sql`，依實體類別與 repository 推導欄位，並在檔頭註明是推導的、非正式 DDL。這是本機補丁，不進 repo；之後 dump 有了這張表，就刪掉補丁。
 
+團隊其他人提供的 DB patch（例如 `20261218_HolidayCalendar.sql`）也放 `db/patches/`，檔名改成 `yyyyMMdd_說明.sql`，內容維持原檔不改。它只給本機用，不放進 `Centctrl.Api/Database/`，也不併入 `db/release/` 的合併腳本；測試站與正式區由提供者自行處理。
+
 新程式（`Centctrl.Api`）自己的結構變更，例如新表或索引，不放 `db/patches/`，依 `docs/NEW_ARCHITECTURE.md` D14 寫在 repo 的 `Centctrl.Api/Database/`，命名、可重複執行、送 DBA 的規則都在 D14。
 
-本機需要、但依賴新程式結構腳本建好的表才能寫入的資料（例如超級管理者帳號），放 `db/seeds/yyyyMMdd_說明.sql`，在 repo 腳本之後套用；不進 repo。
+本機需要、但依賴新程式結構腳本建好的表才能寫入的資料，放 `db/seeds/yyyyMMdd_說明.sql`，在 repo 腳本之後套用；不進 repo。
 
 三類腳本都必須可重複執行（先檢查物件是否存在）。寫好後執行 `./test-local.sh`：它會先以 `./db/apply-patches.sh` 套用到 `Centctrl`，再重建 `CentctrlTest` 跑測試。測試只連 `CentctrlTest`，所以腳本沒套用到 `Centctrl` 時測試照樣通過，主程式（前端開發也連它）卻會因缺欄位回 500；2026-12-16 ApiCallLog 新欄位就發生過。不經 `test-local.sh` 套用時，`Centctrl` 與 `CentctrlTest` 都要套用。
+
+## 交給 DBA 的合併腳本
+
+測試站與正式區由 DBA 手動執行。用 `db/release/make_release.py` 把 `Centctrl.Api/Database/` 的腳本依檔名順序合成一支，產出在 `db/release/`，檔頭列出每支腳本的 SHA-256：
+
+```bash
+python3 -I db/release/make_release.py <yyyyMMdd>_Centctrl.Api_<說明>.sql [已執行到的腳本檔名]
+```
+
+省略第二個參數時包含全部腳本；給了就只取它之後的腳本，用於補跑。產出檔要留著，它是送出的紀錄。已在 `db/release/` 中的腳本不再修改，修正寫新的一支。
 
 ## 測試站 dump 更新
 

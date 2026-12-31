@@ -16,5 +16,5 @@ __pycache__/
 # 個人設定
 CLAUDE.local.md
 /.claude/settings.local.json
-/.claude/commands/sync-testing.md
+/.claude/commands/sync-master.md
 .DS_Store

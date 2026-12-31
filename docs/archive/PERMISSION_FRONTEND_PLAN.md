@@ -1,6 +1,6 @@
 # 權限管理 前端規劃
 
-前端專案 Railway（`/Users/jophiel/DATA/web/www/Lion/Railway/project_railway`）的權限實作依據。權限模型、範圍規則、管理規則與 API 以 [PERMISSION_PLAN.md](PERMISSION_PLAN.md) 為準，本文件只寫前端怎麼用。後端與管理 API 完成後才開始實作；開始時本文件的內容搬進 Railway（見第 9 節）。
+前端專案 Railway（`/Users/jophiel/DATA/web/www/Lion/Railway/project_railway`）的權限實作依據。權限模型、範圍規則、管理規則與 API 以 [PERMISSION_PLAN.md](../PERMISSION_PLAN.md) 為準，本文件只寫前端怎麼用。後端與管理 API 完成後才開始實作；開始時本文件的內容搬進 Railway（見第 9 節）。
 
 ## 1. 現況
 
@@ -150,7 +150,7 @@ API（規格在後端 repo 的 `ApiSpec/`，路徑都是 `/api/v2/...`）：
 異動紀錄：
 
 - 篩選：起迄日（必填，最長 366 天，迄日不可早於起日，前端先檢查）、操作者員編、對象（角色名稱或員編，完全相符）、異動種類（AuditAction：1 新增角色、2 修改角色、3 刪除角色、4 設定使用者、5 刪除使用者）。
-- 列表：時間、操作者（員編與姓名）、種類、對象；展開顯示異動前後。`before`、`after` 是 JSON 文字，新增時 `before` 為 `""`、刪除時 `after` 為 `""`，前端解析後並列顯示差異。內容照原值顯示（角色名稱、權限代碼、部門代號）：這頁只要求 `admin.audit.read`，不另呼叫需要其他權限的 `permission/definitions`、`dept/list` 對照名稱。
+- 列表：時間、操作者（員編與姓名）、種類、對象；展開顯示異動前後。`before`、`after` 是 JSON 文字，新增時 `before` 為 `""`、刪除時 `after` 為 `""`，前端解析後並列顯示差異。內容照原值顯示（角色名稱、權限代碼、部門代號）：這頁只要求 `admin.audit.read`，不另呼叫需要其他權限的 `permission/definitions` 對照名稱。
 
 寫入共通：
 

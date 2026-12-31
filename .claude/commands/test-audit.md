@@ -3,7 +3,7 @@ description: 測試稽核：檢查測試本身靠不靠得住（逐筆結果、�
 argument-hint: "[要稽核的範圍，例如 API 名稱；省略時依目前的變更]"
 ---
 
-這個指令檢查的是測試本身，不是程式。平常寫 API 時跑 `./test-local.sh` 只回答「程式是否通過測試」；這裡回答「測試會不會在程式錯的時候失敗、有沒有漏測」。稽核範圍：$ARGUMENTS（空白時，以 `git -C server_repo` 目前分支相對 `testing` 的變更加上工作區未 commit 的變更為範圍）。
+這個指令檢查的是測試本身，不是程式。平常寫 API 時跑 `./test-local.sh` 只回答「程式是否通過測試」；這裡回答「測試會不會在程式錯的時候失敗、有沒有漏測」。稽核範圍：$ARGUMENTS（空白時，以 `git -C server_repo` 目前分支相對 `master` 的變更加上工作區未 commit 的變更為範圍）。
 
 整個過程不修改測試與正式程式，也不 commit。故意改壞的程式每次都要還原，最後確認還原完整。repo 內的規範文件（`LionTech.InAPI.CENTCTRLAPI/docs/`、`.github/`）依 CLAUDE.md 當作不存在。報告只寫程式碼與執行結果能證實的事實。
 
